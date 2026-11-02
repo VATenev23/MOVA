@@ -51,7 +51,8 @@ def main(run_dir: Path) -> None:
         }],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(fixture, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(fixture, indent=2, ensure_ascii=False) + "\n"
+    OUT.write_text(text, encoding="utf-8", newline="\n")  # same bytes on Windows and Linux
     # Relative path: a Windows console may not be able to print a Cyrillic folder name.
     print(f"wrote apps/web/public/fixtures/{OUT.name}")
 
