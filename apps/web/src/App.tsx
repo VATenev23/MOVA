@@ -6,7 +6,6 @@ import MapView from './MapView'
 import ScenarioSwitch from './ScenarioSwitch'
 import { MEDEN_RUDNIK } from './region'
 import type { ScenarioKey } from './scenarios'
-import { loadTheme, saveTheme, type Theme } from './theme'
 import './App.css'
 
 // Real Stage 0 output on a synthetic network, until the API serves results.
@@ -21,7 +20,6 @@ type Load =
 export default function App() {
   const [scenario, setScenario] = useState<ScenarioKey>('B')
   const [load, setLoad] = useState<Load>({ status: 'loading' })
-  const [theme, setTheme] = useState<Theme>(loadTheme)
 
   useEffect(() => {
     let cancelled = false
@@ -33,12 +31,6 @@ export default function App() {
     }
   }, [])
 
-  function toggleTheme() {
-    const next = theme === 'light' ? 'dark' : 'light'
-    setTheme(next)
-    saveTheme(next)
-  }
-
   const data = load.status === 'ready' ? load.data : null
   const result = data?.scenarios.find((s) => s.key === scenario)
   const comparison = data?.comparisons.find((c) => c.variant === scenario)
@@ -46,8 +38,8 @@ export default function App() {
   const isSynthetic = data?.data_level === 'synthetic fixture'
 
   return (
-    <div className="app" data-theme={theme}>
-      <MapView theme={theme} />
+    <div className="app">
+      <MapView />
 
       <header className="glass topbar">
         <div className="topbar-start">
@@ -64,9 +56,6 @@ export default function App() {
           <span className={`data-level ${isSynthetic ? 'data-level-synthetic' : ''}`}>
             {data ? DATA_LEVEL_LABELS[data.data_level] : 'Още няма резултати'}
           </span>
-          <button type="button" className="theme-toggle" onClick={toggleTheme}>
-            {theme === 'light' ? 'Тъмна' : 'Светла'}
-          </button>
         </div>
       </header>
 

@@ -1,28 +1,29 @@
-/* Palette from the team's reference: copper, slate blue-grey and indigo over a
-   tilted 3D map, with frosted-glass panels. Light by default, dark on request.
+/* Palette from the team's reference: copper, slate blue-grey and indigo.
+   A light map, with dark frosted-glass panels floating over it.
    Colour carries meaning only where the legend says so. */
 .app {
   --bg: #e9edf3;
-  --glass: rgba(255, 255, 255, 0.74);
-  --glass-strong: rgba(255, 255, 255, 0.9);
-  --glass-border: rgba(30, 33, 64, 0.1);
-  --shadow: 0 10px 30px rgba(30, 33, 64, 0.12);
+  --glass: rgba(16, 20, 38, 0.8);
+  --glass-strong: rgba(16, 20, 38, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 12px 32px rgba(16, 20, 38, 0.28);
 
-  --ink: #1e2140;
-  --ink-soft: #5b6178;
-  --slate: #9aa9b8;
-  --track: #dde3ec;
+  --ink: #eef0f8;
+  --ink-soft: #a3abc4;
+  --slate: #7d8aa3;
+  --track: #2a3150;
 
-  --accent: #5b5bd6; /* indigo: our own UI and the study area */
-  --accent-ink: #ffffff;
+  --accent: #8b8bff; /* indigo: our own UI */
+  --accent-ink: #0d1120;
+  --map-area: #5b5bd6; /* the same indigo, darker so it reads on the light map */
 
   /* Meaning colours: copper/teal stay apart for red-green colour blindness. */
-  --slower: #c0673f;
-  --faster: #1b9a90;
-  --no-data: #b7bfca;
+  --slower: #ff8a57;
+  --faster: #3fd8c9;
+  --no-data: #5a6380;
 
-  --warn-bg: #f6e3d8;
-  --warn-ink: #7a3517;
+  --warn-bg: rgba(255, 138, 87, 0.16);
+  --warn-ink: #ffb08c;
 
   --radius: 16px;
   --font: 'Manrope Variable', system-ui, sans-serif;
@@ -30,31 +31,6 @@
   font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
-  color-scheme: light;
-}
-
-.app[data-theme='dark'] {
-  --bg: #0d1120;
-  --glass: rgba(18, 23, 42, 0.74);
-  --glass-strong: rgba(18, 23, 42, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-
-  --ink: #e8ebf5;
-  --ink-soft: #9aa3bd;
-  --slate: #6e7a92;
-  --track: #252c45;
-
-  --accent: #8b8bff;
-  --accent-ink: #0d1120;
-
-  --slower: #ff8a57;
-  --faster: #3fd8c9;
-  --no-data: #4a5168;
-
-  --warn-bg: rgba(255, 138, 87, 0.14);
-  --warn-ink: #ffb08c;
-
   color-scheme: dark;
 }
 

@@ -85,21 +85,6 @@
   color: var(--warn-ink);
 }
 
-.theme-toggle {
-  padding: 5px 12px;
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  color: var(--ink);
-}
-
 /* A / B / C as a segmented control in the middle of the top bar */
 
 .lanes {
@@ -187,7 +172,7 @@
 .key-no-data { border-top: 4px solid var(--no-data); border-radius: 2px; }
 .key-area {
   height: 10px;
-  border: 2px dashed var(--accent);
+  border: 2px dashed var(--map-area);
   border-radius: 3px;
 }
 
@@ -438,7 +423,7 @@
   border-top-color: var(--glass-border);
 }
 
-.app[data-theme='dark'] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+.maplibregl-ctrl-group .maplibregl-ctrl-icon {
   filter: invert(1);
 }
 
