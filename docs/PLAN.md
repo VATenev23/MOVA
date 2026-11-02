@@ -18,9 +18,9 @@ That's about 3.5 working weeks. Each week ends with a **gate**: a concrete thing
 
 | # | Decision | Who | By |
 |---|---|---|---|
-| D1 | Exact area and street to close in Meden Rudnik (must have at least 2 detours) | Both, after looking at the map together | Wed Nov 4 |
+| D1 | ✅ **Decided Nov 2:** close Петрова нива between Константин Петканов and Георги Попаянов. See `data/regions/meden-rudnik/` | Both | Wed Nov 4 |
 | D2 | Intervention catalog: the 6–8 changes "Find variants" may use (draft below) | Both | Thu Nov 5 |
-| D3 | When and where to record traffic (draft below) | Both | Thu Nov 5 |
+| D3 | When and where to film the first count (see "Traffic data"). No longer blocking | Both | Week 2 |
 | D4 | Who the supervising teacher (ръководител) is. Needed for the declaration and docs | Both | Fri Nov 6 |
 | D5 | Hosting: which Linux server, and who pays. Check the GitHub Student Developer Pack for free cloud credits first | Both | Wed Nov 18 |
 
@@ -37,7 +37,7 @@ Everything else in the brief is extra. Build this version first, end to end, the
 **Valeri (simulation & data)**
 - Install Python 3.12, SUMO (latest Windows release, set `SUMO_HOME`), and Node LTS.
 - Stage 0 (brief §16): a tiny hand-made network with 2 routes. Run baseline and closure with the same trips. Parse `tripinfo` into arrived / not departed / unroutable, with counts that add up. Make it repeatable with one command.
-- Export the chosen area from OpenStreetMap and import it with `netconvert`. Check the network: lanes, turns, traffic lights. Run baseline and closure with synthetic traffic, and **measure how long one run takes**.
+- Export the chosen area from OpenStreetMap and import it with `netconvert`. Check the network: lanes, turns, traffic lights. Run baseline and closure with the **assumed demand** (homes → centre, see "Traffic data"), and **measure how long one run takes**.
 - Write the first real **comparison JSON** (A vs B) and commit it as a labelled fixture for Iveta.
 
 **Iveta (product & UI)**
@@ -58,7 +58,7 @@ Everything else in the brief is extra. Build this version first, end to end, the
 - `packages/simulation`: apply interventions through plain XML + `netconvert`, plus traffic-light timing through additional files.
 - `apps/worker`: claim a job, run SUMO, upload results, report success or failure.
 - Job-queue endpoints in the API (`/internal/...`, brief §12–13): `FOR UPDATE SKIP LOCKED`, leases, heartbeat.
-- First traffic demand from the counts using SUMO's `routeSampler.py`.
+- Turn the homes → centre estimate into a SUMO trip file (demand v1, labelled "assumed"). When counts exist, adjust it to match them with SUMO's `routeSampler.py`.
 
 **Iveta**
 - `apps/api`: FastAPI, PostgreSQL + Alembic, login (HttpOnly cookie), regions, scenarios, experiments, and the comparison endpoint.
@@ -66,7 +66,7 @@ Everything else in the brief is extra. Build this version first, end to end, the
 - Frontend: log in → pick an intervention → run → poll the status → show the real comparison.
 
 **Together**
-- **Traffic counts on 2 weekday mornings** (see "Field work").
+- If possible: **film the Петрова нива / Георги Попаянов junction** for 30–60 min one weekday morning (see "Traffic data"). Nothing waits on it.
 - Daily: merge small PRs to `main` so integration never gets big and scary.
 
 **Gate 2 (Sun Nov 15):** in a browser, create a scenario, press run, and the worker runs real SUMO. The comparison appears from the database — no fixtures.
@@ -77,7 +77,7 @@ Everything else in the brief is extra. Build this version first, end to end, the
 - Recovery: an expired lease goes back to the queue, a late result from an old attempt is rejected, at most 3 attempts.
 - **Second worker on Iveta's laptop**, connecting over the network with a worker token.
 - Candidate generator from the catalog, keeping the closure mandatory. Run each candidate at traffic levels 0.8 / 1.0 / 1.2. Quality checks, non-dominated choice, rerun the finalists with more seeds.
-- Calibrate with count day 1; check against count day 2 (brief §8.3).
+- If counts exist: compare the assumed demand with them, adjust, and record the error (brief §8.3). A second count, if there is one, is used only for checking.
 
 **Iveta**
 - "Find variants" form showing the number of runs; progress as completed/total.
@@ -111,11 +111,17 @@ Everything else in the brief is extra. Build this version first, end to end, the
 - A backup video of the real system working, plus locally runnable demo data.
 - Prepare answers: where the traffic comes from, why to trust the numbers, what SUMO does vs what we wrote, what happens when a worker dies.
 
-## Field work: traffic counts (D3)
+## Traffic data: estimate first, count later (D3)
 
-- **Where:** 3–4 points: the main entries into the area and the key intersection next to the closed street, counting turning movements there.
-- **When:** two normal weekday mornings, e.g. 7:30–8:30. One is used for calibration, the other for checking. If school makes this impossible, record from a window or on a phone tripod, ask family to help, or record a shorter window and say so honestly.
-- **How:** record phone video, then count later in 10-minute bins in a shared spreadsheet (columns: point, direction/turn, interval, cars, notes). Write down the date, weather and anything unusual.
+Nothing in the build waits on filming. Results are labelled honestly at each step:
+
+1. **Assumed demand (now):** every residential building in OSM sends morning trips toward the Burgas centre, sized by its estimated homes. Method and assumptions are in `data/regions/meden-rudnik/README.md`. Data level: *working model*.
+2. **First count (week 2–3, if possible):** film the **Петрова нива / Георги Попаянов** junction, the busiest assumption, for 30–60 min on a normal weekday morning (e.g. 7:30–8:30). One phone on a window or tripod is enough.
+3. **More counts (optional):** a second morning or another entry point. Use it for checking, not tuning, so we can report an honest error. Data level: *checked against counts*.
+
+Counting the video: 10-minute bins in a shared spreadsheet (columns: point, direction/turn, interval, cars, notes). Write down the date, weather and anything unusual.
+
+Counting here makes the **method** trustworthy (homes per building, trips per home), and it can be reused for other districts. A new district would still need a quick spot check before calling it accurate.
 - **Traffic lights:** stopwatch the cycle and the green time for each direction over about 5 cycles at each signal in the area.
 - **Privacy:** only totals. No plates, no faces in what you keep.
 
@@ -158,7 +164,7 @@ Constraint for every candidate: **every residential zone stays reachable.** Mede
 
 | Week | Gate result | Notes |
 |---|---|---|
-| 1 | — | |
+| 1 | — | Nov 2: tools installed, Stage 0 done (PR #42), CI added, D1 decided (PR #43) |
 | 2 | — | |
 | 3 | — | |
 | 4 | — | |
