@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -86,43 +87,48 @@ def run_scenario(
     out_dir: Path,
 ) -> ScenarioResult:
     out_dir.mkdir(parents=True, exist_ok=True)
-    net = out_dir / "network.net.xml"
-    routes = out_dir / "routes.rou.xml"
-    tripinfo = out_dir / "tripinfo.xml"
-    statistics = out_dir / "statistics.xml"
+    # SUMO on Windows opens files through the ANSI code page, so absolute paths
+    # with non-Latin characters (e.g. a Cyrillic project folder) break. Copy
+    # the inputs next to the outputs and run every tool from out_dir with bare
+    # file names. The run folder then also keeps exactly what went in.
+    for path in (source.nodes, source.edges, source.trips):
+        shutil.copyfile(path, out_dir / path.name)
+    nodes, edges, trips = source.nodes.name, source.edges.name, source.trips.name
+    net, routes = "network.net.xml", "routes.rou.xml"
+    tripinfo, statistics = "tripinfo.xml", "statistics.xml"
     log = []
 
     netconvert_args = [
-        "--node-files", str(source.nodes),
-        "--edge-files", str(source.edges),
-        "--output-file", str(net),
+        "--node-files", nodes,
+        "--edge-files", edges,
+        "--output-file", net,
     ]
     if scenario.closed_edges:
         netconvert_args += ["--remove-edges.explicit", ",".join(scenario.closed_edges)]
-    log.append(("netconvert", sumo.run("netconvert", netconvert_args)))
+    log.append(("netconvert", sumo.run("netconvert", netconvert_args, cwd=out_dir)))
 
     # --ignore-errors keeps going when a trip has no route; those trips are
     # absent from the output and are counted as unroutable, not dropped.
     log.append(("duarouter", sumo.run("duarouter", [
-        "--net-file", str(net),
-        "--route-files", str(source.trips),
-        "--output-file", str(routes),
+        "--net-file", net,
+        "--route-files", trips,
+        "--output-file", routes,
         "--ignore-errors",
         "--seed", str(settings.seed),
-    ])))
+    ], cwd=out_dir)))
 
     log.append(("sumo", sumo.run("sumo", [
-        "--net-file", str(net),
-        "--route-files", str(routes),
+        "--net-file", net,
+        "--route-files", routes,
         "--begin", "0",
         "--end", str(settings.end),
         "--seed", str(settings.seed),
-        "--tripinfo-output", str(tripinfo),
+        "--tripinfo-output", tripinfo,
         "--tripinfo-output.write-unfinished",
         "--tripinfo-output.write-undeparted",
-        "--statistic-output", str(statistics),
+        "--statistic-output", statistics,
         "--no-step-log",
-    ])))
+    ], cwd=out_dir)))
 
     (out_dir / "tools.log").write_text(
         "".join(f"== {tool} ==\n{output}\n" for tool, output in log), encoding="utf-8"
@@ -130,11 +136,14 @@ def run_scenario(
 
     expected = read_expected_trips(source.trips)
     outcomes, unexpected = classify(
-        expected, read_routed_ids(routes), read_tripinfo(tripinfo), settings.end
+        expected,
+        read_routed_ids(out_dir / routes),
+        read_tripinfo(out_dir / tripinfo),
+        settings.end,
     )
     _write_outcomes_csv(out_dir / "trips.csv", outcomes)
     metrics = summarize(outcomes)
-    teleports = read_teleports(statistics)
+    teleports = read_teleports(out_dir / statistics)
 
     result = ScenarioResult(
         scenario=scenario,
@@ -142,7 +151,7 @@ def run_scenario(
         teleports=teleports,
         unexpected_ids=unexpected,
         quality_reasons=quality_reasons(metrics[ALL_GROUPS], teleports, unexpected),
-        files={p.name: sha256(p) for p in (net, routes, tripinfo, statistics)},
+        files={name: sha256(out_dir / name) for name in (net, routes, tripinfo, statistics)},
     )
     write_json(out_dir / "result.json", result.to_dict())
     return result

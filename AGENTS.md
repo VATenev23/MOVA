@@ -56,13 +56,16 @@ Two students work in parallel: **Valeri** (GitHub `VATenev23`, Claude Code + Cod
 
 ## Commands
 
-Windows PowerShell, from the repo root. Needs Python 3.12+ and SUMO 1.28 with `SUMO_HOME` set.
+Windows PowerShell, from the repo root. Needs Python 3.12+. SUMO 1.28 comes from the `eclipse-sumo` wheel (found automatically) or the Windows installer with `SUMO_HOME` set.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -e "packages/simulation[dev]"
-.venv\Scripts\python -m pytest              # unit + real-SUMO integration tests (skipped if SUMO is missing)
-.venv\Scripts\python -m simulation.stage0   # A vs B on the toy fixture -> runs/stage0/<timestamp>/
+.venv\Scripts\python -m pip install -e "packages/simulation[dev]" eclipse-sumo==1.28.0
+$env:REQUIRE_SUMO = "1"                       # fail, don't skip, the real-SUMO tests if SUMO is missing
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m simulation.stage0     # A vs B on the toy fixture -> runs/stage0/<timestamp>/
 ```
 
 Add more commands here only after they have worked on a clean machine.
+
+SUMO on Windows can't open absolute paths with non-Latin characters (team folders are Cyrillic). Run SUMO tools with `cwd=` the run folder and bare file names, as `pipeline.run_scenario` does. Never pass absolute paths to SUMO.

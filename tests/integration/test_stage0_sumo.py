@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -64,6 +65,20 @@ def test_run_writes_manifest_and_results(stage0):
     for key in ("A", "B"):
         assert (run_dir / key / "result.json").exists()
         assert (run_dir / key / "trips.csv").exists()
+
+
+def test_works_from_a_folder_with_non_latin_characters(stage0, tmp_path):
+    # SUMO on Windows opens files through the system ANSI code page, so a path
+    # like "Джон Атанасов 26-27" breaks on a Western-locale PC (Iveta's laptop)
+    # but works on a Bulgarian one. "é" and "路" are outside both code pages,
+    # so this fails on any Windows locale if absolute paths reach SUMO.
+    project = tmp_path / "Джон Атанасов 26-27 é 路"
+    fixture = project / "two-routes"
+    shutil.copytree(FIXTURE, fixture)
+    _, results, _ = run_stage0(fixture, project / "runs", sumo=SUMO)
+    _, reference, _ = stage0
+    for key in ("A", "B"):
+        assert results[key].metrics == reference[key].metrics
 
 
 def test_same_inputs_give_same_metrics(stage0, tmp_path):

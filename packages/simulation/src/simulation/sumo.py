@@ -33,12 +33,20 @@ class Sumo:
 
     @classmethod
     def find(cls) -> "Sumo":
-        """Find SUMO via SUMO_HOME, falling back to `sumo` on PATH."""
+        """Find SUMO via SUMO_HOME, the eclipse-sumo pip package, or `sumo` on PATH."""
         env_home = os.environ.get("SUMO_HOME")
         if env_home and _tool_path(Path(env_home), "sumo").exists():
             return cls(Path(env_home))
+        try:
+            import sumo  # eclipse-sumo wheel: `pip install eclipse-sumo`
+
+            pip_home = Path(sumo.SUMO_HOME)
+            if _tool_path(pip_home, "sumo").exists():
+                return cls(pip_home)
+        except ImportError:
+            pass
         on_path = shutil.which("sumo")
-        if on_path:
+        if on_path and _tool_path(Path(on_path).resolve().parent.parent, "sumo").exists():
             return cls(Path(on_path).resolve().parent.parent)
         raise SumoNotFoundError(
             "SUMO not found. Install it and set SUMO_HOME (see README)."
