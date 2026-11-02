@@ -20,8 +20,8 @@ Two students work in parallel: **Valeri** (GitHub `VATenev23`, Claude Code + Cod
 - Before starting: `git pull` on `main`, then branch. Keep branches short-lived and small.
 - Stay inside the area of your task. Don't reformat or "clean up" files you weren't asked to touch.
 - Area ownership (§18 of the brief):
-  - **Participant A — simulation & data:** `packages/simulation/`, `packages/analysis/`, `apps/worker/`, `data/`
-  - **Participant B — product & UI:** `apps/web/`
+  - **Valeri — simulation & data:** `packages/simulation/`, `packages/analysis/`, `apps/worker/`, `data/`
+  - **Iveta — product & UI:** `apps/web/`
   - **Shared — change only with agreement, call it out in the PR:** `apps/api/`, `packages/contracts/`, DB migrations, `compose.yaml`, this file
 - If an API contract or DB schema change is needed, say so explicitly instead of quietly changing both sides.
 
