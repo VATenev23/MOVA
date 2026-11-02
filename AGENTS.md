@@ -7,6 +7,7 @@ Instructions for every AI coding agent on this repo (Codex reads this file; Clau
 **Изпробвай града (Try the City)** — a web app that simulates a street closure in a real neighbourhood (Burgas, Meden Rudnik) with SUMO, compares traffic before/after (A/B/C), and searches a small catalog of allowed interventions for better trade-offs. Independent simulations run on separate workers — this is the "Distributed applications" entry for the John Atanasov IT tournament (registration by 29.11.2026, tournament 4–6.12.2026).
 
 - Full spec: `PROJECT_BRIEF.md` (Bulgarian, long). Don't re-read all of it every session — read the sections relevant to the task. Map: §4–5 scope, §7–9 simulation/metrics/search, §11–13 architecture/DB/API, §16–17 stages, §25 done-checklist.
+- Who does what and when: `docs/PLAN.md` (weekly gates, cut list, field work). Check the current week before picking up work.
 - `docs/concepts/` is decision history, not a spec.
 - Status: no application code yet. Next step is Stage 0 (§16): a tiny SUMO experiment with a baseline and a closed link.
 
