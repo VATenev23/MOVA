@@ -7,7 +7,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <h1 className="brand">
-          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <img src="/logo.png" alt="" width="28" height="28" />
           MOVA
         </h1>
         <span className="region">{MEDEN_RUDNIK.name}</span>
