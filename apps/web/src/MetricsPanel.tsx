@@ -113,7 +113,7 @@ export default function MetricsPanel({ scenario, result, base, changes }: Props)
         </p>
       )}
 
-      <div className={`float-card quality ${reasons.length ? 'quality-failed' : ''}`}>
+      <div className={`float-card quality ${reasons.length ? 'quality-failed' : 'quality-passed'}`}>
         {reasons.length ? (
           <>
             <strong>Не се препоръчва</strong>

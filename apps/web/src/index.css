@@ -1,30 +1,40 @@
-/* Direction A ("road lane"): black and white like the logo. Colour appears
-   only where it means something, and every colour has a legend entry. */
+/* "Asphalt": the app looks like the street it simulates. Dark asphalt, white
+   road markings, and the yellow of temporary roadwork markings for anything
+   about the closure. Other colour appears only where it means something, and
+   every colour has a legend entry. */
 :root {
-  --ink: #111111;
-  --ink-soft: #4b4b48;
-  --muted: #8a8a85;
-  --paper: #ffffff;
-  --paper-dim: #f4f4f1;
-  --line: #e2e2dd;
+  --asphalt: #16181b;
+  --asphalt-2: #1e2125;
+  --asphalt-3: #292d32;
+  --kerb: #3a3f46;
 
-  /* Meaning colours: coral/teal stay apart for red-green colour blindness. */
-  --slower: #d85a30;
-  --faster: #1d9e75;
-  --no-data: #b4b2a9;
+  --marking: #f2f0e6; /* road white */
+  --marking-dim: #a3a6a2;
+  --marking-faint: #6c7076;
 
-  /* Data-level warning: synthetic numbers must never look like measured ones. */
-  --warn-bg: #faeeda;
-  --warn-line: #ef9f27;
-  --warn-ink: #633806;
+  --roadwork: #f5c518; /* temporary markings, detour signs */
+  --roadwork-ink: #16181b;
+  --hazard: repeating-linear-gradient(
+    -45deg,
+    var(--roadwork) 0 7px,
+    var(--asphalt) 7px 14px
+  );
+
+  /* Meaning colours: orange/cyan stay apart for red-green colour blindness. */
+  --slower: #ff7a45;
+  --faster: #36c9c6;
+  --no-data: #5d6167;
 
   --radius: 10px;
-  --lane-dash: 1px dashed #b4b2a9;
+  --lane-dash: 1px dashed var(--marking-faint);
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: light;
+  --font-body: 'Fira Sans', system-ui, sans-serif;
+  --font-sign: 'Fira Sans Condensed', 'Fira Sans', system-ui, sans-serif;
+
+  font-family: var(--font-body);
+  color: var(--marking);
+  background: var(--asphalt);
+  color-scheme: dark;
 }
 
 body {

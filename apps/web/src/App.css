@@ -4,25 +4,50 @@
   height: 100vh;
 }
 
-/* Top bar */
+/* Top bar: its lower edge is a road centre line that slowly drives past. */
 
 .topbar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  padding: 10px 16px 12px;
+  background: var(--asphalt);
+}
+
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--marking) 0 26px, transparent 26px 52px);
+  opacity: 0.55;
+  animation: drive 3s linear infinite;
+}
+
+@keyframes drive {
+  to {
+    background-position: 52px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar::after {
+    animation: none;
+  }
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  font-size: 18px;
+  font-family: var(--font-sign);
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
 }
 
 .brand img {
@@ -34,23 +59,34 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
-  color: var(--ink-soft);
+  color: var(--marking-dim);
   font-size: 14px;
 }
 
 .context-sep {
-  width: 16px;
-  border-top: var(--lane-dash);
+  width: 18px;
+  border-top: 2px dashed var(--roadwork);
 }
 
+/* Data level as a road sign: plain when real, roadwork yellow when synthetic. */
 .data-level {
   margin-left: auto;
-  padding: 3px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink-soft);
-  font-size: 12px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--marking-faint);
+  border-radius: 6px;
+  color: var(--marking-dim);
+  font-family: var(--font-sign);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   white-space: nowrap;
+}
+
+.data-level-synthetic {
+  border-color: var(--roadwork-ink);
+  outline: 2px solid var(--roadwork);
+  background: var(--roadwork);
+  color: var(--roadwork-ink);
 }
 
 /* Full-screen map with floating panels */
@@ -79,11 +115,13 @@
   top: 16px;
   right: 56px; /* leave room for the zoom buttons */
   bottom: 32px;
-  width: 290px;
+  width: 300px;
   overflow-y: auto;
   display: grid;
+  grid-auto-rows: max-content; /* scroll instead of squashing cards */
   gap: 8px;
   align-content: start;
+  scrollbar-color: var(--kerb) transparent;
 }
 
 .overlay-bottom-left {
@@ -92,27 +130,29 @@
 }
 
 .float-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--asphalt-2);
+  border: 1px solid var(--kerb);
   border-radius: var(--radius);
 }
 
-/* A / B / C lanes */
+/* A / B / C as lanes: solid edge lines, dashed lane markings between. */
 
 .lanes {
   display: flex;
   overflow: hidden;
-  background: var(--paper);
-  border: 1px solid var(--ink);
+  background: var(--asphalt);
+  border: 2px solid var(--marking);
   border-radius: var(--radius);
 }
 
 .lane {
-  padding: 8px 14px;
+  padding: 9px 16px;
   border: 0;
-  border-right: var(--lane-dash);
+  border-right: 2px dashed var(--marking-faint);
   background: transparent;
-  font-size: 14px;
+  font-family: var(--font-sign);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -121,16 +161,21 @@
 }
 
 .lane:hover {
-  background: var(--paper-dim);
+  background: var(--asphalt-3);
+}
+
+.lane:focus-visible {
+  outline: 2px solid var(--roadwork);
+  outline-offset: -4px;
 }
 
 .lane[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--roadwork);
+  color: var(--roadwork-ink);
 }
 
 .lane-key {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 /* Metric cards */
@@ -143,28 +188,34 @@
 .metric {
   display: grid;
   gap: 2px;
-  padding: 10px 12px;
+  padding: 10px 14px 12px;
 }
 
 .metric-label {
-  color: var(--ink-soft);
+  color: var(--marking-dim);
+  font-family: var(--font-sign);
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .metric-value {
-  font-size: 24px;
-  font-weight: 600;
+  font-family: var(--font-sign);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .metric-unit {
-  color: var(--ink-soft);
-  font-size: 14px;
-  font-weight: 400;
+  color: var(--marking-dim);
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .delta {
-  color: var(--ink-soft);
+  color: var(--marking-dim);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -181,37 +232,55 @@
 .metric-note,
 .notice {
   margin: 0;
-  padding: 8px 12px;
-  color: var(--ink-soft);
+  padding: 10px 14px;
+  color: var(--marking-dim);
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .metric-error {
   color: var(--slower);
 }
 
+/* Synthetic-data notice looks like a roadwork barrier. */
 .notice {
-  border-color: var(--warn-line);
-  background: var(--warn-bg);
-  color: var(--warn-ink);
+  position: relative;
+  padding-top: 18px;
+  overflow: hidden;
+  color: var(--marking);
 }
 
-.data-level-synthetic {
-  border-color: var(--warn-line);
-  background: var(--warn-bg);
-  color: var(--warn-ink);
+.notice::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: var(--hazard);
 }
 
 /* Quality check */
 
 .quality {
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-size: 13px;
+}
+
+.quality strong {
+  font-family: var(--font-sign);
+  font-size: 15px;
+  letter-spacing: 0.02em;
 }
 
 .quality ul {
   margin: 4px 0 0;
   padding-left: 18px;
+  color: var(--marking-dim);
+}
+
+.quality-passed strong {
+  color: var(--faster);
 }
 
 .quality-failed {
@@ -226,15 +295,22 @@
 
 .accounting {
   display: grid;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 10px 14px 12px;
 }
 
 .accounting-bar {
   display: flex;
-  height: 8px;
-  overflow: hidden;
-  border-radius: 4px;
+  gap: 2px;
+  height: 10px;
+}
+
+.accounting-bar span:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+.accounting-bar span:last-child {
+  border-radius: 0 3px 3px 0;
 }
 
 .accounting-list {
@@ -244,6 +320,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--marking-dim);
   font-size: 12px;
 }
 
@@ -255,18 +332,18 @@
   border-radius: 50%;
 }
 
-.st-arrived { background: var(--ink); }
-.st-running { background: var(--muted); }
+.st-arrived { background: var(--marking); }
+.st-running { background: var(--marking-faint); }
 .st-not-departed { background: var(--no-data); }
 .st-unroutable { background: var(--slower); }
 .st-missing {
-  background: repeating-linear-gradient(45deg, var(--slower) 0 2px, var(--paper) 2px 4px);
+  background: repeating-linear-gradient(45deg, var(--slower) 0 2px, var(--asphalt) 2px 4px);
 }
 
 /* Groups */
 
 .groups {
-  padding: 10px 12px;
+  padding: 10px 14px;
 }
 
 .groups ul {
@@ -279,7 +356,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 10px;
-  padding: 4px 0;
+  padding: 5px 0;
   border-top: var(--lane-dash);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -288,6 +365,7 @@
 .group-name {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
+  color: var(--marking-dim);
 }
 
 /* Legend */
@@ -296,10 +374,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  max-width: 420px;
+  max-width: 440px;
   margin: 0;
   padding: 8px 12px;
   list-style: none;
+  color: var(--marking-dim);
   font-size: 13px;
 }
 
@@ -310,17 +389,43 @@
 }
 
 .key {
-  width: 20px;
+  width: 22px;
 }
 
 .key-slower { border-top: 4px solid var(--slower); }
 .key-faster { border-top: 4px solid var(--faster); }
-.key-closed { border-top: 3px dashed var(--ink); }
+.key-closed {
+  height: 6px;
+  background: var(--hazard);
+}
 .key-no-data { border-top: 4px solid var(--no-data); }
 .key-area {
   height: 10px;
-  border: 1.5px dashed var(--ink);
-  background: rgba(17, 17, 17, 0.04);
+  border: 1.5px dashed var(--roadwork);
+}
+
+/* MapLibre's own controls, repainted for asphalt. */
+
+.maplibregl-ctrl-group {
+  background: var(--asphalt-2);
+  border: 1px solid var(--kerb);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--kerb);
+}
+
+.maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: rgba(22, 24, 27, 0.8);
+  color: var(--marking-dim);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--marking-dim);
 }
 
 /* Phones: panels stack under the top bar and above the legend. */
@@ -342,16 +447,20 @@
     top: 12px;
   }
 
+  .lanes {
+    display: flex;
+  }
+
   .lane {
     flex: 1;
     padding: 8px 4px;
-    font-size: 13px;
+    font-size: 14px;
     white-space: nowrap;
   }
 
   /* Scrolls on its own and leaves the lower half of the map visible. */
   .overlay-top-right {
-    top: 58px;
+    top: 62px;
     left: 12px;
     right: 12px;
     bottom: auto;
@@ -359,12 +468,8 @@
     max-height: 45vh;
   }
 
-  .metric {
-    padding: 8px;
-  }
-
   .metric-value {
-    font-size: 18px;
+    font-size: 26px;
   }
 
   .overlay-bottom-left {
