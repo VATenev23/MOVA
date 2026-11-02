@@ -15,8 +15,8 @@ export default function TripAccounting({ metrics }: { metrics: GroupMetrics }) {
   const counted = STATUSES.reduce((sum, s) => sum + metrics[s.field], 0)
 
   return (
-    <div className="float-card accounting">
-      <span className="metric-label">
+    <div className="glass dock-card accounting">
+      <span className="dock-label">
         Отчетени {counted} от {metrics.expected} пътувания
       </span>
       <div className="accounting-bar" aria-hidden="true">

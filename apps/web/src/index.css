@@ -1,39 +1,60 @@
-/* "Asphalt": the app looks like the street it simulates. Dark asphalt, white
-   road markings, and the yellow of temporary roadwork markings for anything
-   about the closure. Other colour appears only where it means something, and
-   every colour has a legend entry. */
-:root {
-  --asphalt: #16181b;
-  --asphalt-2: #1e2125;
-  --asphalt-3: #292d32;
-  --kerb: #3a3f46;
+/* Palette from the team's reference: copper, slate blue-grey and indigo over a
+   tilted 3D map, with frosted-glass panels. Light by default, dark on request.
+   Colour carries meaning only where the legend says so. */
+.app {
+  --bg: #e9edf3;
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(30, 33, 64, 0.1);
+  --shadow: 0 10px 30px rgba(30, 33, 64, 0.12);
 
-  --marking: #f2f0e6; /* road white */
-  --marking-dim: #a3a6a2;
-  --marking-faint: #6c7076;
+  --ink: #1e2140;
+  --ink-soft: #5b6178;
+  --slate: #9aa9b8;
+  --track: #dde3ec;
 
-  --roadwork: #f5c518; /* temporary markings, detour signs */
-  --roadwork-ink: #16181b;
-  --hazard: repeating-linear-gradient(
-    -45deg,
-    var(--roadwork) 0 7px,
-    var(--asphalt) 7px 14px
-  );
+  --accent: #5b5bd6; /* indigo: our own UI and the study area */
+  --accent-ink: #ffffff;
 
-  /* Meaning colours: orange/cyan stay apart for red-green colour blindness. */
-  --slower: #ff7a45;
-  --faster: #36c9c6;
-  --no-data: #5d6167;
+  /* Meaning colours: copper/teal stay apart for red-green colour blindness. */
+  --slower: #c0673f;
+  --faster: #1b9a90;
+  --no-data: #b7bfca;
 
-  --radius: 10px;
-  --lane-dash: 1px dashed var(--marking-faint);
+  --warn-bg: #f6e3d8;
+  --warn-ink: #7a3517;
 
-  --font-body: 'Fira Sans', system-ui, sans-serif;
-  --font-sign: 'Fira Sans Condensed', 'Fira Sans', system-ui, sans-serif;
+  --radius: 16px;
+  --font: 'Manrope Variable', system-ui, sans-serif;
 
-  font-family: var(--font-body);
-  color: var(--marking);
-  background: var(--asphalt);
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+.app[data-theme='dark'] {
+  --bg: #0d1120;
+  --glass: rgba(18, 23, 42, 0.74);
+  --glass-strong: rgba(18, 23, 42, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  --ink: #e8ebf5;
+  --ink-soft: #9aa3bd;
+  --slate: #6e7a92;
+  --track: #252c45;
+
+  --accent: #8b8bff;
+  --accent-ink: #0d1120;
+
+  --slower: #ff8a57;
+  --faster: #3fd8c9;
+  --no-data: #4a5168;
+
+  --warn-bg: rgba(255, 138, 87, 0.14);
+  --warn-ink: #ffb08c;
+
   color-scheme: dark;
 }
 
