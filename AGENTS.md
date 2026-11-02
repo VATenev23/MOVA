@@ -14,7 +14,7 @@ Stack: Python + FastAPI + Pydantic, PostgreSQL + SQLAlchemy + Alembic, SUMO (`ne
 
 ## Team workflow (2 people, several agents)
 
-Two students work in parallel, each using Claude Code and/or Codex. To avoid agents overwriting each other:
+Two students work in parallel: **Valeri** (GitHub `VATenev23`, Claude Code + Codex) and **Iveta** (Claude Code). To avoid agents overwriting each other:
 
 - **Never commit directly to `main`.** One branch per task: `feat/…`, `fix/…`, `docs/…`, `chore/…`. Merge through a pull request that the *other* person reviews.
 - Before starting: `git pull` on `main`, then branch. Keep branches short-lived and small.
