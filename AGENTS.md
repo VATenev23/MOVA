@@ -56,4 +56,13 @@ Two students work in parallel: **Valeri** (GitHub `VATenev23`, Claude Code + Cod
 
 ## Commands
 
-None yet. Add the real commands here (setup, run, test, demo data) once they have worked on a clean machine.
+Windows PowerShell, from the repo root. Needs Python 3.12+ and SUMO 1.28 with `SUMO_HOME` set.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -e "packages/simulation[dev]"
+.venv\Scripts\python -m pytest              # unit + real-SUMO integration tests (skipped if SUMO is missing)
+.venv\Scripts\python -m simulation.stage0   # A vs B on the toy fixture -> runs/stage0/<timestamp>/
+```
+
+Add more commands here only after they have worked on a clean machine.

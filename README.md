@@ -16,7 +16,16 @@ Python · FastAPI · PostgreSQL · [SUMO](https://eclipse.dev/sumo/) · React ·
 
 ## Стартиране
 
-Инструкциите ще бъдат добавени, след като бъдат проверени на чиста среда.
+Нужни са Python 3.12+ и [SUMO](https://eclipse.dev/sumo/docs/Downloads.html) 1.28 с настроена променлива `SUMO_HOME`. Командите са за Windows PowerShell от главната папка на проекта.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -e "packages/simulation[dev]"
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m simulation.stage0
+```
+
+`simulation.stage0` пуска едни и същи пътувания върху малка изкуствена мрежа — базов вариант (A) и със затворена улица (B) — и записва резултатите в `runs/stage0/<време>/`. Това проверява софтуера, а не трафика на Бургас.
 
 ## Лиценз
 
