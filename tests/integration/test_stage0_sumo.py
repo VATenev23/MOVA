@@ -1,6 +1,7 @@
 """Runs real SUMO on the two-routes fixture (brief §19: baseline, detour, fully cut route)."""
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,9 @@ FIXTURE = Path(__file__).resolve().parents[2] / "data" / "fixtures" / "two-route
 try:
     SUMO = Sumo.find()
 except SumoNotFoundError:
+    # CI sets REQUIRE_SUMO so a broken install fails loudly instead of skipping.
+    if os.environ.get("REQUIRE_SUMO"):
+        raise
     SUMO = None
 
 pytestmark = pytest.mark.skipif(SUMO is None, reason="SUMO is not installed")
