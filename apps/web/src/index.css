@@ -1,0 +1,14 @@
+:root {
+  --text: #4b5563;
+  --text-strong: #111827;
+  --bg: #fff;
+  --border: #e5e7eb;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}

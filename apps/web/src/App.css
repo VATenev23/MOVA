@@ -1,0 +1,63 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-strong);
+}
+
+.region {
+  color: var(--text);
+}
+
+.workspace {
+  position: relative;
+  flex: 1;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.legend {
+  position: absolute;
+  left: 16px;
+  bottom: 32px;
+  max-width: 280px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+.swatch-area {
+  border: 2px dashed #1d4ed8;
+  background: rgba(29, 78, 216, 0.06);
+}
+
+.note {
+  margin: 6px 0 0;
+  color: var(--text);
+}
