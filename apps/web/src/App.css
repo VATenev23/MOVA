@@ -4,30 +4,56 @@
   height: 100vh;
 }
 
+/* Top bar */
+
 .topbar {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.topbar h1 {
-  margin: 0;
-  font-size: 20px;
-  color: var(--text-strong);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  letter-spacing: 0.04em;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
-.region {
-  color: var(--text);
+.brand img {
+  border-radius: 6px;
 }
+
+.context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.context-sep {
+  width: 16px;
+  border-top: var(--lane-dash);
+}
+
+.data-level {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Full-screen map with floating panels */
 
 .workspace {
   position: relative;
@@ -39,32 +65,195 @@
   inset: 0;
 }
 
-.legend {
+.overlay {
   position: absolute;
+  z-index: 1;
+}
+
+.overlay-top-left {
+  top: 16px;
   left: 16px;
-  bottom: 32px;
-  max-width: 280px;
-  padding: 10px 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+}
+
+.overlay-top-right {
+  top: 16px;
+  right: 56px; /* leave room for the zoom buttons */
+  width: 200px;
+}
+
+.overlay-bottom-left {
+  left: 16px;
+  bottom: 32px; /* stay above the map attribution */
+}
+
+.float-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* A / B / C lanes */
+
+.lanes {
+  display: flex;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.lane {
+  padding: 8px 14px;
+  border: 0;
+  border-right: var(--lane-dash);
+  background: transparent;
   font-size: 14px;
+  cursor: pointer;
 }
 
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-right: 8px;
-  vertical-align: -2px;
+.lane:last-child {
+  border-right: 0;
 }
 
-.swatch-area {
-  border: 2px dashed #1d4ed8;
-  background: rgba(29, 78, 216, 0.06);
+.lane:hover {
+  background: var(--paper-dim);
 }
 
-.note {
-  margin: 6px 0 0;
-  color: var(--text);
+.lane[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lane-key {
+  font-weight: 700;
+}
+
+/* Metric cards */
+
+.metrics {
+  display: grid;
+  gap: 8px;
+}
+
+.metric {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+}
+
+.metric-label {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Legend */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  max-width: 420px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key {
+  width: 20px;
+}
+
+.key-slower { border-top: 4px solid var(--slower); }
+.key-faster { border-top: 4px solid var(--faster); }
+.key-closed { border-top: 3px dashed var(--ink); }
+.key-no-data { border-top: 4px solid var(--no-data); }
+.key-area {
+  height: 10px;
+  border: 1.5px dashed var(--ink);
+  background: rgba(17, 17, 17, 0.04);
+}
+
+/* Phones: panels stack under the top bar and above the legend. */
+
+@media (max-width: 640px) {
+  .context-sep,
+  .context {
+    display: none;
+  }
+
+  /* Pinch to zoom instead; the buttons would cover the lanes. */
+  .maplibregl-ctrl-top-right {
+    display: none;
+  }
+
+  .overlay-top-left {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+
+  .lane {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .overlay-top-right {
+    top: 58px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .metric {
+    padding: 8px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+  }
+
+  .metric-empty {
+    grid-column: 1 / -1;
+  }
+
+  .overlay-bottom-left {
+    left: 12px;
+    right: 12px;
+    bottom: 56px; /* the attribution wraps to two lines here */
+  }
+
+  .legend {
+    gap: 4px 10px;
+    font-size: 12px;
+  }
 }

@@ -1,14 +1,32 @@
+/* Direction A ("road lane"): black and white like the logo. Colour appears
+   only where it means something, and every colour has a legend entry. */
 :root {
-  --text: #4b5563;
-  --text-strong: #111827;
-  --bg: #fff;
-  --border: #e5e7eb;
+  --ink: #111111;
+  --ink-soft: #4b4b48;
+  --muted: #8a8a85;
+  --paper: #ffffff;
+  --paper-dim: #f4f4f1;
+  --line: #e2e2dd;
+
+  /* Meaning colours: coral/teal stay apart for red-green colour blindness. */
+  --slower: #d85a30;
+  --faster: #1d9e75;
+  --no-data: #b4b2a9;
+
+  --radius: 10px;
+  --lane-dash: 1px dashed #b4b2a9;
 
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
 }
 
 body {
   margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
 }

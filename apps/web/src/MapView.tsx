@@ -11,6 +11,9 @@ setWorkerUrl(workerUrl)
 // Free OpenStreetMap-based basemap, no API key. Its style carries the OSM attribution.
 const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
 
+// Same as --ink in index.css: MapLibre paint properties can't read CSS variables.
+const STUDY_AREA_INK = '#111111'
+
 export default function MapView() {
   const container = useRef<HTMLDivElement>(null)
 
@@ -31,13 +34,13 @@ export default function MapView() {
         id: 'study-area-fill',
         type: 'fill',
         source: 'study-area',
-        paint: { 'fill-color': '#1d4ed8', 'fill-opacity': 0.06 },
+        paint: { 'fill-color': STUDY_AREA_INK, 'fill-opacity': 0.04 },
       })
       map.addLayer({
         id: 'study-area-outline',
         type: 'line',
         source: 'study-area',
-        paint: { 'line-color': '#1d4ed8', 'line-width': 2, 'line-dasharray': [3, 2] },
+        paint: { 'line-color': STUDY_AREA_INK, 'line-width': 1.5, 'line-dasharray': [3, 2] },
       })
     })
 
