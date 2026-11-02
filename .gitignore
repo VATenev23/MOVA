@@ -1,0 +1,45 @@
+# Secrets — only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+playwright-report/
+test-results/
+
+# Simulation outputs and caches (large, regenerable — see PROJECT_BRIEF.md §15)
+runs/
+outputs/
+cache/
+artifacts/
+*.sumocfg.bak
+data/**/raw/
+data/**/generated/
+
+# Local scratch
+tmp/
+
+# Personal agent/editor settings (shared .claude/settings.json is fine to commit)
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
