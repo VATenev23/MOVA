@@ -78,7 +78,12 @@
 .overlay-top-right {
   top: 16px;
   right: 56px; /* leave room for the zoom buttons */
-  width: 200px;
+  bottom: 32px;
+  width: 290px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  align-content: start;
 }
 
 .overlay-bottom-left {
@@ -152,11 +157,137 @@
   font-variant-numeric: tabular-nums;
 }
 
-.metric-empty {
+.metric-unit {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.delta {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-worse {
+  color: var(--slower);
+}
+
+.delta-better {
+  color: var(--faster);
+}
+
+.metric-empty,
+.metric-note,
+.notice {
   margin: 0;
   padding: 8px 12px;
   color: var(--ink-soft);
   font-size: 13px;
+}
+
+.metric-error {
+  color: var(--slower);
+}
+
+.notice {
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.data-level-synthetic {
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+/* Quality check */
+
+.quality {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.quality ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.quality-failed {
+  border-color: var(--slower);
+}
+
+.quality-failed strong {
+  color: var(--slower);
+}
+
+/* Trip accounting */
+
+.accounting {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.accounting-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.accounting-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.st-arrived { background: var(--ink); }
+.st-running { background: var(--muted); }
+.st-not-departed { background: var(--no-data); }
+.st-unroutable { background: var(--slower); }
+.st-missing {
+  background: repeating-linear-gradient(45deg, var(--slower) 0 2px, var(--paper) 2px 4px);
+}
+
+/* Groups */
+
+.groups {
+  padding: 10px 12px;
+}
+
+.groups ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 4px 0;
+  border-top: var(--lane-dash);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-name {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
 }
 
 /* Legend */
@@ -218,32 +349,22 @@
     white-space: nowrap;
   }
 
+  /* Scrolls on its own and leaves the lower half of the map visible. */
   .overlay-top-right {
     top: 58px;
     left: 12px;
     right: 12px;
+    bottom: auto;
     width: auto;
-  }
-
-  .metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    max-height: 45vh;
   }
 
   .metric {
     padding: 8px;
   }
 
-  .metric-label {
-    font-size: 11px;
-  }
-
   .metric-value {
     font-size: 18px;
-  }
-
-  .metric-empty {
-    grid-column: 1 / -1;
   }
 
   .overlay-bottom-left {

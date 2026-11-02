@@ -13,6 +13,11 @@
   --faster: #1d9e75;
   --no-data: #b4b2a9;
 
+  /* Data-level warning: synthetic numbers must never look like measured ones. */
+  --warn-bg: #faeeda;
+  --warn-line: #ef9f27;
+  --warn-ink: #633806;
+
   --radius: 10px;
   --lane-dash: 1px dashed #b4b2a9;
 
