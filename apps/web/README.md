@@ -1,4 +1,4 @@
-# apps/web
+# apps/web — MOVA
 
 Уеб интерфейсът: React + TypeScript + Vite, карта с [MapLibre GL JS](https://maplibre.org/).
 

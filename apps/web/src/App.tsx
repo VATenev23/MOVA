@@ -6,7 +6,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>Изпробвай града</h1>
+        <h1 className="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          MOVA
+        </h1>
         <span className="region">{MEDEN_RUDNIK.name}</span>
       </header>
       <main className="workspace">
