@@ -123,25 +123,41 @@ def percentile_nearest_rank(sorted_values: list[float], pct: float) -> float | N
     return sorted_values[max(rank, 1) - 1]
 
 
+QUALITY_MESSAGES = {
+    "unroutable": "{} trips have no route",
+    "missing_record": "{} routed trips have no SUMO record",
+    "unfinished": "{} trips did not finish inside the simulation window",
+    "teleports": "{} teleports",
+    "unexpected_record": "{} records match no expected trip",
+}
+
+
+def quality_codes(
+    metrics: GroupMetrics, teleports: int, unexpected_ids: list[str]
+) -> list[dict]:
+    """Why a run must not be recommended, as codes the UI can translate (brief §8.2).
+
+    Empty list means it passed. The codes are the ones in
+    packages/contracts/comparison.schema.json.
+    """
+    counts = {
+        "unroutable": metrics.unroutable,
+        "missing_record": metrics.missing,
+        "unfinished": metrics.running + metrics.not_departed,
+        "teleports": teleports,
+        "unexpected_record": len(unexpected_ids),
+    }
+    return [{"code": code, "count": n} for code, n in counts.items() if n]
+
+
 def quality_reasons(
     metrics: GroupMetrics, teleports: int, unexpected_ids: list[str]
 ) -> list[str]:
-    """Why a run must not be recommended. Empty list means it passed (brief §8.2)."""
-    reasons = []
-    if metrics.unroutable:
-        reasons.append(f"{metrics.unroutable} trips have no route")
-    if metrics.missing:
-        reasons.append(f"{metrics.missing} routed trips have no SUMO record")
-    if metrics.running or metrics.not_departed:
-        reasons.append(
-            f"{metrics.running + metrics.not_departed} trips did not finish "
-            "inside the simulation window"
-        )
-    if teleports:
-        reasons.append(f"{teleports} teleports")
-    if unexpected_ids:
-        reasons.append(f"{len(unexpected_ids)} records match no expected trip")
-    return reasons
+    """The same reasons as English sentences, for logs and the terminal report."""
+    return [
+        QUALITY_MESSAGES[r["code"]].format(r["count"])
+        for r in quality_codes(metrics, teleports, unexpected_ids)
+    ]
 
 
 def compare_groups(
@@ -152,7 +168,10 @@ def compare_groups(
     for group in sorted(set(base) | set(variant)):
         b, v = base.get(group), variant.get(group)
         if b is None or v is None:
-            result[group] = {"note": "group exists in only one scenario"}
+            result[group] = {
+                "note": "group exists in only one scenario",
+                "only_in": "variant" if b is None else "base",
+            }
             continue
         result[group] = {
             "completion_rate_change": v.completion_rate - b.completion_rate,

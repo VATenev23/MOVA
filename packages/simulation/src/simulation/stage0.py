@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .accounting import compare_groups
+from .contract import CONTRACT_FILE, comparison_document, write_comparison
 from .pipeline import (
     NetworkSource,
     Scenario,
@@ -57,15 +58,16 @@ def run_stage0(
         "groups": compare_groups(results["A"].metrics, results["B"].metrics),
     }
     write_json(run_dir / "comparison.json", comparison)
+    engine_version, revision = sumo.version(), _git_revision()
     write_json(run_dir / "manifest.json", {
         "schema_version": SCHEMA_VERSION,
         "run_id": run_dir.name,
         "created_at": created.isoformat(),
         "data_level": DATA_LEVEL,
-        "engine_version": sumo.version(),
+        "engine_version": engine_version,
         "python_version": platform.python_version(),
         "platform": platform.platform(),
-        "application_revision": _git_revision(),
+        "application_revision": revision,
         "input_hashes": source.hashes(),
         "parameters": {
             "end_s": settings.end,
@@ -76,6 +78,21 @@ def run_stage0(
             ],
         },
     })
+    write_comparison(run_dir / CONTRACT_FILE, comparison_document(
+        region_id=fixture_dir.name,
+        region_name=f"{fixture_dir.name}: synthetic test network, not Burgas",
+        data_level=DATA_LEVEL,
+        source={
+            "run_id": run_dir.name,
+            "engine_version": engine_version,
+            "application_revision": revision,
+            "created_at": created.isoformat(),
+            "input_hashes": source.hashes(),
+            "seeds": {"demand": None, "routing": settings.seed, "simulation": settings.seed},
+        },
+        end_s=settings.end,
+        results=results,
+    ))
     return run_dir, results, comparison
 
 

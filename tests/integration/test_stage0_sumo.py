@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from simulation.accounting import ALL_GROUPS
+from simulation.contract import CONTRACT_FILE, SCHEMA_FILE, rule_problems
 from simulation.stage0 import run_stage0
 from simulation.sumo import Sumo, SumoNotFoundError
 
@@ -65,6 +66,18 @@ def test_run_writes_manifest_and_results(stage0):
     for key in ("A", "B"):
         assert (run_dir / key / "result.json").exists()
         assert (run_dir / key / "trips.csv").exists()
+
+
+def test_run_writes_the_comparison_contract(stage0):
+    jsonschema = pytest.importorskip("jsonschema")
+    run_dir, _, _ = stage0
+    document = json.loads((run_dir / CONTRACT_FILE).read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
+    jsonschema.validate(document, schema, format_checker=jsonschema.FormatChecker())
+    assert rule_problems(document) == []
+    b = document["scenarios"][1]
+    assert b["quality"]["reasons"] == [{"code": "unroutable", "count": 20}]
+    assert "streets" not in document  # the toy network has no map projection
 
 
 def test_works_from_a_folder_with_non_latin_characters(stage0, tmp_path):
