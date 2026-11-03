@@ -11,7 +11,7 @@ const ITEMS = [
 
 export default function Legend() {
   return (
-    <ul className="float-card legend" aria-label="Легенда">
+    <ul className="glass legend" aria-label="Легенда">
       {ITEMS.map((item) => (
         <li key={item.label}>
           <span className={`key ${item.className}`} aria-hidden="true" />

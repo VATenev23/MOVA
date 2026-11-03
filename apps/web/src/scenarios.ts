@@ -7,11 +7,3 @@ export const SCENARIOS: { key: ScenarioKey; label: string }[] = [
   { key: 'B', label: 'Затворено' },
   { key: 'C', label: 'Вариант' },
 ]
-
-// Headline numbers for one scenario. null means "not computed / no arrivals",
-// never zero (AGENTS.md: null ≠ 0).
-export type HeadlineMetrics = {
-  completionRate: number | null // 0..1
-  meanTimeS: number | null
-  p90TimeS: number | null
-}
