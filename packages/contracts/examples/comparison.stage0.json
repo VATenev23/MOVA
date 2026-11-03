@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "experiment_id": null,
+  "region": {
+    "id": "two-routes",
+    "name": "two-routes: synthetic test network, not Burgas"
+  },
+  "data_level": "synthetic_fixture",
+  "source": {
+    "run_id": "20261103T141904791422Z",
+    "engine_version": "Eclipse SUMO sumo 1.28.0",
+    "application_revision": "6c82e6c9aa6cef5a5d7cca9a34866bc8c2e7a010",
+    "created_at": "2026-11-03T14:19:04.791422+00:00",
+    "input_hashes": {
+      "network.nod.xml": "153343d3cd51e4ce32c8f904d7f064eec03848b63079d4ac67fc7ebffe6bbeba",
+      "network.edg.xml": "defce9bac6984699131da01f065b6d506ca7f9d6ae4a96d824c5cc27804abfee",
+      "trips.xml": "94db82229a36049fa8d7931ff316bf2e1c60c134a7c57ce9780b485fca6dc11d"
+    },
+    "seeds": {
+      "demand": null,
+      "routing": 42,
+      "simulation": 42
+    }
+  },
+  "simulation_window": {
+    "begin_s": 0,
+    "end_s": 1800.0
+  },
+  "scenarios": [
+    {
+      "key": "A",
+      "label": "baseline",
+      "closed_edges": [],
+      "quality": {
+        "passed": true,
+        "teleports": 0,
+        "reasons": []
+      },
+      "groups": {
+        "all": {
+          "expected": 220,
+          "arrived": 220,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 69.20454545454545,
+          "p90_time_s": 76.0,
+          "total_time_s": 15225.0,
+          "total_time_is_lower_bound": false
+        },
+        "in->out": {
+          "expected": 200,
+          "arrived": 200,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 70.225,
+          "p90_time_s": 76.0,
+          "total_time_s": 14045.0,
+          "total_time_is_lower_bound": false
+        },
+        "in->spur": {
+          "expected": 20,
+          "arrived": 20,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 59.0,
+          "p90_time_s": 63.0,
+          "total_time_s": 1180.0,
+          "total_time_is_lower_bound": false
+        }
+      }
+    },
+    {
+      "key": "B",
+      "label": "main_a closed, no other measures",
+      "closed_edges": [
+        "main_a"
+      ],
+      "quality": {
+        "passed": false,
+        "teleports": 0,
+        "reasons": [
+          {
+            "code": "unroutable",
+            "count": 20
+          }
+        ]
+      },
+      "groups": {
+        "all": {
+          "expected": 220,
+          "arrived": 200,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 20,
+          "missing": 0,
+          "completion_rate": 0.9090909090909091,
+          "mean_time_s": 178.17,
+          "p90_time_s": 218.0,
+          "total_time_s": 35634.0,
+          "total_time_is_lower_bound": true
+        },
+        "in->out": {
+          "expected": 200,
+          "arrived": 200,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 178.17,
+          "p90_time_s": 218.0,
+          "total_time_s": 35634.0,
+          "total_time_is_lower_bound": false
+        },
+        "in->spur": {
+          "expected": 20,
+          "arrived": 0,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 20,
+          "missing": 0,
+          "completion_rate": 0.0,
+          "mean_time_s": null,
+          "p90_time_s": null,
+          "total_time_s": 0,
+          "total_time_is_lower_bound": true
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "base": "A",
+      "variant": "B",
+      "groups": {
+        "all": {
+          "completion_rate_change": -0.09090909090909094,
+          "mean_time_change_s": 108.96545454545453,
+          "mean_time_change_pct": 157.4541871921182,
+          "p90_time_change_s": 142.0,
+          "same_trips_completed": false
+        },
+        "in->out": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 107.945,
+          "mean_time_change_pct": 153.71306514773943,
+          "p90_time_change_s": 142.0,
+          "same_trips_completed": true
+        },
+        "in->spur": {
+          "completion_rate_change": -1.0,
+          "mean_time_change_s": null,
+          "mean_time_change_pct": null,
+          "p90_time_change_s": null,
+          "same_trips_completed": false
+        }
+      }
+    }
+  ]
+}
