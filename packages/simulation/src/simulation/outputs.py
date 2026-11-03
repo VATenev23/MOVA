@@ -34,10 +34,13 @@ class TripRecord:
 def read_expected_trips(trips_file: Path) -> list[ExpectedTrip]:
     trips = []
     for el in ET.parse(trips_file).getroot().iter("trip"):
+        # A <param key="group"> names the group when edge ids aren't readable
+        # (real networks); otherwise the group is the trip's from->to edges.
+        params = {p.attrib["key"]: p.attrib["value"] for p in el.iter("param")}
         trips.append(
             ExpectedTrip(
                 id=el.attrib["id"],
-                group=f"{el.attrib['from']}->{el.attrib['to']}",
+                group=params.get("group", f"{el.attrib['from']}->{el.attrib['to']}"),
                 desired_depart=float(el.attrib["depart"]),
             )
         )

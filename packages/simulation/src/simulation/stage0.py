@@ -100,16 +100,23 @@ def _fmt_s(delta: float | None) -> str:
     return "—" if delta is None else f"{delta:+.1f} s"
 
 
-def print_report(run_dir: Path, results: dict[str, ScenarioResult], comparison: dict) -> None:
-    print(f"Stage 0 run: {run_dir}")
-    print(f"Data level: {DATA_LEVEL} (not Burgas traffic)\n")
-    header = f"{'scenario':<9}{'group':<11}{'expected':>9}{'arrived':>8}{'running':>8}" \
+def print_report(
+    run_dir: Path,
+    results: dict[str, ScenarioResult],
+    comparison: dict,
+    title: str = "Stage 0 run",
+    data_level: str = f"{DATA_LEVEL} (not Burgas traffic)",
+) -> None:
+    print(f"{title}: {run_dir}")
+    print(f"Data level: {data_level}\n")
+    width = max(11, *(len(g) + 2 for r in results.values() for g in r.metrics))
+    header = f"{'scenario':<9}{'group':<{width}}{'expected':>9}{'arrived':>8}{'running':>8}" \
              f"{'not dep.':>9}{'no route':>9}{'missing':>8}{'mean s':>8}{'P90 s':>8}"
     print(header)
     print("-" * len(header))
     for key, result in results.items():
         for group, m in result.metrics.items():
-            print(f"{key:<9}{group:<11}{m.expected:>9}{m.arrived:>8}{m.running:>8}"
+            print(f"{key:<9}{group:<{width}}{m.expected:>9}{m.arrived:>8}{m.running:>8}"
                   f"{m.not_departed:>9}{m.unroutable:>9}{m.missing:>8}"
                   f"{_fmt(m.mean_time):>8}{_fmt(m.p90_time):>8}")
     print()

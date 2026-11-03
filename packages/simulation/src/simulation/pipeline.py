@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import shutil
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -20,13 +21,26 @@ from .outputs import read_expected_trips, read_routed_ids, read_teleports, read_
 from .sumo import Sumo
 
 
+EDGEDATA = "edgedata.xml"
+
+
 @dataclass(frozen=True)
 class NetworkSource:
-    """Plain XML network plus the trip demand. Never edit generated .net.xml (brief §7)."""
+    """The network plus the trip demand. Never edit generated .net.xml (brief §7).
 
-    nodes: Path
-    edges: Path
+    The network is either plain XML (`nodes` + `edges`, like the toy fixture)
+    or `net`, a network netconvert built from OpenStreetMap. Either way each
+    scenario rebuilds it with netconvert, which applies the closures.
+    """
+
     trips: Path
+    nodes: Path | None = None
+    edges: Path | None = None
+    net: Path | None = None
+
+    def __post_init__(self):
+        if (self.net is None) == (self.nodes is None or self.edges is None):
+            raise ValueError("give either nodes + edges or net")
 
     @classmethod
     def from_dir(cls, directory: Path) -> "NetworkSource":
@@ -36,8 +50,17 @@ class NetworkSource:
             trips=directory / "trips.xml",
         )
 
+    def files(self) -> list[Path]:
+        return [p for p in (self.nodes, self.edges, self.net, self.trips) if p is not None]
+
+    def netconvert_inputs(self) -> list[str]:
+        """netconvert options that read this network, with bare file names."""
+        if self.net is not None:
+            return ["--sumo-net-file", self.net.name]
+        return ["--node-files", self.nodes.name, "--edge-files", self.edges.name]
+
     def hashes(self) -> dict[str, str]:
-        return {p.name: sha256(p) for p in (self.nodes, self.edges, self.trips)}
+        return {p.name: sha256(p) for p in self.files()}
 
 
 @dataclass(frozen=True)
@@ -61,6 +84,7 @@ class ScenarioResult:
     unexpected_ids: list[str]
     quality_reasons: list[str]
     files: dict[str, str] = field(default_factory=dict)
+    wall_time_s: float | None = None  # real seconds the whole run took (brief §16, 0B)
 
     @property
     def quality_passed(self) -> bool:
@@ -76,6 +100,7 @@ class ScenarioResult:
             "teleports": self.teleports,
             "unexpected_trip_ids": self.unexpected_ids,
             "files": self.files,
+            "wall_time_s": self.wall_time_s,
         }
 
 
@@ -91,18 +116,15 @@ def run_scenario(
     # with non-Latin characters (e.g. a Cyrillic project folder) break. Copy
     # the inputs next to the outputs and run every tool from out_dir with bare
     # file names. The run folder then also keeps exactly what went in.
-    for path in (source.nodes, source.edges, source.trips):
+    started = time.perf_counter()
+    for path in source.files():
         shutil.copyfile(path, out_dir / path.name)
-    nodes, edges, trips = source.nodes.name, source.edges.name, source.trips.name
-    net, routes = "network.net.xml", "routes.rou.xml"
+    trips = source.trips.name
+    net, routes = "scenario.net.xml", "routes.rou.xml"
     tripinfo, statistics = "tripinfo.xml", "statistics.xml"
     log = []
 
-    netconvert_args = [
-        "--node-files", nodes,
-        "--edge-files", edges,
-        "--output-file", net,
-    ]
+    netconvert_args = [*source.netconvert_inputs(), "--output-file", net]
     if scenario.closed_edges:
         netconvert_args += ["--remove-edges.explicit", ",".join(scenario.closed_edges)]
     log.append(("netconvert", sumo.run("netconvert", netconvert_args, cwd=out_dir)))
@@ -117,9 +139,15 @@ def run_scenario(
         "--seed", str(settings.seed),
     ], cwd=out_dir)))
 
+    # Per-street numbers for the whole run (vehicles, travel time, time loss).
+    (out_dir / "edgedata.add.xml").write_text(
+        f'<additional><edgeData id="whole_run" file="{EDGEDATA}" excludeEmpty="true"/></additional>\n',
+        encoding="utf-8",
+    )
     log.append(("sumo", sumo.run("sumo", [
         "--net-file", net,
         "--route-files", routes,
+        "--additional-files", "edgedata.add.xml",
         "--begin", "0",
         "--end", str(settings.end),
         "--seed", str(settings.seed),
@@ -151,7 +179,8 @@ def run_scenario(
         teleports=teleports,
         unexpected_ids=unexpected,
         quality_reasons=quality_reasons(metrics[ALL_GROUPS], teleports, unexpected),
-        files={name: sha256(out_dir / name) for name in (net, routes, tripinfo, statistics)},
+        files={name: sha256(out_dir / name) for name in (net, routes, tripinfo, statistics, EDGEDATA)},
+        wall_time_s=round(time.perf_counter() - started, 2),
     )
     write_json(out_dir / "result.json", result.to_dict())
     return result

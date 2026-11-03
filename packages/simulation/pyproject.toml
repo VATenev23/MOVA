@@ -8,7 +8,8 @@ version = "0.0.1"
 description = "SUMO pipeline, trip accounting and metrics for Изпробвай града"
 requires-python = ">=3.12"
 license = "GPL-3.0-only"
-dependencies = []
+# sumolib reads SUMO networks; pyproj converts their metric coordinates to lat/lon.
+dependencies = ["sumolib==1.28.0", "pyproj>=3.6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
