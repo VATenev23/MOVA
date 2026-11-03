@@ -1,0 +1,77 @@
+# packages/contracts
+
+Shared data shapes between the simulation side (Python) and the web app (TypeScript). **Shared area:** change only with agreement between Valeri and Iveta, in its own PR, before building on it (AGENTS.md, PLAN.md "contracts first").
+
+## Comparison (draft v1, for agreement)
+
+[`comparison.schema.json`](comparison.schema.json) (JSON Schema 2020-12) describes the A/B/C results of one experiment. It is both:
+
+- the response of `GET /api/experiments/{id}/comparison`, and
+- the format of fixture files the web app reads before the API exists.
+
+[`examples/comparison.stage0.json`](examples/comparison.stage0.json) is a real Stage 0 run (`runs/stage0/20261103T141904791422Z`, commit 6c82e6c) rewritten in this shape. Every number is copied unchanged; only names and structure differ.
+
+### Rules the schema can't check
+
+The consumer must still check these, and refuse the data otherwise:
+
+- In every group, `arrived + running + not_departed + unroutable + missing == expected`.
+- `quality.passed` is true exactly when `quality.reasons` is empty.
+- A, B and C use the same trips: every scenario's `groups.all.expected` is equal.
+
+### What changes compared with today's Stage 0 output
+
+| Today (`result.json` / `comparison.json`) | Proposed | Why |
+|---|---|---|
+| Two files per scenario, plus `comparison.json` | One file with `scenarios` and `comparisons` | The web loads one thing; the API returns one thing |
+| `metrics` | `groups` | It's metrics *per group*; `all` must exist |
+| `mean_time`, `p90_time`, `total_time` | `mean_time_s`, `p90_time_s`, `total_time_s` | Units are part of the schema (brief §13.1) |
+| `mean_time_change`, `p90_time_change` | `mean_time_change_s`, `p90_time_change_s` | Same |
+| `quality.reasons`: English sentences | `[{ "code": "unroutable", "count": 20 }]` | The UI shows them in Bulgarian |
+| `teleports` next to `quality` | `quality.teleports` | It's part of the quality check |
+| `{"note": "group exists in only one scenario"}` | `{"only_in": "B"}` | Machine-readable |
+| `data_level`: `"synthetic fixture"` | `"synthetic_fixture"` | Enum codes without spaces |
+| Seed and window only in `manifest.json` | `source.seeds`, `simulation_window` | Needed to rerun and check (brief §13.4) |
+| — | `streets` (optional) | Per-street GeoJSON for the map; see below |
+
+### Streets (optional in v1)
+
+The web app can only colour streets and show the A|B swipe once a comparison has `streets`: a GeoJSON `FeatureCollection` in **WGS84**, one `LineString` per SUMO edge. Each street has:
+
+- `edge_id`, `name`, `length_m`;
+- `closed_in`: the scenarios where the street is closed;
+- per scenario: `vehicles` and `mean_travel_time_s`.
+
+The UI computes the changes. A change is `null` when either side is `null`.
+
+SUMO's coordinates are metric, so they need the network projection (`net.convertXY2LonLat` in `sumolib`) before they go in here. For Gate 1 (Sun Nov 8), the Meden Rudnik comparison needs this part.
+
+### Open questions for Valeri
+
+1. **Source of the street numbers.** Are `vehicles` and `mean_travel_time_s` from SUMO `edgeData` the right ones for the colours, or do you prefer `meanSpeed` / `timeLoss`?
+2. **Edges.** One feature per SUMO edge, or merge edges by street name? One per edge is simpler and honest; merging hides detail.
+3. **Time intervals.** Whole window only in v1, intervals (the brief's timeline) later?
+4. **Python side.** Generate Pydantic models from this schema, or write the models by hand and test them against the example?
+
+## Endpoints the web app needs first (week 2)
+
+From brief §13.2. Week 2 builds these in this order:
+
+| Endpoint | Returns |
+|---|---|
+| `POST /api/auth/login`, `GET /api/me` | Session cookie (HttpOnly), current user |
+| `GET /api/regions/{id}/network` | Street GeoJSON (WGS84) for the base map layer |
+| `POST /api/experiments` | `202 Accepted` + experiment id; the work runs on workers |
+| `GET /api/experiments/{id}` | Status and progress: jobs done / total |
+| `GET /api/experiments/{id}/comparison` | The comparison above |
+
+## Checking a file against the schema
+
+Any JSON Schema 2020-12 validator works. With Python:
+
+```powershell
+python -m pip install jsonschema
+python -c "import json, jsonschema; jsonschema.validate(json.load(open('packages/contracts/examples/comparison.stage0.json', encoding='utf-8')), json.load(open('packages/contracts/comparison.schema.json', encoding='utf-8')))"
+```
+
+No output means the file is valid.
