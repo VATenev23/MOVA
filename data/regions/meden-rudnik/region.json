@@ -1,0 +1,21 @@
+{
+  "id": "meden-rudnik",
+  "name": "ж.к. Меден рудник, Бургас",
+  "decided": "2026-11-02",
+  "decision": "D1 in docs/PLAN.md, discussion in issue #2",
+  "study_area": {
+    "status": "preliminary: revisit after the network import (#9) and the first runtime measurement",
+    "bbox_wgs84": {"south": 42.4546, "west": 27.4151, "north": 42.4636, "east": 27.4273},
+    "size_m": "about 1000 x 1000"
+  },
+  "closure": {
+    "street": "Петрова нива",
+    "osm_way": 332219043,
+    "between": ["Константин Петканов", "Георги Попаянов"],
+    "length_m": 346,
+    "direction": "one-way toward Георги Попаянов (toward the city centre)",
+    "lanes": 2
+  },
+  "time_window": "weekday morning peak (exact minutes set after the first runs)",
+  "data_level": "working model: real map, assumed demand, until traffic counts exist"
+}

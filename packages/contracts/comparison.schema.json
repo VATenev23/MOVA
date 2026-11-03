@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VATenev23/try-the-city/packages/contracts/comparison.schema.json",
+  "title": "Comparison",
+  "description": "A/B/C results of one experiment, as GET /api/experiments/{id}/comparison returns them and as fixture files store them. Times in seconds, lengths in metres, speeds in m/s, coordinates WGS84. null means 'not available' (for example no arrivals), never 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "region",
+    "data_level",
+    "source",
+    "simulation_window",
+    "scenarios",
+    "comparisons"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment_id": {
+      "description": "UUID of the experiment, or null for a fixture that was not run through the API.",
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "examples": ["meden-rudnik", "two-routes"] },
+        "name": { "type": "string" }
+      }
+    },
+    "data_level": {
+      "description": "How far the numbers can be trusted (AGENTS.md, data honesty rules).",
+      "enum": ["synthetic_fixture", "working_model", "validated"]
+    },
+    "source": {
+      "description": "Enough to rerun and check the numbers (brief §13.4).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine_version", "application_revision", "created_at", "input_hashes", "seeds"],
+      "properties": {
+        "run_id": { "type": ["string", "null"] },
+        "engine_version": { "type": "string", "examples": ["Eclipse SUMO sumo 1.28.0"] },
+        "application_revision": { "type": ["string", "null"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "input_hashes": {
+          "description": "SHA-256 of every input file, by file name.",
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "seeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["routing", "simulation"],
+          "properties": {
+            "demand": { "type": ["integer", "null"] },
+            "routing": { "type": "integer" },
+            "simulation": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "simulation_window": {
+      "description": "Model time, seconds from scenario start.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["begin_s", "end_s"],
+      "properties": {
+        "begin_s": { "type": "number", "minimum": 0 },
+        "end_s": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scenario" }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/comparison" }
+    },
+    "streets": {
+      "description": "Optional per-street results for the map. Required before the web app can colour streets or show the A|B swipe.",
+      "$ref": "#/$defs/streets"
+    }
+  },
+  "$defs": {
+    "scenario_key": { "enum": ["A", "B", "C"] },
+
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "closed_edges", "quality", "groups"],
+      "properties": {
+        "key": { "$ref": "#/$defs/scenario_key" },
+        "label": { "type": "string" },
+        "closed_edges": { "type": "array", "items": { "type": "string" } },
+        "quality": { "$ref": "#/$defs/quality" },
+        "groups": {
+          "description": "Metrics per origin->destination group. The key \"all\" is every trip and must be present.",
+          "type": "object",
+          "required": ["all"],
+          "additionalProperties": { "$ref": "#/$defs/group_metrics" }
+        }
+      }
+    },
+
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "reasons", "teleports"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "teleports": { "type": "integer", "minimum": 0 },
+        "reasons": {
+          "description": "Codes, not sentences, so the UI can show them in Bulgarian. Empty when passed.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "count"],
+            "properties": {
+              "code": { "enum": ["unroutable", "missing_record", "unfinished", "teleports", "unexpected_record"] },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+
+    "group_metrics": {
+      "description": "arrived + running + not_departed + unroutable + missing must equal expected.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected", "arrived", "running", "not_departed", "unroutable", "missing",
+        "completion_rate", "mean_time_s", "p90_time_s", "total_time_s", "total_time_is_lower_bound"
+      ],
+      "properties": {
+        "expected": { "type": "integer", "minimum": 0 },
+        "arrived": { "type": "integer", "minimum": 0 },
+        "running": { "type": "integer", "minimum": 0 },
+        "not_departed": { "type": "integer", "minimum": 0 },
+        "unroutable": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "completion_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mean_time_s": { "type": ["number", "null"], "minimum": 0 },
+        "p90_time_s": { "type": ["number", "null"], "minimum": 0 },
+        "total_time_s": { "type": "number", "minimum": 0 },
+        "total_time_is_lower_bound": { "type": "boolean" }
+      }
+    },
+
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "variant", "groups"],
+      "properties": {
+        "base": { "$ref": "#/$defs/scenario_key" },
+        "variant": { "$ref": "#/$defs/scenario_key" },
+        "groups": {
+          "description": "variant minus base, per group.",
+          "type": "object",
+          "required": ["all"],
+          "additionalProperties": { "$ref": "#/$defs/group_change" }
+        }
+      }
+    },
+
+    "group_change": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "completion_rate_change", "mean_time_change_s", "mean_time_change_pct",
+            "p90_time_change_s", "same_trips_completed"
+          ],
+          "properties": {
+            "completion_rate_change": { "type": "number", "minimum": -1, "maximum": 1 },
+            "mean_time_change_s": { "type": ["number", "null"] },
+            "mean_time_change_pct": {
+              "description": "null when the base is 0 or missing: a percentage is then meaningless.",
+              "type": ["number", "null"]
+            },
+            "p90_time_change_s": { "type": ["number", "null"] },
+            "same_trips_completed": { "type": "boolean" }
+          }
+        },
+        {
+          "description": "The group exists in only one of the two scenarios.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["only_in"],
+          "properties": { "only_in": { "$ref": "#/$defs/scenario_key" } }
+        }
+      ]
+    },
+
+    "streets": {
+      "description": "GeoJSON FeatureCollection, WGS84 (converted from SUMO's metric coordinates with the network projection).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "features"],
+      "properties": {
+        "type": { "const": "FeatureCollection" },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "geometry", "properties"],
+            "properties": {
+              "type": { "const": "Feature" },
+              "geometry": {
+                "type": "object",
+                "required": ["type", "coordinates"],
+                "properties": {
+                  "type": { "const": "LineString" },
+                  "coordinates": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        { "type": "number", "minimum": -180, "maximum": 180 },
+                        { "type": "number", "minimum": -90, "maximum": 90 }
+                      ],
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                }
+              },
+              "properties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["edge_id", "name", "length_m", "closed_in", "scenarios"],
+                "properties": {
+                  "edge_id": { "type": "string" },
+                  "name": { "type": ["string", "null"] },
+                  "length_m": { "type": "number", "minimum": 0 },
+                  "closed_in": {
+                    "description": "Scenarios in which this edge is closed.",
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/scenario_key" }
+                  },
+                  "scenarios": {
+                    "description": "Per scenario key. The UI computes changes (for example B - A); a change is null if either side is null.",
+                    "type": "object",
+                    "propertyNames": { "$ref": "#/$defs/scenario_key" },
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["vehicles", "mean_travel_time_s"],
+                      "properties": {
+                        "vehicles": { "type": "integer", "minimum": 0 },
+                        "mean_travel_time_s": { "type": ["number", "null"], "minimum": 0 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
