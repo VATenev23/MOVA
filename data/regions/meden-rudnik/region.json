@@ -8,6 +8,10 @@
     "bbox_wgs84": {"south": 42.4546, "west": 27.4151, "north": 42.4636, "east": 27.4273},
     "size_m": "about 1000 x 1000"
   },
+  "osm_extract": {
+    "why": "the demand routes every home in the wider area to the centre, so through traffic that crosses the study area is included",
+    "bbox_wgs84": {"south": 42.437, "west": 27.396, "north": 42.477, "east": 27.436}
+  },
   "closure": {
     "street": "Петрова нива",
     "osm_way": 332219043,
@@ -17,5 +21,15 @@
     "lanes": 2
   },
   "time_window": "weekday morning peak (exact minutes set after the first runs)",
+  "demand": {
+    "status": "assumption, not measured: replace with counts (PLAN.md, Traffic data)",
+    "centre_wgs84": {"lat": 42.4950, "lon": 27.4710},
+    "car_trips_per_home_per_hour": 0.1,
+    "why_this_level": "highest tested level (0.05 / 0.1 / 0.15 / 0.2) at which the baseline runs with no teleports; see README",
+    "depart_begin_s": 0,
+    "depart_end_s": 2400,
+    "seed": 42
+  },
+  "simulation": {"end_s": 3600, "seed": 42},
   "data_level": "working model: real map, assumed demand, until traffic counts exist"
 }
