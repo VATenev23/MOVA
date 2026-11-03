@@ -8,7 +8,7 @@ Instructions for every AI coding agent on this repo (Codex reads this file; Clau
 
 - Full spec: `PROJECT_BRIEF.md` (Bulgarian, long). Don't re-read all of it every session — read the sections relevant to the task. Map: §4–5 scope, §7–9 simulation/metrics/search, §11–13 architecture/DB/API, §16–17 stages, §25 done-checklist.
 - `docs/concepts/` is decision history, not a spec.
-- Status: no application code yet. Next step is Stage 0 (§16): a tiny SUMO experiment with a baseline and a closed link.
+- Status: Stage 0 done (toy network, A vs B, in `packages/simulation`). Next: import the Meden Rudnik network (#9, see `data/regions/meden-rudnik/`) and write results in the shape of `packages/contracts/comparison.schema.json`.
 
 Stack: Python + FastAPI + Pydantic, PostgreSQL + SQLAlchemy + Alembic, SUMO (`netconvert`, `duarouter`), React + TypeScript + Vite, MapLibre GL JS, Docker Compose, pytest, Playwright.
 
