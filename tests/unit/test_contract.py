@@ -31,6 +31,10 @@ def test_committed_comparison_files_follow_the_contract(path):
     assert rule_problems(document) == []
 
 
+def test_there_is_a_real_network_fixture():
+    assert any(load(p)["data_level"] == "working_model" for p in COMMITTED)
+
+
 @pytest.fixture
 def example():
     return load(ROOT / "packages/contracts/examples/comparison.stage0.json")
