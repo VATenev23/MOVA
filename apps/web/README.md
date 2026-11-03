@@ -17,6 +17,14 @@ npm run lint
 
 Отваряй сайта на `http://localhost:5173`, не `index.html` с двоен клик: тогава страницата остава празна.
 
+## Затворената улица
+
+`public/regions/meden-rudnik/closure.geojson` е отсечката на Петрова нива от решение D1 ([OSM way 332219043](https://www.openstreetmap.org/way/332219043), 346 м), свалена от OpenStreetMap API. Източникът, датата и лицензът (© участниците в OpenStreetMap, ODbL 1.0) са записани във файла. За да я свалиш наново, от главната папка на проекта:
+
+```powershell
+python apps/web/scripts/fetch_closure.py
+```
+
 ## Примерни данни
 
 `public/fixtures/stage0-two-routes.json` е направен от едно пускане на Stage 0, без промени в числата. За да го направиш наново, от главната папка на проекта:
