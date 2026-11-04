@@ -146,28 +146,56 @@
 }
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  display: grid;
+  gap: 8px;
   margin: 0;
   padding: 10px 14px;
-  list-style: none;
   color: var(--ink-soft);
   font-size: 12px;
 }
 
-.legend li {
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-item {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.legend-scale {
+  display: grid;
+  gap: 4px;
+}
+
+.legend-ramp {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
 }
 
 .key {
   width: 20px;
 }
 
-.key-slower { border-top: 4px solid var(--slower); border-radius: 2px; }
-.key-faster { border-top: 4px solid var(--faster); border-radius: 2px; }
+/* A line that gets thicker, like busy streets on the map. */
+.key-width {
+  height: 8px;
+  background: var(--slate);
+  clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+}
+
 /* Same as the closure on the map: dark dashes on a white casing. */
 .key-closed {
   height: 6px;
@@ -190,7 +218,52 @@
   white-space: nowrap;
   pointer-events: none;
 }
-.key-no-data { border-top: 4px solid var(--no-data); border-radius: 2px; }
+
+/* Street popup on click */
+.maplibregl-popup-content {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+
+.maplibregl-popup-content strong {
+  display: block;
+  font-size: 14px;
+}
+
+.maplibregl-popup-content table {
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.maplibregl-popup-content td {
+  padding: 2px 10px 2px 0;
+}
+
+.maplibregl-popup-content tr:first-child td {
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.maplibregl-popup-content .popup-edge td {
+  padding-top: 6px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--ink-soft);
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: rgba(16, 20, 38, 0.9); }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: rgba(16, 20, 38, 0.9); }
+.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: rgba(16, 20, 38, 0.9); }
+.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: rgba(16, 20, 38, 0.9); }
 .key-area {
   height: 10px;
   border: 2px dashed var(--map-area);
@@ -206,7 +279,7 @@
   right: 12px;
   bottom: 30px; /* above the map attribution */
   display: flex;
-  align-items: stretch;
+  align-items: flex-end; /* cards keep their own height */
   gap: 10px;
   overflow-x: auto;
   padding-bottom: 4px;
@@ -403,7 +476,15 @@
 /* Groups */
 
 .groups {
-  min-width: 240px;
+  min-width: 280px;
+  max-width: 340px;
+}
+
+/* Many origin->destination groups: scroll inside the card, keep the map visible. */
+.groups ul {
+  max-height: 116px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .groups ul {

@@ -32,7 +32,7 @@ function tone(value: number | null, higherIsWorse: boolean): string {
 }
 
 function changeOf(change: GroupChange | undefined) {
-  return change && !('note' in change) ? change : undefined
+  return change && !('only_in' in change) ? change : undefined
 }
 
 // Ring showing the share of expected trips that arrived.
@@ -41,7 +41,7 @@ function CompletionGauge({ result, change, baseKey }: {
   change: GroupChange | undefined
   baseKey: string
 }) {
-  const m = result.metrics[ALL_GROUPS]
+  const m = result.groups[ALL_GROUPS]
   const share = m.expected ? m.arrived / m.expected : 0
   const radius = 34
   const circumference = 2 * Math.PI * radius
@@ -77,14 +77,14 @@ function CompletionGauge({ result, change, baseKey }: {
 function TimeCompare({ label, hint, field, result, base, change }: {
   label: string
   hint?: string
-  field: 'mean_time' | 'p90_time'
+  field: 'mean_time_s' | 'p90_time_s'
   result: ScenarioResult
   base: ScenarioResult | undefined
   change: GroupChange | undefined
 }) {
-  const value = result.metrics[ALL_GROUPS][field]
-  const baseValue = base?.metrics[ALL_GROUPS][field] ?? null
-  const delta = changeOf(change)?.[field === 'mean_time' ? 'mean_time_change' : 'p90_time_change'] ?? null
+  const value = result.groups[ALL_GROUPS][field]
+  const baseValue = base?.groups[ALL_GROUPS][field] ?? null
+  const delta = changeOf(change)?.[field === 'mean_time_s' ? 'mean_time_change_s' : 'p90_time_change_s'] ?? null
   const max = Math.max(value ?? 0, baseValue ?? 0) || 1
   const rows = [
     ...(base ? [{ key: base.key, value: baseValue, className: 'bar-base' }] : []),
@@ -116,7 +116,7 @@ function TimeCompare({ label, hint, field, result, base, change }: {
 }
 
 function QualityCard({ result }: { result: ScenarioResult }) {
-  const reasons = qualityReasons(result.metrics[ALL_GROUPS], result.teleports)
+  const reasons = qualityReasons(result)
   return (
     <div className={`glass dock-card quality ${reasons.length ? 'quality-failed' : 'quality-passed'}`}>
       <span className="dock-label">Качество</span>
@@ -136,20 +136,20 @@ function GroupsCard({ result, changes }: {
   result: ScenarioResult
   changes: Record<string, GroupChange> | undefined
 }) {
-  const groups = Object.entries(result.metrics).filter(([name]) => name !== ALL_GROUPS)
+  const groups = Object.entries(result.groups).filter(([name]) => name !== ALL_GROUPS)
   if (!groups.length) return null
   return (
     <div className="glass dock-card groups">
       <span className="dock-label">По групи (откъде → докъде)</span>
       <ul>
         {groups.map(([name, m]) => {
-          const meanChange = changeOf(changes?.[name])?.mean_time_change ?? null
+          const meanChange = changeOf(changes?.[name])?.mean_time_change_s ?? null
           return (
             <li key={name} className="group-row">
               <span className="group-name">{name}</span>
               <span>{m.arrived} от {m.expected}</span>
               <span className={`delta ${tone(meanChange, true)}`}>
-                {meanChange === null ? seconds(m.mean_time) : signed(meanChange, 'сек')}
+                {meanChange === null ? seconds(m.mean_time_s) : signed(meanChange, 'сек')}
               </span>
             </li>
           )
@@ -175,17 +175,17 @@ export default function ComparisonDock({ scenario, result, base, changes }: Prop
   return (
     <section className="dock" aria-label={`Показатели за сценарий ${scenario}`}>
       <CompletionGauge result={result} change={allChange} baseKey={base?.key ?? 'A'} />
-      <TimeCompare label="Средно време" field="mean_time" result={result} base={base} change={allChange} />
+      <TimeCompare label="Средно време" field="mean_time_s" result={result} base={base} change={allChange} />
       <TimeCompare
         label="P90 време"
         hint="9 от 10 пътувания пристигат за това време или по-бързо"
-        field="p90_time"
+        field="p90_time_s"
         result={result}
         base={base}
         change={allChange}
       />
       <QualityCard result={result} />
-      <TripAccounting metrics={result.metrics[ALL_GROUPS]} />
+      <TripAccounting metrics={result.groups[ALL_GROUPS]} />
       <GroupsCard result={result} changes={changes} />
       {!sameTrips && base && (
         <p className="glass dock-card dock-note">
