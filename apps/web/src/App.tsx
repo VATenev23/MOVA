@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { DATA_LEVEL_LABELS, DATA_LEVEL_NOTES, loadComparison, type ComparisonData } from './comparison'
-import ComparisonDock from './ComparisonDock'
+import Clock from './Clock'
+import { ALL_GROUPS, changeOf, DATA_LEVEL_LABELS, DATA_LEVEL_NOTES, loadComparison, type ComparisonData } from './comparison'
 import Legend from './Legend'
 import MapView from './MapView'
-import { maxChange } from './streetColors'
+import Panel from './Panel'
+import { CompletionPanel, GroupsPanel, QualityPanel, TimePanel } from './ResultPanels'
 import ScenarioSwitch from './ScenarioSwitch'
+import { maxChange } from './streetColors'
+import TripAccounting from './TripAccounting'
 import { MEDEN_RUDNIK } from './region'
 import type { ScenarioKey } from './scenarios'
 import './App.css'
@@ -36,34 +39,43 @@ export default function App() {
   const result = data?.scenarios.find((s) => s.key === scenario)
   const comparison = data?.comparisons.find((c) => c.variant === scenario)
   const base = data?.scenarios.find((s) => s.key === comparison?.base)
+  const changes = comparison?.groups
   // Anything not checked against counts on site gets the warning style.
   const unverified = data !== null && data.data_level !== 'validated'
   const streets = data?.streets?.features
+  const sameTrips = changeOf(changes?.[ALL_GROUPS])?.same_trips_completed ?? true
 
   return (
     <div className="app">
       <MapView streets={streets} scenario={scenario} />
 
-      <header className="glass topbar">
+      <header className="topbar">
         <div className="topbar-start">
-          <h1 className="brand">
-            <img src="/logo.png" alt="" width="30" height="30" />
-            MOVA
-          </h1>
-          <span className="context">
-            {data?.region.name ?? MEDEN_RUDNIK.name} · Затваряне: {MEDEN_RUDNIK.closedStreet}
-          </span>
+          <img src="/logo.png" alt="" width="32" height="32" />
+          <div>
+            <h1 className="brand">MOVA</h1>
+            <span className="context">
+              {data?.region.name ?? MEDEN_RUDNIK.name} · затваряне: {MEDEN_RUDNIK.closedStreet}
+            </span>
+          </div>
         </div>
         <ScenarioSwitch selected={scenario} onSelect={setScenario} />
         <div className="topbar-end">
-          <span className={`data-level ${unverified ? 'data-level-synthetic' : ''}`}>
+          <span className={`data-level ${unverified ? 'data-level-warn' : ''}`}>
             {data ? DATA_LEVEL_LABELS[data.data_level] : 'Още няма резултати'}
           </span>
+          <Clock />
         </div>
       </header>
 
-      <aside className="side">
-        {data && unverified && <p className="glass notice">{DATA_LEVEL_NOTES[data.data_level]}</p>}
+      <aside className="column column-left" aria-label="Данни и пътувания">
+        {data && unverified && (
+          <Panel title="Ниво на данните" className="notice">
+            <p>{DATA_LEVEL_NOTES[data.data_level]}</p>
+          </Panel>
+        )}
+        {result && <TripAccounting metrics={result.groups[ALL_GROUPS]} />}
+        {result && <GroupsPanel result={result} changes={changes} />}
         <Legend
           scenario={scenario}
           maxChange={streets ? maxChange(streets, scenario) : 0}
@@ -71,15 +83,35 @@ export default function App() {
         />
       </aside>
 
-      {load.status === 'loading' && (
-        <section className="dock"><p className="glass dock-card dock-empty">Зареждам резултатите…</p></section>
-      )}
-      {load.status === 'error' && (
-        <section className="dock"><p className="glass dock-card dock-empty dock-error">{load.message}</p></section>
-      )}
-      {data && (
-        <ComparisonDock scenario={scenario} result={result} base={base} changes={comparison?.groups} />
-      )}
+      <aside className="column column-right" aria-label={`Показатели за сценарий ${scenario}`}>
+        {load.status === 'loading' && <Panel title="Резултати"><p>Зареждам резултатите…</p></Panel>}
+        {load.status === 'error' && (
+          <Panel title="Резултати" className="error"><p>{load.message}</p></Panel>
+        )}
+        {data && !result && (
+          <Panel title={`Сценарий ${scenario}`}><p>Сценарий {scenario} още не е изчислен.</p></Panel>
+        )}
+        {result && (
+          <>
+            <CompletionPanel result={result} change={changes?.[ALL_GROUPS]} baseKey={base?.key ?? 'A'} />
+            <TimePanel title="Средно време" field="mean_time_s" result={result} base={base} change={changes?.[ALL_GROUPS]} />
+            <TimePanel
+              title="P90 време"
+              hint="9 от 10 пътувания пристигат за това време или по-бързо"
+              field="p90_time_s"
+              result={result}
+              base={base}
+              change={changes?.[ALL_GROUPS]}
+            />
+            <QualityPanel result={result} />
+            {!sameTrips && base && (
+              <Panel title="Внимание">
+                <p>Завършилите пътувания не са едни и същи в {base.key} и {scenario}. Сравнявай времената внимателно.</p>
+              </Panel>
+            )}
+          </>
+        )}
+      </aside>
     </div>
   )
 }

@@ -2,16 +2,16 @@ import type { StreetFeature } from './comparison'
 import type { ScenarioKey } from './scenarios'
 
 // Street colours on the map and in the legend. MapLibre paint can't read CSS
-// variables, so they live here as plain values.
+// variables, so they live here as plain values (same as index.css).
 export const MAP_COLORS = {
-  area: '#5b5bd6',
-  building: '#d3d9e4',
-  volume: '#5b5bd6', // scenario A: how many cars, no change to show
-  more: '#c0673f', // more cars than in A
-  same: '#9aa9b8',
-  fewer: '#1b9a90', // fewer cars than in A
-  noData: '#b7bfca',
-  closure: '#1e2140',
+  area: '#2ee6a6',
+  building: '#0e3d33',
+  volume: '#2ee6a6', // scenario A: how many cars, no change to show
+  more: '#ffa940', // more cars than in A
+  same: '#2b5c50',
+  fewer: '#22d3ee', // fewer cars than in A
+  noData: '#1e3a34',
+  closure: '#ff4d5e', // red dashes on a white casing, like a road barrier
 }
 
 // Largest change in cars on any street, so the colour scale fits the data.
