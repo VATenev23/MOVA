@@ -134,9 +134,10 @@ export function QualityPanel({ result }: { result: ScenarioResult }) {
 
 // Ranking of origin -> destination groups by how much their mean time changed
 // against the base scenario; for A itself, by mean time.
-export function GroupsPanel({ result, changes }: {
+export function GroupsPanel({ result, changes, baseKey = 'A' }: {
   result: ScenarioResult
   changes: Record<string, GroupChange> | undefined
+  baseKey?: string
 }) {
   const rows = Object.entries(result.groups)
     .filter(([name]) => name !== ALL_GROUPS)
@@ -151,7 +152,7 @@ export function GroupsPanel({ result, changes }: {
   return (
     <Panel
       title={changes ? 'Кой губи и кой печели' : 'Средно време по групи'}
-      aside={changes ? 'средно време спрямо A' : 'откъде → докъде'}
+      aside={changes ? `средно време спрямо ${baseKey}` : 'откъде → докъде'}
       className="groups"
     >
       <ol className="ranking">

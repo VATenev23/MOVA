@@ -37,10 +37,18 @@ export type GroupMetrics = {
 
 export type QualityCode = 'unroutable' | 'missing_record' | 'unfinished' | 'teleports' | 'unexpected_record'
 
+export type AppliedIntervention = {
+  id: string
+  variant: string | null
+  label: string
+  changes_routes: boolean
+}
+
 export type ScenarioResult = {
   key: ScenarioKey
   label: string
   closed_edges: string[]
+  interventions?: AppliedIntervention[] // only C: what was added on top of the closure
   quality: { passed: boolean; teleports: number; reasons: { code: QualityCode; count: number }[] }
   groups: Record<string, GroupMetrics>
 }
@@ -141,15 +149,21 @@ export async function loadComparison(url: string): Promise<ComparisonData> {
   if (!response.ok) {
     throw new Error(`Файлът с резултати не се зареди (${response.status}).`)
   }
-  let data: ComparisonData
+  let data: unknown
   try {
-    data = (await response.json()) as ComparisonData
+    data = await response.json()
   } catch {
     // The dev server answers a missing file with index.html, which isn't JSON.
     throw new Error('Файлът с резултати липсва или не е JSON.')
   }
-  if (!Array.isArray(data.scenarios) || !Array.isArray(data.comparisons)) {
-    throw new Error('Файлът с резултати няма очаквания формат.')
+  return checkedComparison(data)
+}
+
+// The same checks for a comparison from the API as for one from a file.
+export function checkedComparison(raw: unknown): ComparisonData {
+  const data = raw as ComparisonData
+  if (!data || !Array.isArray(data.scenarios) || !Array.isArray(data.comparisons)) {
+    throw new Error('Резултатите нямат очаквания формат.')
   }
   checkRules(data)
   return data

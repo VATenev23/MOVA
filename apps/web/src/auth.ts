@@ -11,7 +11,7 @@ export const ROLE_LABELS: Record<User['role'], string> = {
 }
 
 const CSRF_COOKIE = 'mova_csrf'
-const CSRF_HEADER = 'X-CSRF-Token'
+export const CSRF_HEADER = 'X-CSRF-Token'
 
 // What went wrong, in words for the person in front of the screen.
 export class AuthError extends Error {}
@@ -26,7 +26,7 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
   }
 }
 
-function csrfToken(): string {
+export function csrfToken(): string {
   const cookie = document.cookie.split('; ').find((c) => c.startsWith(`${CSRF_COOKIE}=`))
   return cookie ? decodeURIComponent(cookie.slice(CSRF_COOKIE.length + 1)) : ''
 }
