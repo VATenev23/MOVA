@@ -9,7 +9,7 @@ Instructions for every AI coding agent on this repo (Codex reads this file; Clau
 - Full spec: `PROJECT_BRIEF.md` (Bulgarian, long). Don't re-read all of it every session — read the sections relevant to the task. Map: §4–5 scope, §7–9 simulation/metrics/search, §11–13 architecture/DB/API, §16–17 stages, §25 done-checklist.
 - Who does what and when: `docs/PLAN.md` (weekly gates, cut list, field work). Check the current week before picking up work.
 - `docs/concepts/` is decision history, not a spec.
-- Status: no application code yet. Next step is Stage 0 (§16): a tiny SUMO experiment with a baseline and a closed link.
+- Status: Stage 0 done (toy network, A vs B, in `packages/simulation`). Next: import the Meden Rudnik network (#9, see `data/regions/meden-rudnik/`) and write results in the shape of `packages/contracts/comparison.schema.json`.
 
 Stack: Python + FastAPI + Pydantic, PostgreSQL + SQLAlchemy + Alembic, SUMO (`netconvert`, `duarouter`), React + TypeScript + Vite, MapLibre GL JS, Docker Compose, pytest, Playwright.
 
@@ -57,4 +57,16 @@ Two students work in parallel: **Valeri** (GitHub `VATenev23`, Claude Code + Cod
 
 ## Commands
 
-None yet. Add the real commands here (setup, run, test, demo data) once they have worked on a clean machine.
+Windows PowerShell, from the repo root. Needs Python 3.12+. SUMO 1.28 comes from the `eclipse-sumo` wheel (found automatically) or the Windows installer with `SUMO_HOME` set.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -e "packages/simulation[dev]" eclipse-sumo==1.28.0
+$env:REQUIRE_SUMO = "1"                       # fail, don't skip, the real-SUMO tests if SUMO is missing
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m simulation.stage0     # A vs B on the toy fixture -> runs/stage0/<timestamp>/
+```
+
+Add more commands here only after they have worked on a clean machine.
+
+SUMO on Windows can't open absolute paths with non-Latin characters (team folders are Cyrillic). Run SUMO tools with `cwd=` the run folder and bare file names, as `pipeline.run_scenario` does. Never pass absolute paths to SUMO.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One-way, single-lane edges. "main_a" is the street closed in scenario B.
+     in -> main_a -> main_b -> out   short route, 50 km/h
+     in -> detour_a -> detour_b -> out   longer detour, 30 km/h
+     main_a -> spur   destination reachable only through main_a -->
+<edges>
+    <edge id="in"       from="W" to="X" numLanes="1" speed="13.89"/>
+    <edge id="main_a"   from="X" to="M" numLanes="1" speed="13.89"/>
+    <edge id="main_b"   from="M" to="Y" numLanes="1" speed="13.89"/>
+    <edge id="out"      from="Y" to="E" numLanes="1" speed="13.89"/>
+    <edge id="detour_a" from="X" to="S" numLanes="1" speed="8.33"/>
+    <edge id="detour_b" from="S" to="Y" numLanes="1" speed="8.33"/>
+    <edge id="spur"     from="M" to="P" numLanes="1" speed="8.33"/>
+</edges>

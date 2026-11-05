@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stage 0 toy network (synthetic, not Burgas). Coordinates in metres. -->
+<nodes>
+    <node id="W" x="0"   y="0"    type="priority"/>
+    <node id="X" x="200" y="0"    type="priority"/>
+    <node id="M" x="400" y="0"    type="priority"/>
+    <node id="Y" x="600" y="0"    type="priority"/>
+    <node id="E" x="800" y="0"    type="priority"/>
+    <node id="S" x="400" y="-250" type="priority"/>
+    <node id="P" x="400" y="150"  type="priority"/>
+</nodes>

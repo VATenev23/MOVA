@@ -1,0 +1,19 @@
+{
+  "about": "Repeatable fixes to the OSM import (brief §6.5). Applied by simulation.region with netconvert after the import; never by editing .net.xml. Each fix says why and how sure we are.",
+  "remove_osm_ways": [
+    {
+      "ways": [1564647821, 1564647822],
+      "reason": "Duplicates: they run over exactly the same OSM nodes as the end of way 179875944 (Георги Попаянов, 1903039776 -> 288270181). netconvert turned them into parallel 0-6 m edges next to the Петрова нива junction and warned 'Not joining junctions ... (parallel incoming)'.",
+      "checked": "2026-11-03, OSM data only; confirm on site and report upstream to OSM"
+    }
+  ],
+  "set_lanes": [
+    {
+      "osm_way": 179875944,
+      "between_osm_nodes": ["1903039776", "1903039770", "11593958564", "288269146", "288270181"],
+      "lanes": 2,
+      "reason": "About 20 m of Георги Попаянов between the Петрова нива junction (2 lanes in) and way 1050188790 (lanes=4, 2 per direction). The way has no lanes tag, so it was imported with 1 lane per direction, which made a bottleneck that jammed the baseline.",
+      "checked": "2026-11-03, assumption from the neighbouring ways; confirm on site"
+    }
+  ]
+}

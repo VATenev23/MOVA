@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mova-worker"
+version = "0.0.1"
+description = "MOVA worker: claims simulation jobs from the API, runs SUMO, reports results (brief §12)"
+requires-python = ">=3.12"
+license = "GPL-3.0-only"
+# Talks HTTP with the standard library only. Also needs the simulation package
+# from this repository: pip install -e packages/simulation -e apps/worker
+dependencies = []
+
+[project.optional-dependencies]
+# The end-to-end tests start the real API, so they need it installed too:
+# pip install -e "apps/api[dev]"
+dev = ["pytest>=8", "uvicorn>=0.54,<1"]
+
+[project.scripts]
+mova-worker = "mova_worker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

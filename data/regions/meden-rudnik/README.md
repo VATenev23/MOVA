@@ -33,10 +33,98 @@ This is an assumption for **ranking streets**, not a measurement. Buildings and 
 
 Plan: use this as the first demand assumption, then check it with counts. The single most useful spot to film is the **Петрова нива / Георги Попаянов** junction.
 
+## Running the area in SUMO (#9)
+
+```powershell
+.venv\Scripts\python -m simulation.region data/regions/meden-rudnik
+```
+
+The first run downloads the OSM extract (`osm_extract` in `region.json`, ~4 MB, one request to the OSM API) into `raw/`. Every run then:
+
+1. converts the study area with `netconvert`, using [`data/sumo/bg-urban.typ.xml`](../../sumo/bg-urban.typ.xml) (urban speeds of 50 km/h instead of SUMO's rural defaults), and writes `generated/osm.net.xml`;
+2. applies [`network-fixes.json`](network-fixes.json) with `netconvert` and writes `generated/base.net.xml`;
+3. finds the SUMO edges of the closed way 332219043. Today that is one edge, `332219043#0` (332 m, 2 lanes), and the run's `manifest.json` records it;
+4. builds the assumed demand and writes `generated/trips.xml`;
+5. runs A (baseline) and B (Петрова нива closed) with identical trips, into `runs/meden-rudnik/<time>/`.
+
+`raw/`, `generated/` and `runs/` are not committed. A run records the OSM download time and hash, every input hash, the fixes and the timings.
+
+### The network
+
+The import keeps roads from `residential` up to `primary`, inside the study area. That gives 190 edges, 10 named streets and 1 traffic light (on бул. Коджакафалията). Traffic enters and leaves at about 20 dead ends on the edge of the area.
+
+OSM has more traffic signals around Петрова нива than SUMO kept: `--tls.guess-signals` and `--tls.discard-simple` merged or dropped some. Checking them on site is still open.
+
+Fixes so far, with the reason for each in `network-fixes.json`:
+
+- Two OSM ways that duplicate the end of Георги Попаянов are removed. They made parallel 0–6 m edges next to the Петрова нива junction.
+- About 20 m of Георги Попаянов between Петрова нива and the 4-lane section get 2 lanes per direction instead of 1. This is an assumption: the way has no `lanes` tag.
+
+### The demand
+
+The demand follows the same homes → centre assumption as the ranking above, now turned into trips:
+
+- Every home in the wider OSM extract is routed to the centre.
+- A home **inside** the study area starts on the nearest road (never on Петрова нива itself) and leaves where its route crosses the edge of the area.
+- A home **outside** whose route passes through the area enters and leaves at the crossing points. This is through traffic.
+- Departures are spread at random (seed 42) over the first 40 minutes. The simulation runs for 60 minutes.
+
+Every estimated home is counted in the run's `demand.json`. Of 28,840 homes, 13,508 are simulated. The rest:
+
+- 13,741 have routes that miss the area;
+- 693 are inside the area with no route out;
+- 898 have a route that leaves the clipped network and comes back, so the pair has no path in the baseline. These are left out of the demand, not counted as unroutable in B.
+
+**Demand level.** We don't know how many cars leave per home in the morning, so we tested several levels:
+
+| Cars per home per hour | Trips in 40 min | A | B |
+|---|---|---|---|
+| 0.05 | 450 | all arrive, no teleports | all arrive, no teleports |
+| **0.1** | **901** | all arrive, no teleports | all arrive, no teleports |
+| 0.15 | 1,351 | 9 teleports | 16 teleports |
+| 0.2 | 1,801 | 34 teleports, 14 unfinished | 59 teleports, 261 unfinished |
+
+Above 0.1 the baseline already jams. Cars on side streets wait too long to turn onto main roads, and northbound Георги Попаянов queues while it gives way to Петрова нива. Real streets don't gridlock every morning, so we use **0.1**, the highest tested level with a clean baseline. The home estimate probably overcounts, because untagged buildings include shops and garages, and that is another reason to stay low. Counts will replace this number.
+
+### First result (working model, not measured traffic)
+
+Run on 3 Nov 2026 with SUMO 1.28.0 and 901 trips. Both scenarios pass the quality check, and every trip arrives.
+
+| | A | B (Петрова нива closed) | Change |
+|---|---|---|---|
+| Mean trip time | 145.2 s | 158.7 s | +13.5 s |
+| P90 trip time | 216.5 s | 254.0 s | +37.5 s |
+
+The change is not the same for everyone:
+
+- From бул. Коджакафалията S to Георги Попаянов N (288 trips, the ones that used Петрова нива): mean +61 s.
+- From the south and west side streets toward Георги Попаянов N: mean about +51 s.
+- Northbound Георги Попаянов through traffic (100 trips): mean −74 s, because it no longer gives way to Петрова нива.
+
+**Run time:** about 2 s for the network and demand, and about 1.5–1.7 s per scenario (real time, on Valeri's PC). Running the same inputs again gives the same comparison.
+
+## Interventions (scenario C, #14)
+
+`interventions.json` is the D2 catalog ([decision 0002](../../../docs/decisions/0002-intervention-catalog.md)) in a form the code reads: C1a, C1b, C2, C3 and C4, with places as OSM nodes and ways. Add one (or an allowed pair) on top of the closure:
+
+```
+python -m simulation.region data/regions/meden-rudnik --intervention C1a
+python -m simulation.region data/regions/meden-rudnik --intervention C1b --intervention C3
+```
+
+The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes the table of SUMO edges each item changed (`C/interventions.json`). Each change is checked in the patched network before SUMO runs; for C1, SUMO's switch log is checked afterwards to confirm the light ran our program. `comparison.v1.json` keeps A and B only until the scenario C contract (#52) is merged.
+
+- C1 and C2 change delays only (routes are fixed before the run), so they may understate how many drivers would avoid them.
+- **C2 + C4 are not combined** (decided Nov 5): C2 gives right of way along a path that starts with the left turn C4 bans. That leaves 4 pairs, so 9 candidates with the core items.
+- E5 and E6 aren't built yet (extras, only if the core works by Gate 3).
+
 ## Still to verify on site
 
 - [ ] Петрова нива really fills up in the morning toward Георги Попаянов.
 - [ ] One-way direction, 2 lanes, and the traffic lights match OSM.
 - [ ] A safe place to film the Петрова нива / Георги Попаянов junction.
+- [ ] Who gives way at Петрова нива / Георги Попаянов (the model: Георги Попаянов from the south yields), and whether there is a traffic light.
+- [ ] Георги Попаянов has 2 lanes per direction between Петрова нива and the 4-lane section (fix in `network-fixes.json`).
+- [ ] Which traffic lights exist around Петрова нива and бул. Коджакафалията (OSM tags more than SUMO kept).
 
 _Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)._

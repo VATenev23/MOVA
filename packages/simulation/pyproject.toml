@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "try-the-city-simulation"
+version = "0.0.1"
+description = "SUMO pipeline, trip accounting and metrics for Изпробвай града"
+requires-python = ">=3.12"
+license = "GPL-3.0-only"
+# sumolib reads SUMO networks; pyproj converts their metric coordinates to lat/lon.
+dependencies = ["sumolib==1.28.0", "pyproj>=3.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.18"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
