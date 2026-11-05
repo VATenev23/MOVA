@@ -115,7 +115,7 @@ python -m simulation.region data/regions/meden-rudnik --intervention C1b --inter
 The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes the table of SUMO edges each item changed (`C/interventions.json`). Each change is checked in the patched network before SUMO runs; for C1, SUMO's switch log is checked afterwards to confirm the light ran our program. `comparison.v1.json` keeps A and B only until the scenario C contract (#52) is merged.
 
 - C1 and C2 change delays only (routes are fixed before the run), so they may understate how many drivers would avoid them.
-- **C2 + C4 can't be combined:** C2 gives right of way along a path that starts with the left turn C4 bans. The run stops with that reason. Decision 0002 still lists the pair, so it needs a decision.
+- **C2 + C4 are not combined** (decided Nov 5): C2 gives right of way along a path that starts with the left turn C4 bans. That leaves 4 pairs, so 9 candidates with the core items.
 - E5 and E6 aren't built yet (extras, only if the core works by Gate 3).
 
 ## Still to verify on site

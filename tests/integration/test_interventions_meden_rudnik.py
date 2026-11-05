@@ -11,10 +11,11 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+import sumolib
 
 from simulation.accounting import ALL_GROUPS
 from simulation.contract import CONTRACT_FILE, SCHEMA_FILE, rule_problems
-from simulation.interventions import InterventionError
+from simulation.interventions import CATALOG_FILE, InterventionError, load_catalog, resolve
 from simulation.region import run_region
 from simulation.sumo import Sumo, SumoNotFoundError
 
@@ -61,7 +62,11 @@ def test_catalog_pair_applies_and_every_trip_is_counted(codes, tmp_path):
 
 
 def test_c2_and_c4_contradict_each_other(tmp_path):
-    # Decision 0002 lists C2 + C4 as a pair, but C2's path starts with the left
-    # turn that C4 bans. The run stops instead of giving priority to nothing.
-    with pytest.raises(InterventionError, match="C2 \\+ C4 contradict each other"):
+    # C2's path starts with the left turn that C4 bans. The catalog excludes
+    # the pair; without that, the patch check still stops the run.
+    with pytest.raises(InterventionError, match="C2 \\+ C4 are not combined"):
         run_region(REGION, tmp_path, sumo=SUMO, intervention_codes=["C2", "C4"])
+    catalog = load_catalog(REGION / CATALOG_FILE)
+    closed = sumolib.net.readNet(str(REGION / "generated" / "base.net.xml"), withConnections=True)
+    with pytest.raises(InterventionError, match="C2 \\+ C4 contradict each other"):
+        resolve(closed, (catalog.items["C2"], catalog.items["C4"]))

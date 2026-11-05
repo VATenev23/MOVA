@@ -38,6 +38,8 @@ def test_catalog_refuses_unknown_and_excluded_combinations():
         catalog.pick(["C9"])
     with pytest.raises(InterventionError, match="not combined"):
         catalog.pick(["C2", "C3"])
+    with pytest.raises(InterventionError, match="not combined"):
+        catalog.pick(["C2", "C4"])
     with pytest.raises(InterventionError, match="picked twice"):
         catalog.pick(["C1a", "C1b"])
 

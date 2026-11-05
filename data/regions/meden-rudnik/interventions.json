@@ -54,9 +54,10 @@
     "E5": "Еднопосочно движение по обхода: extra, only if the core works by Gate 3 (needs the reachability check, #25)",
     "E6": "Пренастройка на съществуващия светофар ±10 s: extra, only if the core works by Gate 3"
   },
-  "pairs": [["C1a", "C3"], ["C1a", "C4"], ["C1b", "C3"], ["C1b", "C4"], ["C2", "C4"]],
+  "pairs": [["C1a", "C3"], ["C1a", "C4"], ["C1b", "C3"], ["C1b", "C4"]],
   "excluded_pairs": [
     {"items": ["C2", "C3"], "reason": "едното дава предимство на жилищните улици, другото се опитва да изведе движението от тях"},
+    {"items": ["C2", "C4"], "reason": "C2 дава предимство по маршрут, който започва с левия завой, забранен от C4", "decided": "2026-11-05 by Valeri, after #14 showed the conflict; was a pair in decision 0002"},
     {"items": ["C2", "E5"], "reason": "E5 премахва улиците, които C2 променя"}
   ]
 }
