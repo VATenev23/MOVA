@@ -7,9 +7,11 @@ from fastapi import Depends, FastAPI, Response, status
 from .auth import router as auth_router
 from .db import database_ok
 from .internal import router as internal_router
+from .public import router as public_router
 
 app = FastAPI(title="MOVA API", version="0.0.1")
 app.include_router(auth_router)
+app.include_router(public_router)
 app.include_router(internal_router)
 
 

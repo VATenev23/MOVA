@@ -25,6 +25,12 @@ services:
     build: ./apps/api
     environment:
       DATABASE_URL: postgresql+psycopg://mova:${POSTGRES_PASSWORD:-mova-local-dev}@db:5432/mova
+      STORAGE_DIR: /app/storage
+    volumes:
+      # Job inputs and results survive a rebuild of the container.
+      - storage:/app/storage
+      # Read-only, for `python -m mova_api.regions add /data/regions/meden-rudnik`.
+      - ./data:/data:ro
     depends_on:
       db:
         condition: service_healthy
@@ -33,3 +39,4 @@ services:
 
 volumes:
   db-data:
+  storage:
