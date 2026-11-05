@@ -1,0 +1,62 @@
+{
+  "about": "The intervention catalog for Петрова нива, agreed in D2 (docs/decisions/0002-intervention-catalog.md, PR #50). Read by simulation.interventions. Places are OSM nodes and ways, never SUMO ids: every run turns them into SUMO edges and records that table. The closure of Петрова нива is in every candidate; these items go on top of it (scenario C).",
+  "items": [
+    {
+      "id": "C1",
+      "label": "Временен светофар на Петко Росен / Георги Попаянов",
+      "kind": "traffic_light",
+      "changes_routes": false,
+      "where": "Петко Росен / Георги Попаянов, the end of the detour (42.46146, 27.42261)",
+      "node": "288273131",
+      "favoured_way": 26312606,
+      "cycle_s": 90,
+      "variants": {
+        "a": {"label": "Временен светофар на Петко Росен / Георги Попаянов (50 % зелено за Петко Росен)", "favoured_green_share": 0.5},
+        "b": {"label": "Временен светофар на Петко Росен / Георги Попаянов (35 % зелено за Петко Росен)", "favoured_green_share": 0.35}
+      },
+      "why": "favoured_way 26312606 is Петко Росен. The share is of the green time; the two 3 s yellow phases netconvert makes stay as they are."
+    },
+    {
+      "id": "C2",
+      "label": "Предимство за обходния маршрут Дъга – Петко Росен",
+      "kind": "priority",
+      "changes_routes": false,
+      "where": "Константин Петканов → Дъга → ways 26312858, 26312854 → Петко Росен, in the driving direction",
+      "path_osm_nodes": ["288278453", "288279069", "288277262", "288277669", "288273373", "288273131"],
+      "priority": 4,
+      "why": "Residential streets have priority 3 (data/sumo/bg-urban.typ.xml), so 4 is the lowest value that wins at the four junctions inside the path. The path starts one edge before 288279069 and ends one edge after the 288273373 + 288278244 cluster, because netconvert needs both the edge in and the edge out raised to make the turn the main road. Checked on 2026-11-05: only junctions 288279069 and 288277669 change right of way; Петрова нива / Константин Петканов and Петко Росен / Георги Попаянов stay as they are."
+    },
+    {
+      "id": "C3",
+      "label": "30 км/ч в жилищните улици на обхода",
+      "kind": "speed",
+      "changes_routes": true,
+      "where": "ways 26312858 and 26312854 (both directions) and the first block of Дъга",
+      "speed_m_s": 8.33,
+      "ways": [
+        {"osm_way": 26312858},
+        {"osm_way": 26312854},
+        {"osm_way": 179865747, "between_osm_nodes": ["288279069", "288277262"]}
+      ]
+    },
+    {
+      "id": "C4",
+      "label": "Забрана за ляв завой от Константин Петканов към Дъга",
+      "kind": "turn_ban",
+      "changes_routes": true,
+      "where": "junction 288279069 (42.45881, 27.41869)",
+      "node": "288279069",
+      "from_osm_way": 332219042,
+      "to_osm_way": 179865747
+    }
+  ],
+  "not_built_yet": {
+    "E5": "Еднопосочно движение по обхода: extra, only if the core works by Gate 3 (needs the reachability check, #25)",
+    "E6": "Пренастройка на съществуващия светофар ±10 s: extra, only if the core works by Gate 3"
+  },
+  "pairs": [["C1a", "C3"], ["C1a", "C4"], ["C1b", "C3"], ["C1b", "C4"], ["C2", "C4"]],
+  "excluded_pairs": [
+    {"items": ["C2", "C3"], "reason": "едното дава предимство на жилищните улици, другото се опитва да изведе движението от тях"},
+    {"items": ["C2", "E5"], "reason": "E5 премахва улиците, които C2 променя"}
+  ]
+}

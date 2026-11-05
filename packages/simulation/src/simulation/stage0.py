@@ -140,7 +140,11 @@ def print_report(
     for key, result in results.items():
         status = "passed" if result.quality_passed else "NOT recommendable: " + "; ".join(result.quality_reasons)
         print(f"Quality {key}: {status}")
-    print("\nB vs A:")
+    print_changes("B vs A", comparison)
+
+
+def print_changes(title: str, comparison: dict) -> None:
+    print(f"\n{title}:")
     for group, c in comparison["groups"].items():
         if "note" in c:
             print(f"  {group}: {c['note']}")
