@@ -126,6 +126,59 @@
   letter-spacing: 0.04em;
 }
 
+/* Who is logged in, and the way out */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.account-who {
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.account-email {
+  max-width: 160px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.account-role {
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+.account-out {
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-out:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.account-out:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* A / B / C tabs */
 
 .tabs {
@@ -682,7 +735,8 @@
   }
 
   .context,
-  .clock-date,
+  .clock,
+  .account-who,
   .maplibregl-ctrl-top-right {
     display: none;
   }

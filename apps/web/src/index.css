@@ -1,7 +1,8 @@
 /* "Command centre": a dark city dashboard after the team's reference, with
    emerald as our own colour. Colour carries meaning only where the legend
    says so: amber = more cars / worse, cyan = fewer cars / better. */
-.app {
+.app,
+.login {
   --bg: #030a08;
   --panel: rgba(4, 20, 16, 0.84);
   --panel-strong: rgba(4, 20, 16, 0.94);
