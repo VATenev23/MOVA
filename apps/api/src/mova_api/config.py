@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     lease_seconds: int = 45
     heartbeat_seconds: int = 10
 
+    # Job inputs and uploaded results (storage.py). Relative to where the API runs.
+    storage_dir: str = "storage"
+    max_artifact_bytes: int = 50 * 1024 * 1024
+
 
 @lru_cache
 def get_settings() -> Settings:

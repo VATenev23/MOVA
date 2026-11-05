@@ -109,6 +109,27 @@ _CURRENT_ATTEMPT = """
 """
 
 
+def check_current(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str) -> None:
+    """Raise QueueConflict unless this is the job's current attempt and its lease is live."""
+    args = _args(job_id, attempt_id, lease_token)
+    current = _current(session, args)
+    session.commit()
+    if not (current.attempt_matches and current.status == "running" and current.lease_live):
+        raise QueueConflict(_why_not(current))
+
+
+def running_job_params(session: Session, job_id: UUID, worker_id: UUID) -> dict:
+    """The params of a job this worker is running now. Inputs are only for the job's own worker."""
+    row = session.execute(text("SELECT status, worker_id, params FROM jobs WHERE id = :j"),
+                          {"j": job_id}).one_or_none()
+    session.commit()
+    if row is None:
+        raise JobNotFound(str(job_id))
+    if row.worker_id != worker_id or row.status != "running":
+        raise QueueConflict("not_your_running_job")
+    return row.params
+
+
 def heartbeat(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str, lease_s: int) -> dict:
     """Extend the lease. Tells the worker to stop if the job was cancelled meanwhile."""
     args = _args(job_id, attempt_id, lease_token)

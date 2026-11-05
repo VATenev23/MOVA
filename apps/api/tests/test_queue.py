@@ -331,3 +331,76 @@ def test_experiment_finishes_only_with_its_last_job(client, db):
     assert experiment_row(db, experiment).status == "running"
     client.post(f"/internal/jobs/{jobs[1]}/complete", json={**attempt(second), "result": {}}, headers=auth(token))
     assert experiment_row(db, experiment).status == "succeeded"
+
+
+# --- inputs and artifacts (brief §12.4) --------------------------------------
+
+@pytest.fixture
+def store(tmp_path, monkeypatch):
+    from mova_api import storage
+
+    monkeypatch.setattr(storage, "root", lambda: tmp_path)
+    return storage
+
+
+def test_inputs_only_for_the_worker_running_the_job(client, db, store, tmp_path):
+    _, mine = add_worker(db, "mine")
+    _, other = add_worker(db, "other")
+    _, (job_id,) = add_experiment(db)
+    net = tmp_path / "base.net.xml"
+    net.write_bytes(b"<net/>")
+    digest = store.add_input(net)
+    with db.begin() as conn:
+        conn.execute(text("UPDATE jobs SET params = CAST(:p AS jsonb)"),
+                     {"p": f'{{"inputs": [{{"role": "net", "name": "base.net.xml", "sha256": "{digest}"}}]}}'})
+    claim(client, mine)
+
+    listed = client.get(f"/internal/jobs/{job_id}/inputs", headers=auth(mine)).json()
+    assert listed == [{"role": "net", "name": "base.net.xml", "sha256": digest, "size": 6,
+                       "url": f"/internal/jobs/{job_id}/inputs/{digest}"}]
+    assert client.get(listed[0]["url"], headers=auth(mine)).content == b"<net/>"
+    # Another worker, or a file the job doesn't list, gets nothing.
+    assert client.get(listed[0]["url"], headers=auth(other)).status_code == 409
+    assert client.get(f"/internal/jobs/{job_id}/inputs/{'0' * 64}", headers=auth(mine)).status_code == 404
+
+
+def test_artifacts_need_the_right_hash_and_complete_needs_the_artifacts(client, db, store):
+    import hashlib
+
+    _, token = add_worker(db)
+    _, (job_id,) = add_experiment(db)
+    job = claim(client, token)
+    headers = {**auth(token), "X-Attempt-Id": job["attempt_id"], "X-Lease-Token": job["lease_token"],
+               "Content-Type": "application/octet-stream"}
+    content = b"trip_id,group,status\n"
+    digest = hashlib.sha256(content).hexdigest()
+
+    wrong = client.put(f"/internal/jobs/{job_id}/artifacts/trips.csv?sha256={'0' * 64}",
+                       content=content, headers=headers)
+    assert wrong.status_code == 422
+    listed = {"name": "trips.csv", "sha256": digest, "size": len(content)}
+    early = client.post(f"/internal/jobs/{job_id}/complete",
+                        json={**attempt(job), "result": {"artifacts": [listed]}}, headers=auth(token))
+    assert early.status_code == 422 and job_row(db, job_id).status == "running"
+
+    ok = client.put(f"/internal/jobs/{job_id}/artifacts/trips.csv?sha256={digest}", content=content, headers=headers)
+    assert ok.status_code == 200 and ok.json()["size"] == len(content)
+    bad_name = client.put(f"/internal/jobs/{job_id}/artifacts/..%2Fescape?sha256={digest}",
+                          content=content, headers=headers)
+    assert bad_name.status_code in (404, 422)
+    done = client.post(f"/internal/jobs/{job_id}/complete",
+                       json={**attempt(job), "result": {"artifacts": [listed]}}, headers=auth(token))
+    assert done.status_code == 200 and done.json() == {"status": "succeeded"}
+
+
+def test_an_old_attempt_cannot_upload(client, db, store):
+    _, token = add_worker(db)
+    _, (job_id,) = add_experiment(db)
+    old = claim(client, token)
+    with db.begin() as conn:
+        conn.execute(text("UPDATE jobs SET status = 'queued', lease_expires_at = now() - interval '1 second'"))
+    claim(client, token)
+    headers = {**auth(token), "X-Attempt-Id": old["attempt_id"], "X-Lease-Token": old["lease_token"],
+               "Content-Type": "application/octet-stream"}
+    response = client.put(f"/internal/jobs/{job_id}/artifacts/x.txt?sha256={'0' * 64}", content=b"x", headers=headers)
+    assert response.status_code == 409 and response.json()["detail"] == {"reason": "not_current_attempt"}

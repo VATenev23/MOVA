@@ -7,6 +7,7 @@ import hashlib
 import json
 import shutil
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -25,6 +26,10 @@ from .sumo import Sumo
 
 
 EDGEDATA = "edgedata.xml"
+
+
+class ScenarioError(ValueError):
+    """The scenario asks for something the network doesn't have. The run stops."""
 
 
 @dataclass(frozen=True)
@@ -64,6 +69,12 @@ class NetworkSource:
 
     def hashes(self) -> dict[str, str]:
         return {p.name: sha256(p) for p in self.files()}
+
+    def edge_ids(self) -> set[str]:
+        """Every edge id in the network, read from the input files."""
+        if self.net is not None:
+            return {e.getID() for e in sumolib.net.readNet(str(self.net)).getEdges()}
+        return {e.get("id") for e in ET.parse(self.edges).getroot().iter("edge")}
 
 
 @dataclass(frozen=True)
@@ -123,6 +134,11 @@ def run_scenario(
     out_dir: Path,
 ) -> ScenarioResult:
     out_dir.mkdir(parents=True, exist_ok=True)
+    # netconvert silently ignores unknown ids in --remove-edges.explicit, so a
+    # typo would give a "closed" scenario with nothing closed. Refuse it.
+    missing = sorted(set(scenario.closed_edges) - source.edge_ids()) if scenario.closed_edges else []
+    if missing:
+        raise ScenarioError(f"scenario {scenario.key}: closed edges not in the network: {', '.join(missing)}")
     # SUMO on Windows opens files through the ANSI code page, so absolute paths
     # with non-Latin characters (e.g. a Cyrillic project folder) break. Copy
     # the inputs next to the outputs and run every tool from out_dir with bare

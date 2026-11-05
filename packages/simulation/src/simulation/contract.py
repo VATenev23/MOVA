@@ -45,7 +45,7 @@ def comparison_document(
         "data_level": DATA_LEVEL_CODES[data_level],
         "source": source,
         "simulation_window": {"begin_s": 0, "end_s": end_s},
-        "scenarios": [_scenario(r) for r in results.values()],
+        "scenarios": [scenario_entry(r) for r in results.values()],
         "comparisons": [
             {
                 "base": base,
@@ -63,7 +63,8 @@ def comparison_document(
     return document
 
 
-def _scenario(result: ScenarioResult) -> dict:
+def scenario_entry(result: ScenarioResult) -> dict:
+    """One scenario in the contract shape (also what a worker reports per job)."""
     return {
         "key": result.scenario.key,
         "label": result.scenario.label,
@@ -118,7 +119,7 @@ def street_features(net_file: Path, results: dict[str, ScenarioResult], run_dir:
     net = sumolib.net.readNet(str(net_file))
     if not net.hasGeoProj():
         return None
-    per_scenario = {key: _read_edgedata(run_dir / key / EDGEDATA) for key in results}
+    per_scenario = {key: read_edgedata(run_dir / key / EDGEDATA) for key in results}
     features = []
     for edge in sorted(net.getEdges(), key=lambda e: e.getID()):
         edge_id = edge.getID()
@@ -143,7 +144,8 @@ def street_features(net_file: Path, results: dict[str, ScenarioResult], run_dir:
     return {"type": "FeatureCollection", "features": features}
 
 
-def _read_edgedata(path: Path) -> dict[str, dict]:
+def read_edgedata(path: Path) -> dict[str, dict]:
+    """Per-edge numbers of one run: vehicles and mean travel time (null when nobody drove there)."""
     edges = {}
     for el in ET.parse(path).getroot().iter("edge"):
         a = el.attrib
