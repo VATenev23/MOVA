@@ -13,6 +13,11 @@ class Settings(BaseSettings):
     # waits about a minute, because compose binds the port to 127.0.0.1 only.
     database_url: str = "postgresql+psycopg://mova:mova-local-dev@127.0.0.1:5432/mova"
 
+    # Worker leases (brief §12.3): starting values, to tune after measuring.
+    # A worker that misses heartbeats for lease_seconds loses the job.
+    lease_seconds: int = 45
+    heartbeat_seconds: int = 10
+
 
 @lru_cache
 def get_settings() -> Settings:

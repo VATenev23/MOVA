@@ -1,0 +1,224 @@
+"""The job queue in PostgreSQL (brief §12.2–12.3).
+
+Every operation is one short transaction; no lock is held while SUMO runs.
+
+- claim: `FOR UPDATE SKIP LOCKED` picks the oldest queued job that no other
+  claim is looking at, so two workers never get the same job. The job gets a
+  new attempt_id, a random lease token and a lease that ends on the
+  database's clock (not the worker's).
+- heartbeat / complete / fail: a single UPDATE whose WHERE clause checks the
+  job id, attempt id, token hash, state and lease together. If any of them
+  doesn't match, nothing changes, so a late answer from an old attempt can't
+  overwrite a newer one. The reason is then looked up to answer clearly.
+- Repeating an accepted complete or fail with the same body is safe and
+  returns the same answer (brief §12.3).
+
+Not here yet (recovery, #23): putting jobs with an expired lease back in the
+queue, and retrying temporary failures.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import secrets
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any
+from uuid import UUID, uuid4
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+def token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def new_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+class QueueConflict(Exception):
+    """The request doesn't belong to the job's current, live attempt. Nothing changed."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason  # stable code for the worker: not_current_attempt, lease_expired, ...
+
+
+class JobNotFound(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class Claim:
+    job_id: UUID
+    experiment_id: UUID
+    scenario_key: str
+    params: dict[str, Any]
+    attempt: int
+    attempt_id: UUID
+    lease_token: str  # given to the worker once; the database keeps only its hash
+    lease_expires_at: datetime
+
+
+_CLAIM = text("""
+    UPDATE jobs SET
+        status = 'running',
+        attempts = attempts + 1,
+        attempt_id = :attempt_id,
+        lease_token_hash = :token_hash,
+        lease_expires_at = now() + make_interval(secs => :lease_s),
+        worker_id = :worker_id,
+        claimed_at = now(),
+        heartbeat_at = now(),
+        updated_at = now()
+    WHERE id = (
+        SELECT id FROM jobs
+        WHERE status = 'queued' AND attempts < max_attempts
+        ORDER BY created_at, id
+        LIMIT 1
+        FOR UPDATE SKIP LOCKED
+    )
+    RETURNING id, experiment_id, scenario_key, params, attempts, lease_expires_at
+""")
+
+
+def claim(session: Session, worker_id: UUID, lease_s: int) -> Claim | None:
+    """Give the oldest free job to this worker, or None if nothing is queued."""
+    attempt_id, token = uuid4(), new_token()
+    row = session.execute(_CLAIM, {
+        "attempt_id": attempt_id, "token_hash": token_hash(token), "lease_s": lease_s, "worker_id": worker_id,
+    }).one_or_none()
+    if row is None:
+        session.commit()
+        return None
+    session.execute(
+        text("UPDATE experiments SET status = 'running' WHERE id = :e AND status = 'queued'"),
+        {"e": row.experiment_id},
+    )
+    session.commit()
+    return Claim(row.id, row.experiment_id, row.scenario_key, row.params, row.attempts,
+                 attempt_id, token, row.lease_expires_at)
+
+
+# The checks every call from a worker must pass, in one WHERE clause.
+_CURRENT_ATTEMPT = """
+    id = :job_id AND attempt_id = :attempt_id AND lease_token_hash = :token_hash
+    AND status = 'running' AND lease_expires_at > now()
+"""
+
+
+def heartbeat(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str, lease_s: int) -> dict:
+    """Extend the lease. Tells the worker to stop if the job was cancelled meanwhile."""
+    args = _args(job_id, attempt_id, lease_token)
+    row = session.execute(text(f"""
+        UPDATE jobs SET lease_expires_at = now() + make_interval(secs => :lease_s),
+                        heartbeat_at = now(), updated_at = now()
+        WHERE {_CURRENT_ATTEMPT}
+        RETURNING lease_expires_at
+    """), {**args, "lease_s": lease_s}).one_or_none()
+    if row is not None:
+        session.commit()
+        return {"cancel": False, "lease_expires_at": row.lease_expires_at}
+    current = _current(session, args)
+    session.commit()
+    if current.status == "cancelled":  # brief §12.3: the worker learns it at heartbeat
+        return {"cancel": True, "lease_expires_at": None}
+    raise QueueConflict(_why_not(current))
+
+
+def complete(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str, result: dict) -> str:
+    """Accept the result of the current attempt. Returns the job's status."""
+    return _finish(session, _args(job_id, attempt_id, lease_token), "succeeded", {"result": result})
+
+
+def fail(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str,
+         error_code: str, error_message: str | None) -> str:
+    """Record that the current attempt failed, and why. Returns the job's status."""
+    return _finish(session, _args(job_id, attempt_id, lease_token), "failed",
+                   {"error_code": error_code, "error_message": error_message})
+
+
+def _finish(session: Session, args: dict, status: str, fields: dict) -> str:
+    values = {"result": None, "error_code": None, "error_message": None, **fields}
+    row = session.execute(text(f"""
+        UPDATE jobs SET status = :status, result = CAST(:result AS jsonb),
+                        error_code = :error_code, error_message = :error_message,
+                        finished_at = now(), updated_at = now()
+        WHERE {_CURRENT_ATTEMPT}
+        RETURNING experiment_id
+    """), {**args, "status": status, **values, "result": _json(values["result"])}).one_or_none()
+    if row is not None:
+        _update_experiment(session, row.experiment_id)
+        session.commit()
+        return status
+
+    current = _current(session, args)
+    session.commit()
+    # The same finish sent again (e.g. the reply was lost): same answer, no change.
+    if (current.status == status and current.attempt_matches
+            and current.result == values["result"] and current.error_code == values["error_code"]):
+        return status
+    raise QueueConflict(_why_not(current))
+
+
+def _update_experiment(session: Session, experiment_id: UUID) -> None:
+    """Finish the experiment when its last job finishes.
+
+    The experiment row is locked first, so when two workers finish its last
+    two jobs at the same moment, the second one waits and then sees both.
+    """
+    session.execute(text("SELECT id FROM experiments WHERE id = :e FOR UPDATE"), {"e": experiment_id})
+    counts = dict(session.execute(
+        text("SELECT status, count(*) FROM jobs WHERE experiment_id = :e GROUP BY status"),
+        {"e": experiment_id},
+    ).all())
+    if counts.get("queued") or counts.get("running"):
+        return
+    if counts.get("failed"):
+        status = "failed"
+    elif counts.get("cancelled"):
+        status = "cancelled"
+    else:
+        status = "succeeded"
+    session.execute(text("""
+        UPDATE experiments SET status = :s, finished_at = now()
+        WHERE id = :e AND status NOT IN ('succeeded', 'failed', 'cancelled')
+    """), {"s": status, "e": experiment_id})
+
+
+@dataclass(frozen=True)
+class _Current:
+    status: str
+    attempt_matches: bool
+    lease_live: bool
+    result: dict | None
+    error_code: str | None
+
+
+def _current(session: Session, args: dict) -> _Current:
+    row = session.execute(text("""
+        SELECT status, attempt_id = :attempt_id AND lease_token_hash = :token_hash AS attempt_matches,
+               coalesce(lease_expires_at > now(), false) AS lease_live, result, error_code
+        FROM jobs WHERE id = :job_id
+    """), args).one_or_none()
+    if row is None:
+        raise JobNotFound(str(args["job_id"]))
+    return _Current(row.status, bool(row.attempt_matches), row.lease_live, row.result, row.error_code)
+
+
+def _why_not(current: _Current) -> str:
+    if not current.attempt_matches:
+        return "not_current_attempt"  # an older attempt, or a wrong token
+    if current.status != "running":
+        return f"job_{current.status}"
+    return "lease_expired"
+
+
+def _args(job_id: UUID, attempt_id: UUID, lease_token: str) -> dict:
+    return {"job_id": job_id, "attempt_id": attempt_id, "token_hash": token_hash(lease_token)}
+
+
+def _json(value: Any) -> str | None:
+    return None if value is None else json.dumps(value, ensure_ascii=False)
