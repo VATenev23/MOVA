@@ -6,7 +6,7 @@
     GET  /internal/jobs/{id}/inputs/{sha256}    -> one of those files
     PUT  /internal/jobs/{id}/artifacts/{name}   -> store one result file (hash checked)
     POST /internal/jobs/{id}/complete           -> 200 {status: "succeeded"}
-    POST /internal/jobs/{id}/fail               -> 200 {status: "failed"}
+    POST /internal/jobs/{id}/fail               -> 200 {status: "failed"}, or "queued" if retryable
 
 A request that isn't from the job's current, live attempt gets 409 with a
 reason code and changes nothing. A worker can download only the files its
@@ -89,6 +89,9 @@ class CompleteRequest(AttemptRequest):
 class FailRequest(AttemptRequest):
     error_code: str = Field(min_length=1, max_length=64, examples=["sumo_exit_1", "invalid_network"])
     error_message: str | None = Field(None, max_length=4000)
+    # True only for temporary problems (e.g. disk full): the job is tried again
+    # if attempts are left. A bad network or a SUMO error is never retried.
+    retryable: bool = False
 
 
 class FinishResponse(BaseModel):
@@ -187,7 +190,7 @@ def complete(job_id: UUID, body: CompleteRequest, worker_id: WorkerDep, session:
 def fail(job_id: UUID, body: FailRequest, worker_id: WorkerDep, session: SessionDep):
     with _queue_errors():
         return {"status": queue.fail(session, job_id, body.attempt_id, body.lease_token,
-                                     body.error_code, body.error_message)}
+                                     body.error_code, body.error_message, body.retryable)}
 
 
 class _queue_errors:

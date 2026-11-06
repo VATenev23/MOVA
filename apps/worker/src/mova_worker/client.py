@@ -70,9 +70,11 @@ class ApiClient:
         return self._json("POST", f"/internal/jobs/{job['job_id']}/complete",
                           {**_attempt(job), "result": result})["status"]
 
-    def fail(self, job: dict, error_code: str, error_message: str) -> str:
+    def fail(self, job: dict, error_code: str, error_message: str, retryable: bool = False) -> str:
+        """Report a failure. Returns "failed", or "queued" when a retryable one will be tried again."""
         return self._json("POST", f"/internal/jobs/{job['job_id']}/fail",
-                          {**_attempt(job), "error_code": error_code, "error_message": error_message})["status"]
+                          {**_attempt(job), "error_code": error_code, "error_message": error_message,
+                           "retryable": retryable})["status"]
 
     def _json(self, method: str, path: str, body: dict | None = None) -> Any:
         _, raw = self._request(method, path, body)
