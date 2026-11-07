@@ -87,6 +87,8 @@ class Region(Base):
     name: Mapped[str] = mapped_column(Text)
     bbox: Mapped[dict[str, Any]] = mapped_column(JSONB)  # WGS84 south/west/north/east
     data_level: Mapped[str] = mapped_column(String(32))
+    # Closure, simulation settings, input hashes and catalog (regions.py).
+    config: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     created_at: Mapped[datetime] = _created_at()
 
 

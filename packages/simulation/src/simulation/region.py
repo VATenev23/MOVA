@@ -2,6 +2,7 @@
 
 Run from the repository root:
     python -m simulation.region data/regions/meden-rudnik
+    python -m simulation.region data/regions/meden-rudnik --intervention C1a --intervention C4
 
 Steps (brief §16, stage 0B):
 1. Download the OSM extract from region.json once (raw/, not committed).
@@ -9,6 +10,8 @@ Steps (brief §16, stage 0B):
 3. Find the SUMO edges of the closed OSM way: an explicit table (brief §7).
 4. Build the assumed morning demand (osm_demand.py) and write the trips.
 5. Run A and B with identical trips and account for every trip.
+6. With --intervention: also run C, which is B plus catalog items from
+   interventions.json (interventions.py), and compare C with B (brief §4).
 
 Real map, assumed traffic: data level "working model". Nothing here is a
 measurement of Burgas traffic.
@@ -21,7 +24,6 @@ import json
 import os
 import platform
 import random
-import re
 import sys
 import time
 import urllib.request
@@ -35,9 +37,11 @@ import sumolib
 
 from .accounting import compare_groups
 from .contract import CONTRACT_FILE, comparison_document, street_features, write_comparison
+from .interventions import CATALOG_FILE, load_catalog
+from .netlookup import edges_of_way
 from .osm_demand import BBox, read_osm, study_area_flows
 from .pipeline import NetworkSource, Scenario, SimulationSettings, run_scenario, sha256, write_json
-from .stage0 import _git_revision, print_report
+from .stage0 import _git_revision, print_changes, print_report
 from .sumo import Sumo
 
 SCHEMA_VERSION = 1
@@ -148,15 +152,6 @@ def build_network(sumo: Sumo, region_dir: Path, region: dict, fixes: dict) -> Pa
     ], cwd=region_dir))
     (region_dir / "generated" / "netconvert.log").write_text("\n".join(log), encoding="utf-8")
     return region_dir / "generated" / "base.net.xml"
-
-
-def edges_of_way(net: sumolib.net.Net, osm_way: int) -> list[str]:
-    """SUMO edges made from one OSM way. netconvert names them <way>#<n>, '-' for the reverse."""
-    pattern = re.compile(rf"-?{osm_way}(#\d+)?")
-    edges = sorted(e.getID() for e in net.getEdges() if pattern.fullmatch(e.getID()))
-    if not edges:
-        raise ValueError(f"OSM way {osm_way} is not in the network")
-    return edges
 
 
 def boundary_nodes(net: sumolib.net.Net, study: BBox) -> dict[str, BoundaryNode]:
@@ -298,9 +293,12 @@ def run_region(
     sumo: Sumo | None = None,
     refetch: bool = False,
     trips_per_home_hour: float | None = None,
+    intervention_codes: list[str] | None = None,
 ):
     sumo = sumo or Sumo.find()
     region = json.loads((region_dir / "region.json").read_text(encoding="utf-8"))
+    # Check the picked items before spending time on the network.
+    picked = load_catalog(region_dir / CATALOG_FILE).pick(intervention_codes) if intervention_codes else ()
     if trips_per_home_hour is not None:
         # Demand sensitivity runs (brief §3.3); the manifest records the value used.
         region["demand"]["car_trips_per_home_per_hour"] = trips_per_home_hour
@@ -327,6 +325,9 @@ def run_region(
         Scenario("A", "baseline"),
         Scenario("B", f"{street} closed, no other measures", tuple(closed)),
     ]
+    if picked:
+        codes = " + ".join(i.code for i in picked)
+        scenarios.append(Scenario("C", f"{street} closed + {codes}", tuple(closed), picked))
     results = {s.key: run_scenario(sumo, source, s, settings, run_dir / s.key) for s in scenarios}
     for key, result in results.items():
         timings[f"scenario_{key}_s"] = result.wall_time_s
@@ -338,6 +339,16 @@ def run_region(
         "groups": compare_groups(results["A"].metrics, results["B"].metrics),
     }
     write_json(run_dir / "comparison.json", comparison)
+    comparison_c = None
+    if "C" in results:
+        # A variant is judged against the closure, not the baseline (brief §4).
+        comparison_c = {
+            "base": "B",
+            "variant": "C",
+            "data_level": DATA_LEVEL,
+            "groups": compare_groups(results["B"].metrics, results["C"].metrics),
+        }
+        write_json(run_dir / "comparison.B-C.json", comparison_c)
     write_json(run_dir / "demand.json", demand)
     engine_version, revision = sumo.version(), _git_revision()
     input_hashes = {
@@ -345,6 +356,8 @@ def run_region(
         TYPE_FILE.name: sha256(TYPE_FILE),
         "osm.xml": osm_source["sha256"],
     }
+    if picked:
+        input_hashes[CATALOG_FILE] = sha256(region_dir / CATALOG_FILE)
     write_json(run_dir / "manifest.json", {
         "schema_version": SCHEMA_VERSION,
         "run_id": run_dir.name,
@@ -364,12 +377,18 @@ def run_region(
             "seed": settings.seed,
             "demand": region["demand"],
             "scenarios": [
-                {"key": s.key, "label": s.label, "closed_edges": list(s.closed_edges)}
+                {"key": s.key, "label": s.label, "closed_edges": list(s.closed_edges),
+                 "interventions": [i.code for i in s.interventions]}
                 for s in scenarios
             ],
         },
+        "interventions": {
+            key: {"table": r.patch.table, "contract_items": r.patch.contract_items(net)}
+            for key, r in results.items() if r.patch
+        },
         "timings_s": timings,
     })
+    ab_results = {k: r for k, r in results.items() if k in ("A", "B")}
     write_comparison(run_dir / CONTRACT_FILE, comparison_document(
         region_id=region["id"],
         region_name=region["name"],
@@ -387,10 +406,12 @@ def run_region(
             },
         },
         end_s=settings.end,
-        results=results,
-        streets=street_features(run_dir / "A" / "scenario.net.xml", results, run_dir),
+        # C waits for the scenario C contract (#52, interventions + B -> C);
+        # until then the file the web app reads holds A and B only.
+        results=ab_results,
+        streets=street_features(run_dir / "A" / "scenario.net.xml", ab_results, run_dir),
     ))
-    return run_dir, results, comparison, demand, timings
+    return run_dir, results, comparison, demand, timings, comparison_c
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -400,13 +421,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--refetch", action="store_true", help="download the OSM extract again")
     parser.add_argument("--trips-per-home-hour", type=float,
                         help="override the assumed demand level from region.json")
+    parser.add_argument("--intervention", action="append", metavar="CODE",
+                        help=f"add scenario C with this catalog item, e.g. C1a (repeat for pairs; see {CATALOG_FILE})")
     args = parser.parse_args(argv)
 
-    run_dir, results, comparison, demand, timings = run_region(
-        args.region, args.out, refetch=args.refetch, trips_per_home_hour=args.trips_per_home_hour
+    run_dir, results, comparison, demand, timings, comparison_c = run_region(
+        args.region, args.out, refetch=args.refetch, trips_per_home_hour=args.trips_per_home_hour,
+        intervention_codes=args.intervention,
     )
     print_report(run_dir, results, comparison, title="Region run",
                  data_level=f"{DATA_LEVEL} (real map, assumed demand, not measured traffic)")
+    if comparison_c:
+        print_changes("C vs B", comparison_c)
+        for row in results["C"].patch.table:
+            print(f"  {row['intervention']}: {row['osm']} -> {', '.join(row['sumo_edges'])}: {row['change']}")
+        if any(not i.changes_routes for i in results["C"].scenario.interventions):
+            print("  Note: routes are fixed before the run, so items that only change delays "
+                  "may understate how many drivers would avoid them.")
     homes = demand["homes"]
     print(f"\nDemand: {demand['trips']} trips from {homes['simulated']} of "
           f"{homes['total_in_extract']} estimated homes (the rest are accounted for in demand.json)")

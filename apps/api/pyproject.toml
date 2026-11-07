@@ -16,6 +16,10 @@ dependencies = [
     "psycopg[binary]>=3.3,<4",
     "pydantic-settings>=2.16,<3",
     "argon2-cffi>=25.1,<26",  # password hashing (argon2id), brief §14
+    # Only `python -m mova_api.regions add` uses these: it reads the SUMO network once
+    # to find the closed edges and the street lines. Same versions as packages/simulation.
+    "sumolib==1.28.0",
+    "pyproj>=3.6",
 ]
 
 [project.optional-dependencies]

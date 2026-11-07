@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     session_hours: int = 12
     cookie_secure: bool = False
 
+    # Job inputs and uploaded results (storage.py). Relative to where the API runs.
+    storage_dir: str = "storage"
+    max_artifact_bytes: int = 50 * 1024 * 1024
+
 
 @lru_cache
 def get_settings() -> Settings:

@@ -38,3 +38,17 @@ def test_network_source_needs_exactly_one_kind_of_network(tmp_path):
                       nodes=tmp_path / "a.nod.xml", edges=tmp_path / "a.edg.xml")
     source = NetworkSource(trips=tmp_path / "t.xml", net=tmp_path / "n.net.xml")
     assert source.netconvert_inputs() == ["--sumo-net-file", "n.net.xml"]
+
+
+def test_closing_an_edge_that_is_not_in_the_network_is_refused(tmp_path):
+    # netconvert ignores unknown ids in --remove-edges.explicit, so without this
+    # check a typo would run a "closed" scenario with nothing closed.
+    from pathlib import Path
+
+    from simulation.pipeline import Scenario, ScenarioError, SimulationSettings, run_scenario
+
+    fixture = Path(__file__).resolve().parents[2] / "data" / "fixtures" / "two-routes"
+    source = NetworkSource.from_dir(fixture)
+    assert "main_a" in source.edge_ids()
+    with pytest.raises(ScenarioError, match="main_aa"):
+        run_scenario(None, source, Scenario("B", "typo", ("main_aa",)), SimulationSettings(), tmp_path)

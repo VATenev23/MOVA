@@ -24,6 +24,8 @@ test-results/
 
 # Simulation outputs and caches (large, regenerable — see PROJECT_BRIEF.md §15)
 runs/
+apps/api/storage/
+worker-data/
 outputs/
 cache/
 artifacts/

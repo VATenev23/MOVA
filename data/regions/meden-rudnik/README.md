@@ -103,6 +103,21 @@ The change is not the same for everyone:
 
 **Run time:** about 2 s for the network and demand, and about 1.5–1.7 s per scenario (real time, on Valeri's PC). Running the same inputs again gives the same comparison.
 
+## Interventions (scenario C, #14)
+
+`interventions.json` is the D2 catalog ([decision 0002](../../../docs/decisions/0002-intervention-catalog.md)) in a form the code reads: C1a, C1b, C2, C3 and C4, with places as OSM nodes and ways. Add one (or an allowed pair) on top of the closure:
+
+```
+python -m simulation.region data/regions/meden-rudnik --intervention C1a
+python -m simulation.region data/regions/meden-rudnik --intervention C1b --intervention C3
+```
+
+The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes the table of SUMO edges each item changed (`C/interventions.json`). Each change is checked in the patched network before SUMO runs; for C1, SUMO's switch log is checked afterwards to confirm the light ran our program. `comparison.v1.json` keeps A and B only until the scenario C contract (#52) is merged.
+
+- C1 and C2 change delays only (routes are fixed before the run), so they may understate how many drivers would avoid them.
+- **C2 + C4 are not combined** (decided Nov 5): C2 gives right of way along a path that starts with the left turn C4 bans. That leaves 4 pairs, so 9 candidates with the core items.
+- E5 and E6 aren't built yet (extras, only if the core works by Gate 3).
+
 ## Still to verify on site
 
 - [ ] Петрова нива really fills up in the morning toward Георги Попаянов.

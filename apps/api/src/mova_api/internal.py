@@ -1,27 +1,32 @@
 """Endpoints for workers (brief §13.3). Every call needs a worker token.
 
-    POST /internal/worker/claim           -> 200 with a job, or 204 when nothing is queued
-    POST /internal/jobs/{id}/heartbeat    -> 200 {cancel, lease_expires_at}
-    POST /internal/jobs/{id}/complete     -> 200 {status: "succeeded"}
-    POST /internal/jobs/{id}/fail         -> 200 {status: "failed"}
+    POST /internal/worker/claim                 -> 200 with a job, or 204 when nothing is queued
+    POST /internal/jobs/{id}/heartbeat          -> 200 {cancel, lease_expires_at}
+    GET  /internal/jobs/{id}/inputs             -> the job's input files with their SHA-256
+    GET  /internal/jobs/{id}/inputs/{sha256}    -> one of those files
+    PUT  /internal/jobs/{id}/artifacts/{name}   -> store one result file (hash checked)
+    POST /internal/jobs/{id}/complete           -> 200 {status: "succeeded"}
+    POST /internal/jobs/{id}/fail               -> 200 {status: "failed"}
 
 A request that isn't from the job's current, live attempt gets 409 with a
-reason code and changes nothing. Inputs and artifact upload come with the
-worker (#15).
+reason code and changes nothing. A worker can download only the files its
+own running job lists (brief §12.4): no paths, no URLs from users.
 """
 
 from __future__ import annotations
 
+import io
 from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query, Response, status
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from . import queue
+from . import queue, storage
 from .config import get_settings
 from .db import get_session
 
@@ -113,8 +118,67 @@ def heartbeat(job_id: UUID, body: AttemptRequest, worker_id: WorkerDep, session:
         return queue.heartbeat(session, job_id, body.attempt_id, body.lease_token, get_settings().lease_seconds)
 
 
+class InputFile(BaseModel):
+    role: str  # "net", "trips", "catalog"
+    name: str  # the file name SUMO expects, e.g. "base.net.xml"
+    sha256: str
+    size: int
+    url: str
+
+
+@router.get("/jobs/{job_id}/inputs", response_model=list[InputFile])
+def inputs(job_id: UUID, worker_id: WorkerDep, session: SessionDep):
+    with _queue_errors():
+        params = queue.running_job_params(session, job_id, worker_id)
+    files = []
+    for item in params.get("inputs", []):
+        path = storage.input_path(item["sha256"])
+        if not path.exists():
+            raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR, f"input {item['name']} is missing on the API")
+        files.append(InputFile(**item, size=path.stat().st_size,
+                               url=f"/internal/jobs/{job_id}/inputs/{item['sha256']}"))
+    return files
+
+
+@router.get("/jobs/{job_id}/inputs/{sha256}", response_class=FileResponse)
+def input_file(job_id: UUID, sha256: str, worker_id: WorkerDep, session: SessionDep):
+    with _queue_errors():
+        params = queue.running_job_params(session, job_id, worker_id)
+    if sha256 not in {item["sha256"] for item in params.get("inputs", [])}:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "not an input of this job")
+    return FileResponse(storage.input_path(sha256), media_type="application/octet-stream")
+
+
+@router.put("/jobs/{job_id}/artifacts/{name}")
+def upload_artifact(
+    job_id: UUID,
+    name: str,
+    worker_id: WorkerDep,
+    session: SessionDep,
+    content: Annotated[bytes, Body(media_type="application/octet-stream")],
+    sha256: Annotated[str, Query(pattern="^[0-9a-f]{64}$")],
+    x_attempt_id: Annotated[UUID, Header()],
+    x_lease_token: Annotated[str, Header()],
+):
+    """One result file of the current attempt. Stored only if its SHA-256 matches."""
+    with _queue_errors():
+        queue.check_current(session, job_id, x_attempt_id, x_lease_token)
+    try:
+        size = storage.save_artifact(x_attempt_id, name, io.BytesIO(content), sha256,
+                                     get_settings().max_artifact_bytes)
+    except storage.StorageError as error:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from error
+    return {"name": name, "sha256": sha256, "size": size}
+
+
 @router.post("/jobs/{job_id}/complete", response_model=FinishResponse)
 def complete(job_id: UUID, body: CompleteRequest, worker_id: WorkerDep, session: SessionDep):
+    # Files first, then the final result (brief §12.4): every artifact the
+    # result lists must already be stored with the same size and hash.
+    problems = [p for a in body.result.get("artifacts", [])
+                if (p := storage.artifact_problem(body.attempt_id, a)) is not None]
+    if problems:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, {"artifacts": problems})
     with _queue_errors():
         return {"status": queue.complete(session, job_id, body.attempt_id, body.lease_token, body.result)}
 
