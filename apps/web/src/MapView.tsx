@@ -13,7 +13,7 @@ import { MAP_COLORS, maxChange } from './streetColors'
 setWorkerUrl(workerUrl)
 
 // Free OpenStreetMap-based basemap, no API key. Its style carries the OSM attribution.
-const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
+const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/dark'
 
 // Tilted 3D view over the study area.
 const CAMERA = { pitch: 55, bearing: -20 }
@@ -61,6 +61,29 @@ function colorBy(scenario: ScenarioKey, max: number): ExpressionSpecification {
   ]
 }
 
+// Two thin rings around the study area, as in the reference design. They are
+// decoration only and carry no data.
+function decorRings() {
+  const { bbox } = MEDEN_RUDNIK
+  const [lon, lat] = [(bbox.west + bbox.east) / 2, (bbox.south + bbox.north) / 2]
+  const metresPerDegLat = 111_320
+  const metresPerDegLon = metresPerDegLat * Math.cos((lat * Math.PI) / 180)
+  return {
+    type: 'FeatureCollection' as const,
+    features: [650, 950].map((radius) => ({
+      type: 'Feature' as const,
+      properties: {},
+      geometry: {
+        type: 'LineString' as const,
+        coordinates: Array.from({ length: 129 }, (_, i) => {
+          const angle = (i / 128) * 2 * Math.PI
+          return [lon + (radius * Math.cos(angle)) / metresPerDegLon, lat + (radius * Math.sin(angle)) / metresPerDegLat]
+        }),
+      },
+    })),
+  }
+}
+
 function addBase(map: MapLibreMap) {
   // Put our layers under the basemap's labels so street names stay readable.
   const firstLabel = map.getStyle().layers.find((l) => l.type === 'symbol')?.id
@@ -76,27 +99,56 @@ function addBase(map: MapLibreMap) {
       'fill-extrusion-color': MAP_COLORS.building,
       'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
       'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-      'fill-extrusion-opacity': 0.85,
+      'fill-extrusion-opacity': 0.8,
     },
   }, firstLabel)
 
+  map.addSource('decor-rings', { type: 'geojson', data: decorRings() })
+  map.addLayer({
+    id: 'decor-rings',
+    type: 'line',
+    source: 'decor-rings',
+    paint: { 'line-color': MAP_COLORS.area, 'line-width': 1, 'line-opacity': 0.25, 'line-dasharray': [2, 3] },
+  }, firstLabel)
+
+  // The study area glows: a soft wide line under a crisp one.
   map.addSource('study-area', { type: 'geojson', data: bboxPolygon(MEDEN_RUDNIK.bbox) })
+  map.addLayer({
+    id: 'study-area-fill',
+    type: 'fill',
+    source: 'study-area',
+    paint: { 'fill-color': MAP_COLORS.area, 'fill-opacity': 0.05 },
+  }, firstLabel)
+  map.addLayer({
+    id: 'study-area-glow',
+    type: 'line',
+    source: 'study-area',
+    paint: { 'line-color': MAP_COLORS.area, 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.45 },
+  }, firstLabel)
   map.addLayer({
     id: 'study-area-outline',
     type: 'line',
     source: 'study-area',
-    paint: { 'line-color': MAP_COLORS.area, 'line-width': 2, 'line-dasharray': [3, 2] },
+    paint: { 'line-color': MAP_COLORS.area, 'line-width': 1.5 },
   }, firstLabel)
 
   map.addSource('streets', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
   // Two-way streets have one feature per direction on the same line; the
   // offset puts each direction on its own side so both stay visible.
+  // A soft halo in the street's own colour, under the street itself.
+  map.addLayer({
+    id: 'streets-glow',
+    type: 'line',
+    source: 'streets',
+    layout: { 'line-cap': 'round' },
+    paint: { 'line-offset': 2.5, 'line-blur': 6, 'line-opacity': 0.35, 'line-color': MAP_COLORS.noData },
+  }, firstLabel)
   map.addLayer({
     id: 'streets',
     type: 'line',
     source: 'streets',
     layout: { 'line-cap': 'round' },
-    paint: { 'line-offset': 2.5, 'line-opacity': 0.9, 'line-color': MAP_COLORS.noData },
+    paint: { 'line-offset': 2.5, 'line-opacity': 0.95, 'line-color': MAP_COLORS.noData },
   }, firstLabel)
   // Invisible wide copy of the streets, so a click doesn't need to hit a thin line.
   map.addLayer({
@@ -215,10 +267,14 @@ export default function MapView({ streets, scenario }: Props) {
     popupRef.current?.remove()
     const map = mapRef.current
     if (!map || !loaded || !streets) return
-    map.setPaintProperty('streets', 'line-color', colorBy(scenario, maxChange(streets, scenario)))
+    const color = colorBy(scenario, maxChange(streets, scenario))
+    map.setPaintProperty('streets', 'line-color', color)
     map.setPaintProperty('streets', 'line-width', widthBy(scenario))
+    map.setPaintProperty('streets-glow', 'line-color', color)
+    map.setPaintProperty('streets-glow', 'line-width', ['*', 3, widthBy(scenario)])
     const closedHere: FilterSpecification = ['==', ['get', `closed${scenario}`], true]
     map.setFilter('streets', ['!', closedHere])
+    map.setFilter('streets-glow', ['!', closedHere])
     map.setFilter('streets-closed', closedHere)
     map.setFilter('streets-closed-casing', closedHere)
 

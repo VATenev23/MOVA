@@ -1,31 +1,30 @@
-/* Palette from the team's reference: copper, slate blue-grey and indigo.
-   A light map, with dark frosted-glass panels floating over it.
-   Colour carries meaning only where the legend says so. */
+/* "Command centre": a dark city dashboard after the team's reference, with
+   emerald as our own colour. Colour carries meaning only where the legend
+   says so: amber = more cars / worse, cyan = fewer cars / better. */
 .app {
-  --bg: #e9edf3;
-  --glass: rgba(16, 20, 38, 0.8);
-  --glass-strong: rgba(16, 20, 38, 0.9);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --shadow: 0 12px 32px rgba(16, 20, 38, 0.28);
+  --bg: #030a08;
+  --panel: rgba(4, 20, 16, 0.84);
+  --panel-strong: rgba(4, 20, 16, 0.94);
+  --line: rgba(46, 230, 166, 0.22);
+  --line-strong: rgba(46, 230, 166, 0.55);
+  --glow: 0 0 18px rgba(46, 230, 166, 0.18);
 
-  --ink: #eef0f8;
-  --ink-soft: #a3abc4;
-  --slate: #7d8aa3;
-  --track: #2a3150;
+  --ink: #dcfff2;
+  --ink-soft: #84b9a8;
+  --ink-faint: #4e7a6d;
+  --track: #0d2a23;
 
-  --accent: #8b8bff; /* indigo: our own UI */
-  --accent-ink: #0d1120;
-  --map-area: #5b5bd6; /* the same indigo, darker so it reads on the light map */
+  --accent: #2ee6a6; /* emerald: our own UI */
+  --accent-ink: #02140f;
 
-  /* Meaning colours: copper/teal stay apart for red-green colour blindness. */
-  --slower: #ff8a57;
-  --faster: #3fd8c9;
-  --no-data: #5a6380;
+  --slower: #ffa940; /* more cars, longer times */
+  --faster: #22d3ee; /* fewer cars, shorter times */
+  --no-data: #1e3a34;
 
-  --warn-bg: rgba(255, 138, 87, 0.16);
-  --warn-ink: #ffb08c;
+  --warn-bg: rgba(255, 169, 64, 0.12);
+  --warn-ink: #ffc580;
 
-  --radius: 16px;
+  --radius: 6px;
   --font: 'Manrope Variable', system-ui, sans-serif;
 
   font-family: var(--font);
@@ -36,6 +35,7 @@
 
 body {
   margin: 0;
+  background: #030a08;
 }
 
 button {

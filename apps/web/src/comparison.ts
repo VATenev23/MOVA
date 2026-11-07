@@ -100,6 +100,11 @@ const QUALITY_LABELS: Record<QualityCode, (n: number) => string> = {
   unexpected_record: (n) => `${n} записа не отговарят на очаквано пътуване`,
 }
 
+// The change in a group, or undefined when the group exists in only one scenario.
+export function changeOf(change: GroupChange | undefined) {
+  return change && !('only_in' in change) ? change : undefined
+}
+
 // Why a scenario must not be recommended, in Bulgarian.
 export function qualityReasons(scenario: ScenarioResult): string[] {
   return scenario.quality.reasons.map((r) => QUALITY_LABELS[r.code](r.count))

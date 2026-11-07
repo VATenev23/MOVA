@@ -1,3 +1,4 @@
+import Panel from './Panel'
 import { MAP_COLORS } from './streetColors'
 import { MEDEN_RUDNIK } from './region'
 import type { ScenarioKey } from './scenarios'
@@ -14,12 +15,12 @@ const MINUS = '−'
 export default function Legend({ scenario, maxChange, hasStreetData }: Props) {
   const showsChange = scenario !== 'A' && maxChange > 0
   return (
-    <div className="glass legend" aria-label="Легенда">
+    <Panel title="Легенда" className="legend">
       {!hasStreetData ? (
         <span className="legend-item">Няма данни по улици за сценарий {scenario}.</span>
       ) : showsChange ? (
         <div className="legend-scale">
-          <span className="dock-label">Коли спрямо A</span>
+          <span className="legend-caption">Коли спрямо A</span>
           <span
             className="legend-ramp"
             aria-hidden="true"
@@ -57,6 +58,6 @@ export default function Legend({ scenario, maxChange, hasStreetData }: Props) {
           изследван район ({MEDEN_RUDNIK.studyAreaStatus})
         </li>
       </ul>
-    </div>
+    </Panel>
   )
 }
