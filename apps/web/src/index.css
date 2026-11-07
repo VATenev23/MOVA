@@ -1,26 +1,26 @@
 /* "Command centre": a dark city dashboard after the team's reference, with
-   emerald as our own colour. Colour carries meaning only where the legend
+   icy white as our own colour. Colour carries meaning only where the legend
    says so: amber = more cars / worse, cyan = fewer cars / better. */
 .app,
 .login {
-  --bg: #030a08;
-  --panel: rgba(4, 20, 16, 0.84);
-  --panel-strong: rgba(4, 20, 16, 0.94);
-  --line: rgba(46, 230, 166, 0.22);
-  --line-strong: rgba(46, 230, 166, 0.55);
-  --glow: 0 0 18px rgba(46, 230, 166, 0.18);
+  --bg: #07090d;
+  --panel: rgba(10, 12, 16, 0.86);
+  --panel-strong: rgba(10, 12, 16, 0.94);
+  --line: rgba(238, 244, 255, 0.2);
+  --line-strong: rgba(238, 244, 255, 0.5);
+  --glow: 0 0 18px rgba(238, 244, 255, 0.12);
 
-  --ink: #dcfff2;
-  --ink-soft: #84b9a8;
-  --ink-faint: #4e7a6d;
-  --track: #0d2a23;
+  --ink: #eef2f8;
+  --ink-soft: #a3acba;
+  --ink-faint: #687284;
+  --track: #1b2029;
 
-  --accent: #2ee6a6; /* emerald: our own UI */
-  --accent-ink: #02140f;
+  --accent: #eef4ff; /* icy white: our own UI */
+  --accent-ink: #0a0e16;
 
   --slower: #ffa940; /* more cars, longer times */
   --faster: #22d3ee; /* fewer cars, shorter times */
-  --no-data: #1e3a34;
+  --no-data: #262c36;
 
   --warn-bg: rgba(255, 169, 64, 0.12);
   --warn-ink: #ffc580;
@@ -36,7 +36,7 @@
 
 body {
   margin: 0;
-  background: #030a08;
+  background: #07090d;
 }
 
 button {

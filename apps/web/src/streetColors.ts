@@ -4,13 +4,13 @@ import type { ScenarioKey } from './scenarios'
 // Street colours on the map and in the legend. MapLibre paint can't read CSS
 // variables, so they live here as plain values (same as index.css).
 export const MAP_COLORS = {
-  area: '#2ee6a6',
-  building: '#0e3d33',
-  volume: '#2ee6a6', // scenario A: how many cars, no change to show
+  area: '#eef4ff',
+  building: '#1a1f27',
+  volume: '#dfe6f2', // scenario A: how many cars, no change to show
   more: '#ffa940', // more cars than in A
-  same: '#2b5c50',
+  same: '#4a5262',
   fewer: '#22d3ee', // fewer cars than in A
-  noData: '#1e3a34',
+  noData: '#262c36',
   closure: '#ff4d5e', // red dashes on a white casing, like a road barrier
 }
 

@@ -7,7 +7,7 @@ type Props = {
   children: ReactNode
 }
 
-// A dashboard panel: dark glass, thin emerald line, bright corner marks.
+// A dashboard panel: dark glass, thin white line, bright corner marks.
 export default function Panel({ title, aside, className = '', children }: Props) {
   return (
     <section className={`panel ${className}`}>

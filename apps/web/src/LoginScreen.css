@@ -1,5 +1,5 @@
 /* Login: the same dark command-centre look as the map screen, with a few
-   faint emerald rings instead of the map behind the card. */
+   faint white rings instead of the map behind the card. */
 
 .login {
   position: relative;
@@ -10,9 +10,9 @@
   box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(46, 230, 166, 0.1), transparent 60%),
-    linear-gradient(rgba(46, 230, 166, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(46, 230, 166, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(ellipse at 50% 45%, rgba(238, 244, 255, 0.1), transparent 60%),
+    linear-gradient(rgba(238, 244, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(238, 244, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
     var(--bg);
 }
 
@@ -24,7 +24,7 @@
   translate: -50% -50%;
   border-radius: 50%;
   pointer-events: none;
-  background: repeating-radial-gradient(circle, transparent 0 79px, rgba(46, 230, 166, 0.09) 79px 80px);
+  background: repeating-radial-gradient(circle, transparent 0 79px, rgba(238, 244, 255, 0.09) 79px 80px);
   mask-image: radial-gradient(circle, black 35%, transparent 70%);
 }
 
@@ -111,7 +111,7 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: rgba(2, 14, 11, 0.9);
+  background: rgba(5, 7, 10, 0.9);
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -125,7 +125,7 @@
 .field input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(46, 230, 166, 0.18);
+  box-shadow: 0 0 0 3px rgba(238, 244, 255, 0.18);
 }
 
 .login-error {
@@ -151,11 +151,11 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(46, 230, 166, 0.35);
+  box-shadow: 0 0 18px rgba(238, 244, 255, 0.35);
 }
 
 .login-button:hover:not(:disabled) {
-  background: #5cf0bd;
+  background: #ffffff;
 }
 
 .login-button:focus-visible {
