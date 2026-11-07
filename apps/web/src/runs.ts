@@ -1,0 +1,131 @@
+// Starting runs and reading their results from apps/api (README "Райони,
+// сценарии и пускане"). The heavy work happens on workers; the site only
+// asks for a run, then polls until every job has finished.
+
+import { csrfToken, CSRF_HEADER } from './auth'
+import { checkedComparison, type ComparisonData } from './comparison'
+import type { ScenarioKey } from './scenarios'
+
+export type CatalogItem = {
+  code: string // what the API takes, e.g. "C1a"
+  id: string
+  variant: string | null
+  label: string
+  kind: string
+  changes_routes: boolean // false: routes are fixed before the run, the effect may be understated
+  where: string | null
+}
+
+export type Catalog = {
+  items: CatalogItem[]
+  pairs: string[][]
+  excluded_pairs: { items: string[]; reason: string }[]
+}
+
+export type JobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'
+
+export type Experiment = {
+  id: string
+  scenario_id: string
+  scenario_name: string
+  region: string
+  status: JobStatus
+  done: number
+  total: number
+  jobs: {
+    key: ScenarioKey
+    label: string
+    status: JobStatus
+    attempts: number
+    error_code: string | null
+    error_message: string | null
+  }[]
+  created_at: string
+  finished_at: string | null
+}
+
+export const JOB_STATUS_LABELS: Record<JobStatus, string> = {
+  queued: 'чака работник',
+  running: 'изчислява се',
+  succeeded: 'готово',
+  failed: 'неуспешно',
+  cancelled: 'отменено',
+}
+
+export const FINISHED: JobStatus[] = ['succeeded', 'failed', 'cancelled']
+
+// A choice the user can make: nothing (only the closure), one item, or one agreed pair.
+export type Choice = { codes: string[]; label: string; understated: boolean }
+
+export function choicesOf(catalog: Catalog): Choice[] {
+  const byCode = new Map(catalog.items.map((i) => [i.code, i]))
+  const choice = (codes: string[]): Choice => ({
+    codes,
+    label: codes.map((c) => byCode.get(c)?.label ?? c).join(' + '),
+    understated: codes.some((c) => byCode.get(c)?.changes_routes === false),
+  })
+  return [
+    { codes: [], label: 'Само затварянето', understated: false },
+    ...catalog.items.map((i) => choice([i.code])),
+    ...catalog.pairs.map(choice),
+  ]
+}
+
+export class RunError extends Error {}
+
+const SERVER_DOWN = 'Сървърът не отговаря. Пуснат ли е API-то (docker compose up -d)?'
+
+async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(path, {
+      credentials: 'same-origin',
+      ...init,
+      headers: init.method === 'POST'
+        ? { 'Content-Type': 'application/json', [CSRF_HEADER]: csrfToken() }
+        : undefined,
+    })
+  } catch {
+    throw new RunError(SERVER_DOWN)
+  }
+  if (response.status === 401) throw new RunError('Сесията изтече. Влез отново.')
+  if (!response.ok) throw new RunError(await reason(response))
+  return (await response.json()) as T
+}
+
+// The API explains refusals in Bulgarian; show that instead of a status code.
+async function reason(response: Response): Promise<string> {
+  try {
+    const { detail } = (await response.json()) as { detail?: unknown }
+    if (typeof detail === 'string') return detail
+    if (detail && typeof detail === 'object' && 'message' in detail) {
+      const { message, problems } = detail as { message: string; problems?: string[] }
+      return problems?.length ? `${message}: ${problems.join('; ')}` : message
+    }
+  } catch {
+    // not JSON: fall through
+  }
+  return response.status >= 500 ? SERVER_DOWN : `Заявката не мина (${response.status}).`
+}
+
+export const fetchCatalog = (region: string) =>
+  call<Catalog>(`/api/regions/${encodeURIComponent(region)}/interventions`)
+
+export const listExperiments = () => call<Experiment[]>('/api/experiments')
+
+export const fetchExperiment = (id: string) => call<Experiment>(`/api/experiments/${id}`)
+
+export async function startRun(region: string, codes: string[]): Promise<Experiment> {
+  const scenario = await call<{ id: string }>('/api/scenarios', {
+    method: 'POST',
+    body: JSON.stringify({ region, interventions: codes }),
+  })
+  return call<Experiment>('/api/experiments', {
+    method: 'POST',
+    body: JSON.stringify({ scenario_id: scenario.id }),
+  })
+}
+
+export async function fetchComparison(id: string): Promise<ComparisonData> {
+  return checkedComparison(await call<unknown>(`/api/experiments/${id}/comparison`))
+}

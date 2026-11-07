@@ -1,15 +1,21 @@
 import type { ScenarioKey } from './scenarios'
 
-// Comparison data as the simulation writes it (packages/simulation, Stage 0).
-// Field names stay snake_case like the Python output. This is a web-side draft
-// until the comparison contract (issue #6) is agreed in packages/contracts.
+// Comparison data in the agreed contract: packages/contracts/comparison.schema.json
+// (schema_version 1). Times in seconds, lengths in metres, coordinates WGS84.
 
-export type DataLevel = 'synthetic fixture' | 'working model' | 'validated'
+export type DataLevel = 'synthetic_fixture' | 'working_model' | 'validated'
 
 export const DATA_LEVEL_LABELS: Record<DataLevel, string> = {
-  'synthetic fixture': 'Синтетичен пример',
-  'working model': 'Работен модел',
+  synthetic_fixture: 'Синтетичен пример',
+  working_model: 'Работен модел',
   validated: 'Проверено с преброяване',
+}
+
+// What each data level means, in one sentence for the notice on the map.
+export const DATA_LEVEL_NOTES: Record<DataLevel, string> = {
+  synthetic_fixture: 'Числата са от изкуствена тестова мрежа, не от истински град.',
+  working_model: 'Истинска карта от OpenStreetMap, но трафикът е допуснат, не е измерен.',
+  validated: 'Моделът е сверен с преброяване на място.',
 }
 
 export const ALL_GROUPS = 'all'
@@ -23,30 +29,39 @@ export type GroupMetrics = {
   unroutable: number
   missing: number
   completion_rate: number
-  mean_time: number | null
-  p90_time: number | null
-  total_time: number
+  mean_time_s: number | null
+  p90_time_s: number | null
+  total_time_s: number
   total_time_is_lower_bound: boolean
+}
+
+export type QualityCode = 'unroutable' | 'missing_record' | 'unfinished' | 'teleports' | 'unexpected_record'
+
+export type AppliedIntervention = {
+  id: string
+  variant: string | null
+  label: string
+  changes_routes: boolean
 }
 
 export type ScenarioResult = {
   key: ScenarioKey
   label: string
   closed_edges: string[]
-  quality: { passed: boolean; reasons: string[] }
-  teleports: number
-  metrics: Record<string, GroupMetrics>
+  interventions?: AppliedIntervention[] // only C: what was added on top of the closure
+  quality: { passed: boolean; teleports: number; reasons: { code: QualityCode; count: number }[] }
+  groups: Record<string, GroupMetrics>
 }
 
 export type GroupChange =
   | {
       completion_rate_change: number
-      mean_time_change: number | null
+      mean_time_change_s: number | null
       mean_time_change_pct: number | null
-      p90_time_change: number | null
+      p90_time_change_s: number | null
       same_trips_completed: boolean
     }
-  | { note: string }
+  | { only_in: ScenarioKey }
 
 export type Comparison = {
   base: ScenarioKey
@@ -54,38 +69,64 @@ export type Comparison = {
   groups: Record<string, GroupChange>
 }
 
-export type ComparisonData = {
-  draft: string
-  data_level: DataLevel
-  network: string
-  source: {
-    run_id: string
-    created_at: string
-    engine_version: string
-    application_revision: string | null
+export type StreetScenario = { vehicles: number; mean_travel_time_s: number | null }
+
+export type StreetFeature = {
+  type: 'Feature'
+  geometry: { type: 'LineString'; coordinates: [number, number][] }
+  properties: {
+    edge_id: string
+    name: string | null
+    length_m: number
+    closed_in: ScenarioKey[]
+    scenarios: Partial<Record<ScenarioKey, StreetScenario>>
   }
-  scenarios: ScenarioResult[]
-  comparisons: Comparison[]
 }
 
-export async function loadComparison(url: string): Promise<ComparisonData> {
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`Файлът с резултати не се зареди (${response.status}).`)
+export type ComparisonData = {
+  schema_version: 1
+  experiment_id: string | null
+  region: { id: string; name: string }
+  data_level: DataLevel
+  source: {
+    run_id?: string | null
+    engine_version: string
+    application_revision: string | null
+    created_at: string
   }
-  let data: ComparisonData
-  try {
-    data = (await response.json()) as ComparisonData
-  } catch {
-    // The dev server answers a missing file with index.html, which isn't JSON.
-    throw new Error('Файлът с резултати липсва или не е JSON.')
+  simulation_window: { begin_s: number; end_s: number }
+  scenarios: ScenarioResult[]
+  comparisons: Comparison[]
+  streets?: { type: 'FeatureCollection'; features: StreetFeature[] }
+}
+
+const QUALITY_LABELS: Record<QualityCode, (n: number) => string> = {
+  unroutable: (n) => `${n} пътувания нямат маршрут`,
+  missing_record: (n) => `${n} пътувания нямат запис от SUMO`,
+  unfinished: (n) => `${n} пътувания не завършиха в симулираното време`,
+  teleports: (n) => `${n} телепортирания в SUMO`,
+  unexpected_record: (n) => `${n} записа не отговарят на очаквано пътуване`,
+}
+
+// The change in a group, or undefined when the group exists in only one scenario.
+export function changeOf(change: GroupChange | undefined) {
+  return change && !('only_in' in change) ? change : undefined
+}
+
+// Why a scenario must not be recommended, in Bulgarian.
+export function qualityReasons(scenario: ScenarioResult): string[] {
+  return scenario.quality.reasons.map((r) => QUALITY_LABELS[r.code](r.count))
+}
+
+// Rules from packages/contracts/README.md that the schema can't check.
+// Numbers that break them are refused, not shown (brief §8).
+function checkRules(data: ComparisonData) {
+  if (data.schema_version !== 1) {
+    throw new Error(`Непознат формат на резултатите (schema_version ${data.schema_version}).`)
   }
-  if (!Array.isArray(data.scenarios) || !Array.isArray(data.comparisons)) {
-    throw new Error('Файлът с резултати няма очаквания формат.')
-  }
-  // Refuse to show numbers whose trip counts don't add up (brief §8).
+  const expected = new Set<number>()
   for (const scenario of data.scenarios) {
-    for (const [group, m] of Object.entries(scenario.metrics)) {
+    for (const [group, m] of Object.entries(scenario.groups)) {
       const counted = m.arrived + m.running + m.not_departed + m.unroutable + m.missing
       if (counted !== m.expected) {
         throw new Error(
@@ -93,18 +134,37 @@ export async function loadComparison(url: string): Promise<ComparisonData> {
         )
       }
     }
+    if (scenario.quality.passed !== (scenario.quality.reasons.length === 0)) {
+      throw new Error(`Сценарий ${scenario.key}: проверката за качество си противоречи.`)
+    }
+    expected.add(scenario.groups[ALL_GROUPS].expected)
   }
-  return data
+  if (expected.size > 1) {
+    throw new Error('Сценариите нямат еднакъв брой пътувания, затова не са сравними.')
+  }
 }
 
-// Why a scenario must not be recommended, in Bulgarian, built from the counts
-// rather than from the simulation's English reason strings.
-export function qualityReasons(m: GroupMetrics, teleports: number): string[] {
-  const reasons = []
-  if (m.unroutable) reasons.push(`${m.unroutable} пътувания нямат маршрут`)
-  if (m.missing) reasons.push(`${m.missing} пътувания нямат запис от SUMO`)
-  const unfinished = m.running + m.not_departed
-  if (unfinished) reasons.push(`${unfinished} пътувания не завършиха в симулираното време`)
-  if (teleports) reasons.push(`${teleports} телепортирания в SUMO`)
-  return reasons
+export async function loadComparison(url: string): Promise<ComparisonData> {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Файлът с резултати не се зареди (${response.status}).`)
+  }
+  let data: unknown
+  try {
+    data = await response.json()
+  } catch {
+    // The dev server answers a missing file with index.html, which isn't JSON.
+    throw new Error('Файлът с резултати липсва или не е JSON.')
+  }
+  return checkedComparison(data)
+}
+
+// The same checks for a comparison from the API as for one from a file.
+export function checkedComparison(raw: unknown): ComparisonData {
+  const data = raw as ComparisonData
+  if (!data || !Array.isArray(data.scenarios) || !Array.isArray(data.comparisons)) {
+    throw new Error('Резултатите нямат очаквания формат.')
+  }
+  checkRules(data)
+  return data
 }

@@ -5,21 +5,21 @@ type Props = {
   onSelect: (key: ScenarioKey) => void
 }
 
-// A / B / C as road lanes, separated by dashed lane markings like the logo's road.
+// A / B / C as tabs in the middle of the top bar.
 export default function ScenarioSwitch({ selected, onSelect }: Props) {
   return (
-    <div className="lanes" role="group" aria-label="Сценарий">
+    <nav className="tabs" aria-label="Сценарий">
       {SCENARIOS.map(({ key, label }) => (
         <button
           key={key}
           type="button"
-          className="lane"
+          className="tab"
           aria-pressed={key === selected}
           onClick={() => onSelect(key)}
         >
-          <span className="lane-key">{key}</span> {label}
+          <span className="tab-key">{key}</span> {label}
         </button>
       ))}
-    </div>
+    </nav>
   )
 }

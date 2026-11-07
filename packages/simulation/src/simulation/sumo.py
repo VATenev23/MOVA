@@ -66,7 +66,12 @@ class Sumo:
             cwd=cwd,
             env=env,
             capture_output=True,
-            text=True,
+            # SUMO prints UTF-8 (e.g. Cyrillic street names). text=True would
+            # decode with the Windows code page and crash on a Western-locale
+            # PC (Iveta's laptop, cp1252). A byte that still doesn't fit
+            # becomes "?" in the log instead of stopping the run.
+            encoding="utf-8",
+            errors="replace",
         )
         output = proc.stdout + proc.stderr
         if proc.returncode != 0:
