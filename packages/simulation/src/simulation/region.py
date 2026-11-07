@@ -34,6 +34,7 @@ from pathlib import Path
 import sumolib
 
 from .accounting import compare_groups
+from .contract import CONTRACT_FILE, comparison_document, street_features, write_comparison
 from .osm_demand import BBox, read_osm, study_area_flows
 from .pipeline import NetworkSource, Scenario, SimulationSettings, run_scenario, sha256, write_json
 from .stage0 import _git_revision, print_report
@@ -338,18 +339,24 @@ def run_region(
     }
     write_json(run_dir / "comparison.json", comparison)
     write_json(run_dir / "demand.json", demand)
+    engine_version, revision = sumo.version(), _git_revision()
+    input_hashes = {
+        **source.hashes(),
+        TYPE_FILE.name: sha256(TYPE_FILE),
+        "osm.xml": osm_source["sha256"],
+    }
     write_json(run_dir / "manifest.json", {
         "schema_version": SCHEMA_VERSION,
         "run_id": run_dir.name,
         "created_at": created.isoformat(),
         "region": region["id"],
         "data_level": DATA_LEVEL,
-        "engine_version": sumo.version(),
+        "engine_version": engine_version,
         "python_version": platform.python_version(),
         "platform": platform.platform(),
-        "application_revision": _git_revision(),
+        "application_revision": revision,
         "osm_source": osm_source,
-        "input_hashes": {**source.hashes(), TYPE_FILE.name: sha256(TYPE_FILE)},
+        "input_hashes": input_hashes,
         "network_fixes": fixes,
         "closure": {"osm_way": region["closure"]["osm_way"], "street": street, "sumo_edges": closed},
         "parameters": {
@@ -363,6 +370,26 @@ def run_region(
         },
         "timings_s": timings,
     })
+    write_comparison(run_dir / CONTRACT_FILE, comparison_document(
+        region_id=region["id"],
+        region_name=region["name"],
+        data_level=DATA_LEVEL,
+        source={
+            "run_id": run_dir.name,
+            "engine_version": engine_version,
+            "application_revision": revision,
+            "created_at": created.isoformat(),
+            "input_hashes": input_hashes,
+            "seeds": {
+                "demand": region["demand"]["seed"],
+                "routing": settings.seed,
+                "simulation": settings.seed,
+            },
+        },
+        end_s=settings.end,
+        results=results,
+        streets=street_features(run_dir / "A" / "scenario.net.xml", results, run_dir),
+    ))
     return run_dir, results, comparison, demand, timings
 
 

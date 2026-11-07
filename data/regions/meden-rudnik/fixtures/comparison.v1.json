@@ -1,0 +1,8261 @@
+{
+  "schema_version": 1,
+  "experiment_id": null,
+  "region": {
+    "id": "meden-rudnik",
+    "name": "ж.к. Меден рудник, Бургас"
+  },
+  "data_level": "working_model",
+  "source": {
+    "run_id": "20261103T194610515971Z",
+    "engine_version": "Eclipse SUMO sumo 1.28.0",
+    "application_revision": "988653ae2ae6d6efa5a03df2e8cf2cd80a99e225",
+    "created_at": "2026-11-03T19:46:10.515971+00:00",
+    "input_hashes": {
+      "base.net.xml": "284f44258d798bef68b38b38e8079ce6c71f31a29945cc55f5e4d3b896bd09de",
+      "trips.xml": "fb4e8a00fe09a9e299feba8a4464d3f8cbd707f0966db226502e8c6ebeadaf2c",
+      "bg-urban.typ.xml": "c6ec53dd6eb31bf12ea44e7e4b31135326ace3d89f8ae72e7aa206787939bdcc",
+      "osm.xml": "49b9e032b730058685f4f5b7e796fd8cb60556486670f1bb75caa2d87168046e"
+    },
+    "seeds": {
+      "demand": 42,
+      "routing": 42,
+      "simulation": 42
+    }
+  },
+  "simulation_window": {
+    "begin_s": 0,
+    "end_s": 3600
+  },
+  "scenarios": [
+    {
+      "key": "A",
+      "label": "baseline",
+      "closed_edges": [],
+      "quality": {
+        "passed": true,
+        "teleports": 0,
+        "reasons": []
+      },
+      "groups": {
+        "all": {
+          "expected": 901,
+          "arrived": 901,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 145.215538290788,
+          "p90_time_s": 216.5,
+          "total_time_s": 130839.2,
+          "total_time_is_lower_bound": false
+        },
+        "inside->unnamed N": {
+          "expected": 115,
+          "arrived": 115,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 96.85478260869564,
+          "p90_time_s": 124.7,
+          "total_time_s": 11138.3,
+          "total_time_is_lower_bound": false
+        },
+        "inside->unnamed S": {
+          "expected": 16,
+          "arrived": 16,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 23.368750000000002,
+          "p90_time_s": 49.7,
+          "total_time_s": 373.90000000000003,
+          "total_time_is_lower_bound": false
+        },
+        "inside->Георги Попаянов N": {
+          "expected": 247,
+          "arrived": 247,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 173.81255060728745,
+          "p90_time_s": 253.3,
+          "total_time_s": 42931.7,
+          "total_time_is_lower_bound": false
+        },
+        "inside->Тракиец W": {
+          "expected": 4,
+          "arrived": 4,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 83.5,
+          "p90_time_s": 111.3,
+          "total_time_s": 334.0,
+          "total_time_is_lower_bound": false
+        },
+        "inside->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 27,
+          "arrived": 27,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 74.81111111111112,
+          "p90_time_s": 110.1,
+          "total_time_s": 2019.9,
+          "total_time_is_lower_bound": false
+        },
+        "unnamed S->Георги Попаянов N": {
+          "expected": 21,
+          "arrived": 21,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 164.6904761904762,
+          "p90_time_s": 198.4,
+          "total_time_s": 3458.5,
+          "total_time_is_lower_bound": false
+        },
+        "unnamed W->Георги Попаянов N": {
+          "expected": 30,
+          "arrived": 30,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 147.59666666666666,
+          "p90_time_s": 174.0,
+          "total_time_s": 4427.9,
+          "total_time_is_lower_bound": false
+        },
+        "Георги Попаянов S->Георги Попаянов N": {
+          "expected": 100,
+          "arrived": 100,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 186.142,
+          "p90_time_s": 244.5,
+          "total_time_s": 18614.2,
+          "total_time_is_lower_bound": false
+        },
+        "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 36,
+          "arrived": 36,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 53.163888888888884,
+          "p90_time_s": 88.6,
+          "total_time_s": 1913.8999999999999,
+          "total_time_is_lower_bound": false
+        },
+        "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
+          "expected": 288,
+          "arrived": 288,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 155.55,
+          "p90_time_s": 175.5,
+          "total_time_s": 44798.4,
+          "total_time_is_lower_bound": false
+        },
+        "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 17,
+          "arrived": 17,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 48.73529411764706,
+          "p90_time_s": 76.6,
+          "total_time_s": 828.5,
+          "total_time_is_lower_bound": false
+        }
+      }
+    },
+    {
+      "key": "B",
+      "label": "Петрова нива closed, no other measures",
+      "closed_edges": [
+        "332219043"
+      ],
+      "quality": {
+        "passed": true,
+        "teleports": 0,
+        "reasons": []
+      },
+      "groups": {
+        "all": {
+          "expected": 901,
+          "arrived": 901,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 158.69722530521645,
+          "p90_time_s": 254.0,
+          "total_time_s": 142986.2,
+          "total_time_is_lower_bound": false
+        },
+        "inside->unnamed N": {
+          "expected": 115,
+          "arrived": 115,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 104.77652173913043,
+          "p90_time_s": 140.5,
+          "total_time_s": 12049.3,
+          "total_time_is_lower_bound": false
+        },
+        "inside->unnamed S": {
+          "expected": 16,
+          "arrived": 16,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 23.493750000000002,
+          "p90_time_s": 48.7,
+          "total_time_s": 375.90000000000003,
+          "total_time_is_lower_bound": false
+        },
+        "inside->Георги Попаянов N": {
+          "expected": 247,
+          "arrived": 247,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 167.05141700404857,
+          "p90_time_s": 255.6,
+          "total_time_s": 41261.7,
+          "total_time_is_lower_bound": false
+        },
+        "inside->Тракиец W": {
+          "expected": 4,
+          "arrived": 4,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 83.75,
+          "p90_time_s": 111.3,
+          "total_time_s": 335.0,
+          "total_time_is_lower_bound": false
+        },
+        "inside->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 27,
+          "arrived": 27,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 74.73703703703704,
+          "p90_time_s": 110.1,
+          "total_time_s": 2017.9,
+          "total_time_is_lower_bound": false
+        },
+        "unnamed S->Георги Попаянов N": {
+          "expected": 21,
+          "arrived": 21,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 215.88095238095238,
+          "p90_time_s": 296.5,
+          "total_time_s": 4533.5,
+          "total_time_is_lower_bound": false
+        },
+        "unnamed W->Георги Попаянов N": {
+          "expected": 30,
+          "arrived": 30,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 200.26333333333332,
+          "p90_time_s": 248.9,
+          "total_time_s": 6007.9,
+          "total_time_is_lower_bound": false
+        },
+        "Георги Попаянов S->Георги Попаянов N": {
+          "expected": 100,
+          "arrived": 100,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 111.73200000000001,
+          "p90_time_s": 126.4,
+          "total_time_s": 11173.2,
+          "total_time_is_lower_bound": false
+        },
+        "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 36,
+          "arrived": 36,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 54.99722222222223,
+          "p90_time_s": 91.3,
+          "total_time_s": 1979.9,
+          "total_time_is_lower_bound": false
+        },
+        "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
+          "expected": 288,
+          "arrived": 288,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 216.75833333333333,
+          "p90_time_s": 267.1,
+          "total_time_s": 62426.4,
+          "total_time_is_lower_bound": false
+        },
+        "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
+          "expected": 17,
+          "arrived": 17,
+          "running": 0,
+          "not_departed": 0,
+          "unroutable": 0,
+          "missing": 0,
+          "completion_rate": 1.0,
+          "mean_time_s": 48.55882352941177,
+          "p90_time_s": 74.6,
+          "total_time_s": 825.5,
+          "total_time_is_lower_bound": false
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "base": "A",
+      "variant": "B",
+      "groups": {
+        "all": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 13.481687014428445,
+          "mean_time_change_pct": 9.283914912350449,
+          "p90_time_change_s": 37.5,
+          "same_trips_completed": true
+        },
+        "inside->unnamed N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 7.921739130434787,
+          "mean_time_change_pct": 8.178986021206114,
+          "p90_time_change_s": 15.799999999999997,
+          "same_trips_completed": true
+        },
+        "inside->unnamed S": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 0.125,
+          "mean_time_change_pct": 0.5349023803155923,
+          "p90_time_change_s": -1.0,
+          "same_trips_completed": true
+        },
+        "inside->Георги Попаянов N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": -6.761133603238875,
+          "mean_time_change_pct": -3.889899538103551,
+          "p90_time_change_s": 2.299999999999983,
+          "same_trips_completed": true
+        },
+        "inside->Тракиец W": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 0.25,
+          "mean_time_change_pct": 0.29940119760479045,
+          "p90_time_change_s": 0.0,
+          "same_trips_completed": true
+        },
+        "inside->бул. Александър Георгиев Коджакафалията W": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": -0.07407407407407618,
+          "mean_time_change_pct": -0.09901480271300839,
+          "p90_time_change_s": 0.0,
+          "same_trips_completed": true
+        },
+        "unnamed S->Георги Попаянов N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 51.190476190476176,
+          "mean_time_change_pct": 31.082839381234628,
+          "p90_time_change_s": 98.1,
+          "same_trips_completed": true
+        },
+        "unnamed W->Георги Попаянов N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 52.66666666666666,
+          "mean_time_change_pct": 35.68282933218907,
+          "p90_time_change_s": 74.9,
+          "same_trips_completed": true
+        },
+        "Георги Попаянов S->Георги Попаянов N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": -74.40999999999998,
+          "mean_time_change_pct": -39.97485790418067,
+          "p90_time_change_s": -118.1,
+          "same_trips_completed": true
+        },
+        "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 1.8333333333333428,
+          "mean_time_change_pct": 3.448456032185608,
+          "p90_time_change_s": 2.700000000000003,
+          "same_trips_completed": true
+        },
+        "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": 61.208333333333314,
+          "mean_time_change_pct": 39.34961962927246,
+          "p90_time_change_s": 91.60000000000002,
+          "same_trips_completed": true
+        },
+        "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
+          "completion_rate_change": 0.0,
+          "mean_time_change_s": -0.17647058823528994,
+          "mean_time_change_pct": -0.36210018105008196,
+          "p90_time_change_s": -2.0,
+          "same_trips_completed": true
+        }
+      }
+    }
+  ],
+  "streets": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4169763,
+              42.4555246
+            ],
+            [
+              27.4174819,
+              42.4548058
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1046571359#0",
+          "name": null,
+          "length_m": 90.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 6,
+              "mean_travel_time_s": 8.49
+            },
+            "B": {
+              "vehicles": 6,
+              "mean_travel_time_s": 8.57
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4164895,
+              42.4562917
+            ],
+            [
+              27.416897,
+              42.4556439
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1046571359#1",
+          "name": null,
+          "length_m": 79.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4161638,
+              42.4566532
+            ],
+            [
+              27.4162213,
+              42.4566228
+            ],
+            [
+              27.4162879,
+              42.4565685
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1046571359#3",
+          "name": null,
+          "length_m": 14.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4178298,
+              42.4543478
+            ],
+            [
+              27.4175968,
+              42.4547011
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1046571361#0",
+          "name": null,
+          "length_m": 43.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 22,
+              "mean_travel_time_s": 4.37
+            },
+            "B": {
+              "vehicles": 22,
+              "mean_travel_time_s": 4.22
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.422549,
+              42.4614111
+            ],
+            [
+              27.4224787,
+              42.4612639
+            ],
+            [
+              27.4224191,
+              42.4609951
+            ],
+            [
+              27.4224125,
+              42.4607638
+            ],
+            [
+              27.422429,
+              42.4605222
+            ],
+            [
+              27.4225052,
+              42.4602875
+            ],
+            [
+              27.4225588,
+              42.4601724
+            ],
+            [
+              27.4226311,
+              42.460033
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1050188790#0",
+          "name": "Георги Попаянов",
+          "length_m": 157.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4156516,
+              42.459743
+            ],
+            [
+              27.4156063,
+              42.4596145
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1093770208#0",
+          "name": "Апостол Войвода",
+          "length_m": 14.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 26,
+              "mean_travel_time_s": 6.71
+            },
+            "B": {
+              "vehicles": 26,
+              "mean_travel_time_s": 6.67
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4158684,
+              42.4552769
+            ],
+            [
+              27.4151898,
+              42.4561593
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1122311691#0",
+          "name": null,
+          "length_m": 112.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 9.51
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 9.53
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4172175,
+              42.4619976
+            ],
+            [
+              27.4171563,
+              42.4630345
+            ],
+            [
+              27.4171309,
+              42.463465
+            ],
+            [
+              27.4171203,
+              42.4636436
+            ],
+            [
+              27.4171206,
+              42.463677
+            ],
+            [
+              27.4170522,
+              42.4638779
+            ],
+            [
+              27.4169888,
+              42.4640154
+            ],
+            [
+              27.4168643,
+              42.4641524
+            ],
+            [
+              27.4166274,
+              42.4644037
+            ],
+            [
+              27.4165269,
+              42.464436
+            ],
+            [
+              27.4160817,
+              42.4641961
+            ],
+            [
+              27.4157544,
+              42.4640197
+            ],
+            [
+              27.4156363,
+              42.4639225
+            ],
+            [
+              27.4155567,
+              42.4638212
+            ],
+            [
+              27.415488,
+              42.4636868
+            ],
+            [
+              27.4154584,
+              42.4633383
+            ],
+            [
+              27.4154897,
+              42.4628832
+            ],
+            [
+              27.4155136,
+              42.4625363
+            ],
+            [
+              27.4153898,
+              42.4625331
+            ],
+            [
+              27.4148729,
+              42.46252
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1207463886#4",
+          "name": null,
+          "length_m": 589.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4160557,
+              42.4553004
+            ],
+            [
+              27.4159612,
+              42.4552587
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1380694969#0",
+          "name": null,
+          "length_m": 9.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4168609,
+              42.4555792
+            ],
+            [
+              27.4167633,
+              42.4555528
+            ],
+            [
+              27.4162088,
+              42.4553602
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1380694969#1",
+          "name": null,
+          "length_m": 58.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 5.16
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 5.17
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4175129,
+              42.4558193
+            ],
+            [
+              27.4170234,
+              42.455632
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1380694969#2",
+          "name": null,
+          "length_m": 45.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4156847,
+              42.4560835
+            ],
+            [
+              27.4156269,
+              42.4561957
+            ],
+            [
+              27.4156526,
+              42.4562924
+            ],
+            [
+              27.4156658,
+              42.4563408
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1380694970#0",
+          "name": null,
+          "length_m": 29.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4161182,
+              42.4553845
+            ],
+            [
+              27.4157534,
+              42.4559624
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1380694970#1",
+          "name": null,
+          "length_m": 70.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 11,
+              "mean_travel_time_s": 6.52
+            },
+            "B": {
+              "vehicles": 11,
+              "mean_travel_time_s": 6.67
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.41686,
+              42.4569416
+            ],
+            [
+              27.4168588,
+              42.4569276
+            ],
+            [
+              27.4168434,
+              42.4569018
+            ],
+            [
+              27.4167519,
+              42.4567971
+            ],
+            [
+              27.4164136,
+              42.4565833
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1381038278",
+          "name": null,
+          "length_m": 55.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4154365,
+              42.4554048
+            ],
+            [
+              27.4150133,
+              42.4557704
+            ],
+            [
+              27.4146346,
+              42.4561189
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1381038279#0",
+          "name": null,
+          "length_m": 103.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4159164,
+              42.4547913
+            ],
+            [
+              27.4158176,
+              42.4549006
+            ],
+            [
+              27.4155448,
+              42.4552864
+            ],
+            [
+              27.415542,
+              42.4552902
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1381038279#1",
+          "name": null,
+          "length_m": 63.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4161565,
+              42.4541989
+            ],
+            [
+              27.4160604,
+              42.4543456
+            ],
+            [
+              27.416058,
+              42.4543947
+            ],
+            [
+              27.4161249,
+              42.4544989
+            ],
+            [
+              27.4161278,
+              42.4545681
+            ],
+            [
+              27.4160379,
+              42.45466
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1381038279#2",
+          "name": null,
+          "length_m": 56.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4163793,
+              42.4563364
+            ],
+            [
+              27.4157718,
+              42.4560615
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-1381038281",
+          "name": null,
+          "length_m": 58.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4193046,
+              42.4602628
+            ],
+            [
+              27.4193979,
+              42.4600848
+            ],
+            [
+              27.419477,
+              42.4599136
+            ],
+            [
+              27.4194994,
+              42.4598344
+            ],
+            [
+              27.4195242,
+              42.4596944
+            ],
+            [
+              27.4194446,
+              42.4594718
+            ],
+            [
+              27.4193655,
+              42.4592973
+            ],
+            [
+              27.4191414,
+              42.4590819
+            ],
+            [
+              27.4187664,
+              42.4588656
+            ],
+            [
+              27.4187519,
+              42.4588587
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179865747#0",
+          "name": "Дъга",
+          "length_m": 182.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 13.84
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 20.62
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4187116,
+              42.4610998
+            ],
+            [
+              27.4190405,
+              42.4607389
+            ],
+            [
+              27.4191805,
+              42.4604967
+            ],
+            [
+              27.4192402,
+              42.4603844
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179865747#1",
+          "name": "Дъга",
+          "length_m": 91.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 8.02
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 9.06
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4185439,
+              42.4612998
+            ],
+            [
+              27.4186158,
+              42.4612111
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179865747#2",
+          "name": "Дъга",
+          "length_m": 11.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 1.75
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 1.88
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4183504,
+              42.4615837
+            ],
+            [
+              27.4183546,
+              42.4615649
+            ],
+            [
+              27.4184422,
+              42.4614377
+            ],
+            [
+              27.4184966,
+              42.461364
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179865747#3",
+          "name": "Дъга",
+          "length_m": 27.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4239015,
+              42.4564542
+            ],
+            [
+              27.4236711,
+              42.4560593
+            ],
+            [
+              27.42361,
+              42.4558815
+            ],
+            [
+              27.4235591,
+              42.4557162
+            ],
+            [
+              27.4235244,
+              42.4555531
+            ],
+            [
+              27.423497,
+              42.4553605
+            ],
+            [
+              27.4234828,
+              42.4551866
+            ],
+            [
+              27.4234836,
+              42.4550569
+            ],
+            [
+              27.4234966,
+              42.4549208
+            ],
+            [
+              27.4235261,
+              42.454786
+            ],
+            [
+              27.4235903,
+              42.4545768
+            ],
+            [
+              27.4236157,
+              42.4544947
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#0",
+          "name": "Георги Попаянов",
+          "length_m": 224.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 17.99
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 17.94
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4229576,
+              42.4596004
+            ],
+            [
+              27.4237938,
+              42.4586083
+            ],
+            [
+              27.4239084,
+              42.4584579
+            ],
+            [
+              27.4239418,
+              42.4583909
+            ],
+            [
+              27.4241246,
+              42.4580296
+            ],
+            [
+              27.4242202,
+              42.4576205
+            ],
+            [
+              27.4242385,
+              42.4574086
+            ],
+            [
+              27.4242027,
+              42.4571376
+            ],
+            [
+              27.4239635,
+              42.456577
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#1",
+          "name": "Георги Попаянов",
+          "length_m": 365.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 33.24
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 33.51
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4228489,
+              42.4596972
+            ],
+            [
+              27.4228514,
+              42.4596945
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#2",
+          "name": "Георги Попаянов",
+          "length_m": 0.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227289,
+              42.4598616
+            ],
+            [
+              27.4227673,
+              42.4598033
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#3",
+          "name": "Георги Попаянов",
+          "length_m": 7.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227187,
+              42.4598758
+            ],
+            [
+              27.4227283,
+              42.4598625
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#4",
+          "name": "Георги Попаянов",
+          "length_m": 1.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4226327,
+              42.46003
+            ],
+            [
+              27.4227134,
+              42.459884
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-179875944#5",
+          "name": "Георги Попаянов",
+          "length_m": 17.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4204928,
+              42.4658279
+            ],
+            [
+              27.4206004,
+              42.4657491
+            ],
+            [
+              27.420752,
+              42.4656381
+            ],
+            [
+              27.4209172,
+              42.4655193
+            ],
+            [
+              27.4209401,
+              42.4655051
+            ],
+            [
+              27.421082,
+              42.4654169
+            ],
+            [
+              27.4222625,
+              42.4648314
+            ],
+            [
+              27.4224322,
+              42.4647433
+            ],
+            [
+              27.4225918,
+              42.4646584
+            ],
+            [
+              27.4227515,
+              42.4645336
+            ],
+            [
+              27.4228851,
+              42.4644209
+            ],
+            [
+              27.4230963,
+              42.4641425
+            ],
+            [
+              27.423231,
+              42.463844
+            ],
+            [
+              27.4232826,
+              42.4636586
+            ],
+            [
+              27.4233209,
+              42.4635031
+            ],
+            [
+              27.4233115,
+              42.4631082
+            ],
+            [
+              27.4232315,
+              42.4628772
+            ],
+            [
+              27.4230338,
+              42.4624519
+            ],
+            [
+              27.422607,
+              42.4615339
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312539",
+          "name": "Георги Попаянов",
+          "length_m": 589.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4221438,
+              42.461581
+            ],
+            [
+              27.4224877,
+              42.4614819
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312606#0",
+          "name": "Петко Росен",
+          "length_m": 30.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 52,
+              "mean_travel_time_s": 28.62
+            },
+            "B": {
+              "vehicles": 466,
+              "mean_travel_time_s": 11.79
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4209092,
+              42.4619568
+            ],
+            [
+              27.4217602,
+              42.4616971
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312606#2",
+          "name": "Петко Росен",
+          "length_m": 75.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 85,
+              "mean_travel_time_s": 7.14
+            },
+            "B": {
+              "vehicles": 85,
+              "mean_travel_time_s": 11.91
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4201769,
+              42.4654341
+            ],
+            [
+              27.420431,
+              42.4653157
+            ],
+            [
+              27.421024,
+              42.4650405
+            ],
+            [
+              27.4221444,
+              42.4645204
+            ],
+            [
+              27.4224505,
+              42.4643323
+            ],
+            [
+              27.422654,
+              42.4641257
+            ],
+            [
+              27.4228238,
+              42.4638753
+            ],
+            [
+              27.4229002,
+              42.4635936
+            ],
+            [
+              27.4229003,
+              42.463337
+            ],
+            [
+              27.4228236,
+              42.4630864
+            ],
+            [
+              27.4227288,
+              42.4629066
+            ],
+            [
+              27.4220835,
+              42.4616846
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312631#0",
+          "name": null,
+          "length_m": 539.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 31,
+              "mean_travel_time_s": 44.02
+            },
+            "B": {
+              "vehicles": 31,
+              "mean_travel_time_s": 43.19
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4157862,
+              42.4605819
+            ],
+            [
+              27.415,
+              42.4615057
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312762#1",
+          "name": null,
+          "length_m": 121.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.416822,
+              42.4609915
+            ],
+            [
+              27.4167056,
+              42.460939
+            ],
+            [
+              27.416158,
+              42.4606916
+            ],
+            [
+              27.4158792,
+              42.4605657
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312774#1",
+          "name": "Апостол Войвода",
+          "length_m": 90.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 6,
+              "mean_travel_time_s": 7.42
+            },
+            "B": {
+              "vehicles": 6,
+              "mean_travel_time_s": 7.45
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4178994,
+              42.4614558
+            ],
+            [
+              27.4178316,
+              42.4614306
+            ],
+            [
+              27.4177195,
+              42.4613821
+            ],
+            [
+              27.4169362,
+              42.4610421
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312774#2",
+          "name": "Апостол Войвода",
+          "length_m": 91.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 1,
+              "mean_travel_time_s": 8.64
+            },
+            "B": {
+              "vehicles": 1,
+              "mean_travel_time_s": 7.98
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4182475,
+              42.4616202
+            ],
+            [
+              27.4182121,
+              42.4615922
+            ],
+            [
+              27.4179959,
+              42.4614997
+            ],
+            [
+              27.4179763,
+              42.4614909
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312774#3",
+          "name": "Апостол Войвода",
+          "length_m": 26.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4161983,
+              42.4593912
+            ],
+            [
+              27.4160073,
+              42.4596211
+            ],
+            [
+              27.4159132,
+              42.4597419
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312799#0",
+          "name": "Дъга",
+          "length_m": 45.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 34,
+              "mean_travel_time_s": 6.03
+            },
+            "B": {
+              "vehicles": 34,
+              "mean_travel_time_s": 6.06
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4186041,
+              42.4587922
+            ],
+            [
+              27.4177842,
+              42.4584392
+            ],
+            [
+              27.4175533,
+              42.4583849
+            ],
+            [
+              27.417337,
+              42.4583954
+            ],
+            [
+              27.4171114,
+              42.4584463
+            ],
+            [
+              27.4169295,
+              42.4585439
+            ],
+            [
+              27.4168077,
+              42.4586325
+            ],
+            [
+              27.4167142,
+              42.4587307
+            ],
+            [
+              27.4162875,
+              42.4592801
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312799#1",
+          "name": "Дъга",
+          "length_m": 251.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 18,
+              "mean_travel_time_s": 19.83
+            },
+            "B": {
+              "vehicles": 18,
+              "mean_travel_time_s": 19.69
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4209648,
+              42.4612065
+            ],
+            [
+              27.4205976,
+              42.4615102
+            ],
+            [
+              27.4201541,
+              42.4616504
+            ],
+            [
+              27.4199868,
+              42.4616676
+            ],
+            [
+              27.4198538,
+              42.4616729
+            ],
+            [
+              27.419833,
+              42.4616737
+            ],
+            [
+              27.4196056,
+              42.4616262
+            ],
+            [
+              27.4187423,
+              42.46121
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312854#0",
+          "name": null,
+          "length_m": 215.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 3,
+              "mean_travel_time_s": 18.16
+            },
+            "B": {
+              "vehicles": 3,
+              "mean_travel_time_s": 17.83
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4193848,
+              42.4603498
+            ],
+            [
+              27.4208753,
+              42.4610594
+            ],
+            [
+              27.4209462,
+              42.4610948
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312858",
+          "name": null,
+          "length_m": 152.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 26,
+              "mean_travel_time_s": 13.78
+            },
+            "B": {
+              "vehicles": 440,
+              "mean_travel_time_s": 21.93
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.421796,
+              42.4616269
+            ],
+            [
+              27.4213912,
+              42.460858
+            ],
+            [
+              27.4210824,
+              42.46111
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312915",
+          "name": null,
+          "length_m": 129.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4192605,
+              42.4581547
+            ],
+            [
+              27.4195395,
+              42.4578508
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312954",
+          "name": "Константин Петканов",
+          "length_m": 40.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.416313,
+              42.4593517
+            ],
+            [
+              27.416608,
+              42.4594941
+            ],
+            [
+              27.4167244,
+              42.459547
+            ],
+            [
+              27.41718,
+              42.4597551
+            ],
+            [
+              27.4176821,
+              42.4599904
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26312958",
+          "name": null,
+          "length_m": 133.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 10.6
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 10.55
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4193911,
+              42.463502
+            ],
+            [
+              27.4195205,
+              42.4634941
+            ],
+            [
+              27.4196849,
+              42.4635248
+            ],
+            [
+              27.41991,
+              42.4636127
+            ],
+            [
+              27.4199688,
+              42.4636368
+            ],
+            [
+              27.4201368,
+              42.4637571
+            ],
+            [
+              27.4203082,
+              42.4638731
+            ],
+            [
+              27.4204731,
+              42.4639217
+            ],
+            [
+              27.4206186,
+              42.4638975
+            ],
+            [
+              27.4209378,
+              42.4637522
+            ],
+            [
+              27.4210193,
+              42.4637151
+            ],
+            [
+              27.4213544,
+              42.4635549
+            ],
+            [
+              27.4214579,
+              42.4634023
+            ],
+            [
+              27.4214563,
+              42.4632685
+            ],
+            [
+              27.4212146,
+              42.4627874
+            ],
+            [
+              27.4210149,
+              42.4623901
+            ],
+            [
+              27.420954,
+              42.4622687
+            ],
+            [
+              27.4208494,
+              42.4620605
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313153#0",
+          "name": null,
+          "length_m": 364.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 10,
+              "mean_travel_time_s": 27.81
+            },
+            "B": {
+              "vehicles": 10,
+              "mean_travel_time_s": 27.87
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4189351,
+              42.4635948
+            ],
+            [
+              27.4192239,
+              42.4635271
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313153#1",
+          "name": null,
+          "length_m": 24.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.419268,
+              42.4634637
+            ],
+            [
+              27.4190542,
+              42.462974
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313160",
+          "name": null,
+          "length_m": 57.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4198828,
+              42.4546187
+            ],
+            [
+              27.4201791,
+              42.4542304
+            ],
+            [
+              27.4206351,
+              42.4536329
+            ],
+            [
+              27.4209342,
+              42.4532408
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313329#2",
+          "name": null,
+          "length_m": 175.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4191702,
+              42.4554764
+            ],
+            [
+              27.4197151,
+              42.4548181
+            ],
+            [
+              27.4197939,
+              42.4547276
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313329#3",
+          "name": null,
+          "length_m": 97.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4201732,
+              42.454855
+            ],
+            [
+              27.4199205,
+              42.4547288
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313375#0",
+          "name": null,
+          "length_m": 25.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4195485,
+              42.4577604
+            ],
+            [
+              27.4189266,
+              42.4572205
+            ],
+            [
+              27.4190173,
+              42.4571131
+            ],
+            [
+              27.419235,
+              42.4568834
+            ],
+            [
+              27.4193438,
+              42.456776
+            ],
+            [
+              27.419468,
+              42.4566535
+            ],
+            [
+              27.4195431,
+              42.4565795
+            ],
+            [
+              27.4196071,
+              42.4565358
+            ],
+            [
+              27.4197392,
+              42.4564864
+            ],
+            [
+              27.4198776,
+              42.4564584
+            ],
+            [
+              27.4205426,
+              42.4563583
+            ],
+            [
+              27.420603,
+              42.4563516
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313481#0",
+          "name": null,
+          "length_m": 258.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 19.83
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 19.91
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4235108,
+              42.4566927
+            ],
+            [
+              27.4237306,
+              42.457075
+            ],
+            [
+              27.4237912,
+              42.4572219
+            ],
+            [
+              27.4238262,
+              42.4573446
+            ],
+            [
+              27.4238175,
+              42.4574739
+            ],
+            [
+              27.4237916,
+              42.4576147
+            ],
+            [
+              27.4237389,
+              42.4577569
+            ],
+            [
+              27.4233289,
+              42.4582474
+            ],
+            [
+              27.4229213,
+              42.4587346
+            ],
+            [
+              27.4227819,
+              42.4588632
+            ],
+            [
+              27.4226145,
+              42.4589607
+            ],
+            [
+              27.4223367,
+              42.4590308
+            ],
+            [
+              27.422219,
+              42.4590447
+            ],
+            [
+              27.4220347,
+              42.4590254
+            ],
+            [
+              27.4217671,
+              42.4589724
+            ],
+            [
+              27.4203888,
+              42.4583105
+            ],
+            [
+              27.4200987,
+              42.4581771
+            ],
+            [
+              27.4198912,
+              42.4580508
+            ],
+            [
+              27.4196879,
+              42.4578952
+            ],
+            [
+              27.4196594,
+              42.4578662
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313481#1",
+          "name": null,
+          "length_m": 572.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 42.81
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 42.86
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4235367,
+              42.4566013
+            ],
+            [
+              27.4238632,
+              42.4565183
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313482#0",
+          "name": null,
+          "length_m": 28.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 108,
+              "mean_travel_time_s": 4.34
+            },
+            "B": {
+              "vehicles": 108,
+              "mean_travel_time_s": 4.43
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4207797,
+              42.4563432
+            ],
+            [
+              27.4208628,
+              42.4563467
+            ],
+            [
+              27.4210153,
+              42.4563514
+            ],
+            [
+              27.4219061,
+              42.4563531
+            ],
+            [
+              27.4223376,
+              42.4565572
+            ],
+            [
+              27.4226827,
+              42.4567291
+            ],
+            [
+              27.4228029,
+              42.4568029
+            ],
+            [
+              27.422871,
+              42.4567867
+            ],
+            [
+              27.4231866,
+              42.4566977
+            ],
+            [
+              27.4233701,
+              42.4566459
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313482#1",
+          "name": null,
+          "length_m": 231.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 55,
+              "mean_travel_time_s": 18.5
+            },
+            "B": {
+              "vehicles": 55,
+              "mean_travel_time_s": 18.48
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4206041,
+              42.4554904
+            ],
+            [
+              27.420925,
+              42.4550804
+            ],
+            [
+              27.4209569,
+              42.4550297
+            ],
+            [
+              27.420955,
+              42.4549747
+            ],
+            [
+              27.4208131,
+              42.4549047
+            ],
+            [
+              27.4206996,
+              42.4548486
+            ],
+            [
+              27.4205979,
+              42.4548698
+            ],
+            [
+              27.4203223,
+              42.4548881
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26313524",
+          "name": null,
+          "length_m": 121.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4152394,
+              42.459284
+            ],
+            [
+              27.4152023,
+              42.4592704
+            ],
+            [
+              27.4151643,
+              42.4592544
+            ],
+            [
+              27.4145881,
+              42.4590146
+            ],
+            [
+              27.4143971,
+              42.4588876
+            ],
+            [
+              27.4141246,
+              42.4586532
+            ],
+            [
+              27.4136162,
+              42.4582158
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26314417#2",
+          "name": "Тракиец",
+          "length_m": 180.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 13.42
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 13.64
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4153928,
+              42.455312
+            ],
+            [
+              27.4148953,
+              42.4550103
+            ],
+            [
+              27.4150637,
+              42.4549047
+            ],
+            [
+              27.4154726,
+              42.4547786
+            ],
+            [
+              27.4158326,
+              42.4547052
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-26315043",
+          "name": "Ален Мак",
+          "length_m": 138.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4186774,
+              42.4622759
+            ],
+            [
+              27.4186441,
+              42.4622252
+            ],
+            [
+              27.4185145,
+              42.4619934
+            ],
+            [
+              27.4183789,
+              42.4617652
+            ],
+            [
+              27.4183556,
+              42.461726
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-332056389#0",
+          "name": "Апостол Войвода",
+          "length_m": 66.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4189619,
+              42.4627731
+            ],
+            [
+              27.41877,
+              42.4624278
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-332056389#1",
+          "name": "Апостол Войвода",
+          "length_m": 41.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 3.96
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 3.97
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4188709,
+              42.4635796
+            ],
+            [
+              27.4188754,
+              42.4634831
+            ],
+            [
+              27.4189373,
+              42.4631089
+            ],
+            [
+              27.4189574,
+              42.4629752
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-332056389#2",
+          "name": "Апостол Войвода",
+          "length_m": 67.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 6.54
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 6.59
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4187204,
+              42.4587489
+            ],
+            [
+              27.4187636,
+              42.4587011
+            ],
+            [
+              27.4190522,
+              42.4583844
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-332219042#1",
+          "name": "Константин Петканов",
+          "length_m": 48.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 8.71
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4188519,
+              42.4623335
+            ],
+            [
+              27.4195601,
+              42.4623144
+            ],
+            [
+              27.4197108,
+              42.4622757
+            ],
+            [
+              27.4205662,
+              42.4620559
+            ],
+            [
+              27.4207478,
+              42.4620043
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381521176#1",
+          "name": "Петко Росен",
+          "length_m": 161.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 72,
+              "mean_travel_time_s": 13.21
+            },
+            "B": {
+              "vehicles": 72,
+              "mean_travel_time_s": 13.21
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4173054,
+              42.4619346
+            ],
+            [
+              27.4179994,
+              42.4621301
+            ],
+            [
+              27.418079,
+              42.4621544
+            ],
+            [
+              27.4181625,
+              42.4621812
+            ],
+            [
+              27.4185813,
+              42.4623187
+            ],
+            [
+              27.4186303,
+              42.4623238
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381521176#3",
+          "name": "Петко Росен",
+          "length_m": 117.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 9.8
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 10.0
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415008,
+              42.4615264
+            ],
+            [
+              27.4151278,
+              42.4615691
+            ],
+            [
+              27.4153601,
+              42.4616119
+            ],
+            [
+              27.4155974,
+              42.4616152
+            ],
+            [
+              27.415817,
+              42.4616178
+            ],
+            [
+              27.4162802,
+              42.4616535
+            ],
+            [
+              27.4164545,
+              42.4616796
+            ],
+            [
+              27.4171394,
+              42.4618864
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381521176#5",
+          "name": "Петко Росен",
+          "length_m": 181.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 13.85
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 13.86
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4155469,
+              42.456404
+            ],
+            [
+              27.4151959,
+              42.4562533
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381539515#0",
+          "name": "Петрова нива",
+          "length_m": 33.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.416017,
+              42.4566825
+            ],
+            [
+              27.4157075,
+              42.4564827
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381539515#1",
+          "name": "Петрова нива",
+          "length_m": 33.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 5,
+              "mean_travel_time_s": 3.94
+            },
+            "B": {
+              "vehicles": 5,
+              "mean_travel_time_s": 3.72
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4167739,
+              42.4570009
+            ],
+            [
+              27.416246,
+              42.4568045
+            ],
+            [
+              27.4161664,
+              42.4567653
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-381539515#2",
+          "name": "Петрова нива",
+          "length_m": 56.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4206824,
+              42.4555465
+            ],
+            [
+              27.4211478,
+              42.4554424
+            ],
+            [
+              27.4212552,
+              42.4554173
+            ],
+            [
+              27.4213389,
+              42.4553781
+            ],
+            [
+              27.4214251,
+              42.4552989
+            ],
+            [
+              27.4215865,
+              42.4551397
+            ],
+            [
+              27.4216305,
+              42.4550964
+            ],
+            [
+              27.4218466,
+              42.4547793
+            ],
+            [
+              27.4220149,
+              42.4544862
+            ],
+            [
+              27.4221048,
+              42.4543288
+            ],
+            [
+              27.4221931,
+              42.4541822
+            ],
+            [
+              27.4223451,
+              42.4539061
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-401022260#0",
+          "name": null,
+          "length_m": 241.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 20.71
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 20.89
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.41965,
+              42.4557093
+            ],
+            [
+              27.419738,
+              42.455704
+            ],
+            [
+              27.419895,
+              42.4556785
+            ],
+            [
+              27.4202421,
+              42.4556245
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-401022260#2",
+          "name": null,
+          "length_m": 49.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 11,
+              "mean_travel_time_s": 5.23
+            },
+            "B": {
+              "vehicles": 11,
+              "mean_travel_time_s": 5.39
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4192264,
+              42.4555605
+            ],
+            [
+              27.4194779,
+              42.4556711
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-401022260#3",
+          "name": null,
+          "length_m": 24.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 1.9
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 1.92
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4187378,
+              42.4553361
+            ],
+            [
+              27.4190765,
+              42.4554929
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-401022260#4",
+          "name": null,
+          "length_m": 32.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 4.5
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 4.44
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4157266,
+              42.4600303
+            ],
+            [
+              27.4157564,
+              42.4602191
+            ],
+            [
+              27.4158224,
+              42.46047
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-551082966",
+          "name": "Апостол Войвода",
+          "length_m": 49.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 10,
+              "mean_travel_time_s": 3.97
+            },
+            "B": {
+              "vehicles": 10,
+              "mean_travel_time_s": 3.94
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4155672,
+              42.4595401
+            ],
+            [
+              27.4155594,
+              42.4595265
+            ],
+            [
+              27.415538,
+              42.4594801
+            ],
+            [
+              27.4155036,
+              42.4594349
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-551082969#2",
+          "name": "Апостол Войвода",
+          "length_m": 12.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4206434,
+              42.4562935
+            ],
+            [
+              27.4204612,
+              42.4560311
+            ],
+            [
+              27.4204051,
+              42.4559244
+            ],
+            [
+              27.420366,
+              42.4557923
+            ],
+            [
+              27.4203367,
+              42.4557043
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-575457310",
+          "name": null,
+          "length_m": 70.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4202257,
+              42.454939
+            ],
+            [
+              27.4196149,
+              42.4556581
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-575457311",
+          "name": null,
+          "length_m": 94.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 8.6
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 8.52
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4176271,
+              42.4547738
+            ],
+            [
+              27.4181228,
+              42.4549794
+            ],
+            [
+              27.4184557,
+              42.4551175
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-687232984#1",
+          "name": null,
+          "length_m": 78.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 6,
+              "mean_travel_time_s": 15.3
+            },
+            "B": {
+              "vehicles": 6,
+              "mean_travel_time_s": 15.07
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4149649,
+              42.4563928
+            ],
+            [
+              27.4150692,
+              42.4562576
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "-726183980#0",
+          "name": null,
+          "length_m": 17.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 30,
+              "mean_travel_time_s": 2.32
+            },
+            "B": {
+              "vehicles": 30,
+              "mean_travel_time_s": 2.32
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4154225,
+              42.4594354
+            ],
+            [
+              27.4154028,
+              42.4594622
+            ],
+            [
+              27.4153552,
+              42.4595252
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "104535139#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 11.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 54,
+              "mean_travel_time_s": 2.89
+            },
+            "B": {
+              "vehicles": 54,
+              "mean_travel_time_s": 2.9
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4153059,
+              42.4595904
+            ],
+            [
+              27.4148156,
+              42.4602385
+            ],
+            [
+              27.4145963,
+              42.460503
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "104535139#2",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 117.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 80,
+              "mean_travel_time_s": 9.31
+            },
+            "B": {
+              "vehicles": 80,
+              "mean_travel_time_s": 9.3
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4175164,
+              42.4548191
+            ],
+            [
+              27.4170108,
+              42.4555379
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1046571359#0",
+          "name": null,
+          "length_m": 90.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 24,
+              "mean_travel_time_s": 6.87
+            },
+            "B": {
+              "vehicles": 24,
+              "mean_travel_time_s": 6.84
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4169322,
+              42.455656
+            ],
+            [
+              27.4165247,
+              42.4563039
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1046571359#1",
+          "name": null,
+          "length_m": 79.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 29,
+              "mean_travel_time_s": 6.88
+            },
+            "B": {
+              "vehicles": 29,
+              "mean_travel_time_s": 6.87
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4163168,
+              42.4565879
+            ],
+            [
+              27.4162472,
+              42.4566445
+            ],
+            [
+              27.4161865,
+              42.4566767
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1046571359#3",
+          "name": null,
+          "length_m": 14.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4175618,
+              42.4546884
+            ],
+            [
+              27.4177949,
+              42.4543351
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1046571361#0",
+          "name": null,
+          "length_m": 43.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4208858,
+              42.4620504
+            ],
+            [
+              27.4209904,
+              42.4622586
+            ],
+            [
+              27.4210513,
+              42.4623801
+            ],
+            [
+              27.421251,
+              42.4627774
+            ],
+            [
+              27.4214951,
+              42.4632632
+            ],
+            [
+              27.4214968,
+              42.463409
+            ],
+            [
+              27.4213845,
+              42.4635748
+            ],
+            [
+              27.4210401,
+              42.4637395
+            ],
+            [
+              27.4209582,
+              42.4637768
+            ],
+            [
+              27.4206334,
+              42.4639247
+            ],
+            [
+              27.4204699,
+              42.4639517
+            ],
+            [
+              27.4202872,
+              42.4638978
+            ],
+            [
+              27.4201101,
+              42.4637781
+            ],
+            [
+              27.4199454,
+              42.4636601
+            ],
+            [
+              27.4198915,
+              42.4636379
+            ],
+            [
+              27.419671,
+              42.4635518
+            ],
+            [
+              27.4195173,
+              42.4635233
+            ],
+            [
+              27.4193944,
+              42.4635307
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1046573890#0",
+          "name": null,
+          "length_m": 370.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 29.77
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 29.79
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227037,
+              42.4600536
+            ],
+            [
+              27.4226319,
+              42.4601921
+            ],
+            [
+              27.4225801,
+              42.4603037
+            ],
+            [
+              27.4225064,
+              42.4605304
+            ],
+            [
+              27.4224903,
+              42.4607646
+            ],
+            [
+              27.4224968,
+              42.4609898
+            ],
+            [
+              27.4225543,
+              42.4612495
+            ],
+            [
+              27.4226224,
+              42.4613919
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1050188790#0",
+          "name": "Георги Попаянов",
+          "length_m": 152.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 634,
+              "mean_travel_time_s": 12.09
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 11.95
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4226806,
+              42.4615151
+            ],
+            [
+              27.4231075,
+              42.4624331
+            ],
+            [
+              27.4233062,
+              42.4628606
+            ],
+            [
+              27.4233891,
+              42.4631004
+            ],
+            [
+              27.4233989,
+              42.4635079
+            ],
+            [
+              27.4233591,
+              42.4636695
+            ],
+            [
+              27.4233064,
+              42.4638589
+            ],
+            [
+              27.4231679,
+              42.464166
+            ],
+            [
+              27.422949,
+              42.4644545
+            ],
+            [
+              27.422809,
+              42.4645723
+            ],
+            [
+              27.4226432,
+              42.4647021
+            ],
+            [
+              27.4224773,
+              42.4647903
+            ],
+            [
+              27.4223065,
+              42.4648789
+            ],
+            [
+              27.4211289,
+              42.4654631
+            ],
+            [
+              27.4209902,
+              42.4655492
+            ],
+            [
+              27.4209695,
+              42.4655621
+            ],
+            [
+              27.4208064,
+              42.4656794
+            ],
+            [
+              27.4206552,
+              42.46579
+            ],
+            [
+              27.4205475,
+              42.4658689
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1050188790#1",
+          "name": "Георги Попаянов",
+          "length_m": 596.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 686,
+              "mean_travel_time_s": 46.37
+            },
+            "B": {
+              "vehicles": 686,
+              "mean_travel_time_s": 46.73
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4176182,
+              42.4575001
+            ],
+            [
+              27.4173385,
+              42.4573423
+            ],
+            [
+              27.4172485,
+              42.4572963
+            ],
+            [
+              27.4171871,
+              42.4572448
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1058382583#0",
+          "name": "Петрова нива",
+          "length_m": 45.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 1,
+              "mean_travel_time_s": 4.61
+            },
+            "B": {
+              "vehicles": 1,
+              "mean_travel_time_s": 4.7
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4186461,
+              42.4552918
+            ],
+            [
+              27.4186345,
+              42.4553064
+            ],
+            [
+              27.4180859,
+              42.4559961
+            ],
+            [
+              27.4179556,
+              42.4561601
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770195",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 111.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 306,
+              "mean_travel_time_s": 9.0
+            },
+            "B": {
+              "vehicles": 306,
+              "mean_travel_time_s": 9.01
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4185502,
+              42.4550992
+            ],
+            [
+              27.4188543,
+              42.4547144
+            ],
+            [
+              27.419072,
+              42.4544389
+            ],
+            [
+              27.4192214,
+              42.4542441
+            ],
+            [
+              27.419537,
+              42.4538327
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770197#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 162.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4190978,
+              42.4547268
+            ],
+            [
+              27.4187357,
+              42.4551796
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770198",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 58.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 288,
+              "mean_travel_time_s": 4.64
+            },
+            "B": {
+              "vehicles": 288,
+              "mean_travel_time_s": 4.64
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4179061,
+              42.4562222
+            ],
+            [
+              27.4173005,
+              42.4569839
+            ],
+            [
+              27.4172811,
+              42.457006
+            ],
+            [
+              27.4172254,
+              42.4570693
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770199",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 109.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 306,
+              "mean_travel_time_s": 10.01
+            },
+            "B": {
+              "vehicles": 306,
+              "mean_travel_time_s": 10.03
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4162107,
+              42.4581313
+            ],
+            [
+              27.4164436,
+              42.4578182
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770200",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 39.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 3.1
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 3.13
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4159842,
+              42.4586546
+            ],
+            [
+              27.4155988,
+              42.459197
+            ],
+            [
+              27.415553,
+              42.4592582
+            ],
+            [
+              27.4155201,
+              42.4593028
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770201#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 81.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 5,
+              "mean_travel_time_s": 25.31
+            },
+            "B": {
+              "vehicles": 5,
+              "mean_travel_time_s": 25.2
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4147038,
+              42.4601563
+            ],
+            [
+              27.4148957,
+              42.4598995
+            ],
+            [
+              27.4152271,
+              42.4594628
+            ],
+            [
+              27.4152691,
+              42.4594014
+            ],
+            [
+              27.4152864,
+              42.4593807
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770203#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 98.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 17,
+              "mean_travel_time_s": 28.86
+            },
+            "B": {
+              "vehicles": 17,
+              "mean_travel_time_s": 28.79
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415528,
+              42.459572
+            ],
+            [
+              27.4154723,
+              42.459563
+            ],
+            [
+              27.4153867,
+              42.4595642
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770207#0",
+          "name": null,
+          "length_m": 11.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 26,
+              "mean_travel_time_s": 23.8
+            },
+            "B": {
+              "vehicles": 26,
+              "mean_travel_time_s": 23.98
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4156441,
+              42.4596072
+            ],
+            [
+              27.4156892,
+              42.4597357
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770208#0",
+          "name": "Апостол Войвода",
+          "length_m": 14.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4199902,
+              42.4587654
+            ],
+            [
+              27.419243,
+              42.4583807
+            ],
+            [
+              27.4192047,
+              42.4583617
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770209",
+          "name": "Петрова нива",
+          "length_m": 78.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 5,
+              "mean_travel_time_s": 7.03
+            },
+            "B": {
+              "vehicles": 5,
+              "mean_travel_time_s": 6.67
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4183343,
+              42.4577364
+            ],
+            [
+              27.4190737,
+              42.4581448
+            ],
+            [
+              27.419146,
+              42.4581899
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1093770210",
+          "name": "Петрова нива",
+          "length_m": 83.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 387,
+              "mean_travel_time_s": 6.8
+            },
+            "B": {
+              "vehicles": 387,
+              "mean_travel_time_s": 7.45
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415156,
+              42.456145
+            ],
+            [
+              27.4158347,
+              42.4552626
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1122311691#0",
+          "name": null,
+          "length_m": 112.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4159176,
+              42.4551502
+            ],
+            [
+              27.4165032,
+              42.4543195
+            ],
+            [
+              27.417471,
+              42.4547098
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1122311691#1",
+          "name": null,
+          "length_m": 194.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4159811,
+              42.455234
+            ],
+            [
+              27.4160756,
+              42.4552755
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1380694969#0",
+          "name": null,
+          "length_m": 9.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4162253,
+              42.4553342
+            ],
+            [
+              27.4167782,
+              42.455526
+            ],
+            [
+              27.4168742,
+              42.4555521
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1380694969#1",
+          "name": null,
+          "length_m": 58.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4170412,
+              42.4556063
+            ],
+            [
+              27.4175307,
+              42.4557937
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1380694969#2",
+          "name": null,
+          "length_m": 45.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 3.45
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 3.5
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4156277,
+              42.4563465
+            ],
+            [
+              27.4156145,
+              42.4562981
+            ],
+            [
+              27.4155865,
+              42.4561931
+            ],
+            [
+              27.4156482,
+              42.4560732
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1380694970#0",
+          "name": null,
+          "length_m": 31.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4157182,
+              42.4559502
+            ],
+            [
+              27.416083,
+              42.4553724
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1380694970#1",
+          "name": null,
+          "length_m": 70.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4164387,
+              42.4565614
+            ],
+            [
+              27.4167814,
+              42.4567779
+            ],
+            [
+              27.4168779,
+              42.456888
+            ],
+            [
+              27.4168972,
+              42.4569206
+            ],
+            [
+              27.4168988,
+              42.4569398
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1381038278",
+          "name": null,
+          "length_m": 57.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 40,
+              "mean_travel_time_s": 26.81
+            },
+            "B": {
+              "vehicles": 40,
+              "mean_travel_time_s": 23.7
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4146043,
+              42.4561009
+            ],
+            [
+              27.4149833,
+              42.4557519
+            ],
+            [
+              27.4154069,
+              42.455386
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1381038279#0",
+          "name": null,
+          "length_m": 103.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4155077,
+              42.4552765
+            ],
+            [
+              27.4155104,
+              42.4552728
+            ],
+            [
+              27.4157841,
+              42.4548857
+            ],
+            [
+              27.4158841,
+              42.4547752
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1381038279#1",
+          "name": null,
+          "length_m": 63.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4160064,
+              42.4546431
+            ],
+            [
+              27.4160886,
+              42.4545592
+            ],
+            [
+              27.4160863,
+              42.4545058
+            ],
+            [
+              27.4160187,
+              42.4544006
+            ],
+            [
+              27.4160219,
+              42.4543386
+            ],
+            [
+              27.4161214,
+              42.4541865
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1381038279#2",
+          "name": null,
+          "length_m": 56.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4157921,
+              42.4560369
+            ],
+            [
+              27.4163996,
+              42.4563117
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "1381038281",
+          "name": null,
+          "length_m": 58.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 11,
+              "mean_travel_time_s": 5.4
+            },
+            "B": {
+              "vehicles": 11,
+              "mean_travel_time_s": 5.37
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4187727,
+              42.4588344
+            ],
+            [
+              27.4187889,
+              42.4588419
+            ],
+            [
+              27.4191692,
+              42.4590614
+            ],
+            [
+              27.4194002,
+              42.4592835
+            ],
+            [
+              27.419482,
+              42.4594636
+            ],
+            [
+              27.4195638,
+              42.4596925
+            ],
+            [
+              27.4195378,
+              42.4598393
+            ],
+            [
+              27.4195145,
+              42.4599212
+            ],
+            [
+              27.4194344,
+              42.4600948
+            ],
+            [
+              27.4193408,
+              42.4602732
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179865747#0",
+          "name": "Дъга",
+          "length_m": 187.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 18,
+              "mean_travel_time_s": 15.52
+            },
+            "B": {
+              "vehicles": 432,
+              "mean_travel_time_s": 16.99
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4192765,
+              42.460395
+            ],
+            [
+              27.4192166,
+              42.4605077
+            ],
+            [
+              27.4190749,
+              42.4607528
+            ],
+            [
+              27.4187438,
+              42.4611159
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179865747#1",
+          "name": "Дъга",
+          "length_m": 91.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 7.52
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 7.31
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4186492,
+              42.4612259
+            ],
+            [
+              27.4185773,
+              42.4613146
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179865747#2",
+          "name": "Дъга",
+          "length_m": 11.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4185307,
+              42.4613778
+            ],
+            [
+              27.4184765,
+              42.4614511
+            ],
+            [
+              27.4183921,
+              42.4615739
+            ],
+            [
+              27.4183889,
+              42.4615884
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179865747#3",
+          "name": "Дъга",
+          "length_m": 26.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4236537,
+              42.4545011
+            ],
+            [
+              27.4236283,
+              42.4545831
+            ],
+            [
+              27.4235643,
+              42.4547914
+            ],
+            [
+              27.4235353,
+              42.4549241
+            ],
+            [
+              27.4235226,
+              42.4550581
+            ],
+            [
+              27.4235217,
+              42.4551858
+            ],
+            [
+              27.4235359,
+              42.4553582
+            ],
+            [
+              27.4235631,
+              42.4555494
+            ],
+            [
+              27.4235973,
+              42.4557108
+            ],
+            [
+              27.4236479,
+              42.4558747
+            ],
+            [
+              27.423708,
+              42.45605
+            ],
+            [
+              27.4239373,
+              42.4564427
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#0",
+          "name": "Георги Попаянов",
+          "length_m": 222.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 108,
+              "mean_travel_time_s": 17.43
+            },
+            "B": {
+              "vehicles": 108,
+              "mean_travel_time_s": 17.4
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4240006,
+              42.4565683
+            ],
+            [
+              27.4242411,
+              42.4571319
+            ],
+            [
+              27.4242776,
+              42.4574081
+            ],
+            [
+              27.4242589,
+              42.4576239
+            ],
+            [
+              27.4241623,
+              42.4580372
+            ],
+            [
+              27.4239783,
+              42.4584011
+            ],
+            [
+              27.4239438,
+              42.45847
+            ],
+            [
+              27.4238272,
+              42.4586229
+            ],
+            [
+              27.4229906,
+              42.4596156
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#1",
+          "name": "Георги Попаянов",
+          "length_m": 367.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 220,
+              "mean_travel_time_s": 97.21
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 29.73
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4229159,
+              42.4597267
+            ],
+            [
+              27.4229135,
+              42.4597294
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#2",
+          "name": "Георги Попаянов",
+          "length_m": 0.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 634,
+              "mean_travel_time_s": 0.04
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 0.31
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4228373,
+              42.4598286
+            ],
+            [
+              27.4227989,
+              42.4598869
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#3",
+          "name": "Георги Попаянов",
+          "length_m": 7.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 634,
+              "mean_travel_time_s": 0.64
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 0.58
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227968,
+              42.4598898
+            ],
+            [
+              27.4227872,
+              42.4599031
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#4",
+          "name": "Георги Попаянов",
+          "length_m": 1.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 634,
+              "mean_travel_time_s": 0.14
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 0.14
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227854,
+              42.4599059
+            ],
+            [
+              27.4227047,
+              42.4600519
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "179875944#5",
+          "name": "Георги Попаянов",
+          "length_m": 17.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 634,
+              "mean_travel_time_s": 1.44
+            },
+            "B": {
+              "vehicles": 220,
+              "mean_travel_time_s": 1.41
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4227273,
+              42.4597167
+            ],
+            [
+              27.4226861,
+              42.4597016
+            ],
+            [
+              27.4225214,
+              42.4596497
+            ],
+            [
+              27.4221994,
+              42.4595561
+            ],
+            [
+              27.4220168,
+              42.4595106
+            ],
+            [
+              27.4213726,
+              42.4593328
+            ],
+            [
+              27.4208576,
+              42.4591745
+            ],
+            [
+              27.4203168,
+              42.4589401
+            ],
+            [
+              27.4200692,
+              42.458807
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312478",
+          "name": "Петрова нива",
+          "length_m": 241.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4225019,
+              42.4615088
+            ],
+            [
+              27.4221579,
+              42.4616079
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312606#0",
+          "name": "Петко Росен",
+          "length_m": 30.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4217751,
+              42.4617238
+            ],
+            [
+              27.420924,
+              42.4619834
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312606#2",
+          "name": "Петко Росен",
+          "length_m": 75.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4207617,
+              42.4620312
+            ],
+            [
+              27.4205795,
+              42.4620831
+            ],
+            [
+              27.4197236,
+              42.4623029
+            ],
+            [
+              27.4195673,
+              42.462343
+            ],
+            [
+              27.4188533,
+              42.4623624
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312606#3",
+          "name": "Петко Росен",
+          "length_m": 162.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 14.24
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 14.22
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4221198,
+              42.4616741
+            ],
+            [
+              27.422765,
+              42.462896
+            ],
+            [
+              27.4228611,
+              42.463078
+            ],
+            [
+              27.4229392,
+              42.4633338
+            ],
+            [
+              27.4229391,
+              42.4635965
+            ],
+            [
+              27.4228609,
+              42.4638847
+            ],
+            [
+              27.4226875,
+              42.4641407
+            ],
+            [
+              27.4224791,
+              42.4643521
+            ],
+            [
+              27.4221671,
+              42.4645438
+            ],
+            [
+              27.4210446,
+              42.4650649
+            ],
+            [
+              27.4204516,
+              42.4653402
+            ],
+            [
+              27.4201978,
+              42.4654585
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312631#0",
+          "name": null,
+          "length_m": 543.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 115,
+              "mean_travel_time_s": 44.32
+            },
+            "B": {
+              "vehicles": 115,
+              "mean_travel_time_s": 44.15
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4148742,
+              42.4624912
+            ],
+            [
+              27.4153911,
+              42.4625043
+            ],
+            [
+              27.4155546,
+              42.4625085
+            ],
+            [
+              27.4155286,
+              42.4628847
+            ],
+            [
+              27.4154973,
+              42.4633382
+            ],
+            [
+              27.4155264,
+              42.4636807
+            ],
+            [
+              27.4155919,
+              42.4638088
+            ],
+            [
+              27.4156678,
+              42.4639054
+            ],
+            [
+              27.4157806,
+              42.4639982
+            ],
+            [
+              27.4161047,
+              42.4641728
+            ],
+            [
+              27.4165318,
+              42.464403
+            ],
+            [
+              27.4166017,
+              42.4643806
+            ],
+            [
+              27.416832,
+              42.4641361
+            ],
+            [
+              27.4169536,
+              42.4640026
+            ],
+            [
+              27.4170149,
+              42.4638697
+            ],
+            [
+              27.4170816,
+              42.4636735
+            ],
+            [
+              27.4170814,
+              42.4636431
+            ],
+            [
+              27.417092,
+              42.4634637
+            ],
+            [
+              27.4171174,
+              42.4630332
+            ],
+            [
+              27.4171786,
+              42.4619963
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312697#7",
+          "name": null,
+          "length_m": 585.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4149671,
+              42.4614904
+            ],
+            [
+              27.4157532,
+              42.4605665
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312762#1",
+          "name": null,
+          "length_m": 121.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 6,
+              "mean_travel_time_s": 11.44
+            },
+            "B": {
+              "vehicles": 6,
+              "mean_travel_time_s": 11.6
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4158995,
+              42.460541
+            ],
+            [
+              27.4161783,
+              42.460667
+            ],
+            [
+              27.4167259,
+              42.4609144
+            ],
+            [
+              27.4168423,
+              42.4609669
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312774#0",
+          "name": "Апостол Войвода",
+          "length_m": 90.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 37,
+              "mean_travel_time_s": 7.44
+            },
+            "B": {
+              "vehicles": 37,
+              "mean_travel_time_s": 7.38
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.416956,
+              42.4610171
+            ],
+            [
+              27.4177393,
+              42.4613571
+            ],
+            [
+              27.4178502,
+              42.4614054
+            ],
+            [
+              27.4179168,
+              42.46143
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312774#2",
+          "name": "Апостол Войвода",
+          "length_m": 91.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 45,
+              "mean_travel_time_s": 7.08
+            },
+            "B": {
+              "vehicles": 45,
+              "mean_travel_time_s": 7.08
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4179966,
+              42.4614663
+            ],
+            [
+              27.4180157,
+              42.461475
+            ],
+            [
+              27.4182365,
+              42.4615694
+            ],
+            [
+              27.418276,
+              42.4616005
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312774#3",
+          "name": "Апостол Войвода",
+          "length_m": 27.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 45,
+              "mean_travel_time_s": 2.12
+            },
+            "B": {
+              "vehicles": 45,
+              "mean_travel_time_s": 2.13
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4158795,
+              42.4597274
+            ],
+            [
+              27.4159738,
+              42.4596063
+            ],
+            [
+              27.4161651,
+              42.4593761
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312799#0",
+          "name": "Дъга",
+          "length_m": 45.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4162539,
+              42.4592658
+            ],
+            [
+              27.4166813,
+              42.4587151
+            ],
+            [
+              27.4167779,
+              42.4586137
+            ],
+            [
+              27.4169043,
+              42.4585219
+            ],
+            [
+              27.4170937,
+              42.45842
+            ],
+            [
+              27.41733,
+              42.4583668
+            ],
+            [
+              27.417558,
+              42.4583558
+            ],
+            [
+              27.4178,
+              42.4584127
+            ],
+            [
+              27.4186236,
+              42.4587673
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312799#1",
+          "name": "Дъга",
+          "length_m": 256.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 19.6
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 19.7
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4180064,
+              42.4614307
+            ],
+            [
+              27.4180926,
+              42.4614214
+            ],
+            [
+              27.4183355,
+              42.4613797
+            ],
+            [
+              27.4184637,
+              42.4613376
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312821",
+          "name": null,
+          "length_m": 39.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4187635,
+              42.4611859
+            ],
+            [
+              27.4196219,
+              42.4615996
+            ],
+            [
+              27.4198374,
+              42.4616447
+            ],
+            [
+              27.4198516,
+              42.4616441
+            ],
+            [
+              27.4199832,
+              42.461639
+            ],
+            [
+              27.4201437,
+              42.4616224
+            ],
+            [
+              27.4205743,
+              42.4614862
+            ],
+            [
+              27.4209358,
+              42.4611873
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312854#0",
+          "name": null,
+          "length_m": 211.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 15,
+              "mean_travel_time_s": 17.1
+            },
+            "B": {
+              "vehicles": 15,
+              "mean_travel_time_s": 17.82
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4210535,
+              42.4610907
+            ],
+            [
+              27.4214047,
+              42.4608041
+            ],
+            [
+              27.4218323,
+              42.4616165
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312854#1",
+          "name": null,
+          "length_m": 139.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 45,
+              "mean_travel_time_s": 11.38
+            },
+            "B": {
+              "vehicles": 459,
+              "mean_travel_time_s": 39.03
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4209243,
+              42.4611188
+            ],
+            [
+              27.4208538,
+              42.4610835
+            ],
+            [
+              27.4193638,
+              42.4603741
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312858",
+          "name": null,
+          "length_m": 152.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 1,
+              "mean_travel_time_s": 11.45
+            },
+            "B": {
+              "vehicles": 1,
+              "mean_travel_time_s": 47.64
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4195717,
+              42.457867
+            ],
+            [
+              27.419295,
+              42.4581684
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312954",
+          "name": "Константин Петканов",
+          "length_m": 40.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 15,
+              "mean_travel_time_s": 13.38
+            },
+            "B": {
+              "vehicles": 15,
+              "mean_travel_time_s": 23.36
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4176612,
+              42.4600148
+            ],
+            [
+              27.4171595,
+              42.4597795
+            ],
+            [
+              27.416704,
+              42.4595716
+            ],
+            [
+              27.4165872,
+              42.4595185
+            ],
+            [
+              27.4162917,
+              42.4593758
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26312958",
+          "name": null,
+          "length_m": 133.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 12.39
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 12.37
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4192357,
+              42.4635545
+            ],
+            [
+              27.4189469,
+              42.4636223
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313153#1",
+          "name": null,
+          "length_m": 24.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 16,
+              "mean_travel_time_s": 2.58
+            },
+            "B": {
+              "vehicles": 16,
+              "mean_travel_time_s": 2.71
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4190913,
+              42.4629652
+            ],
+            [
+              27.4193051,
+              42.4634549
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313160",
+          "name": null,
+          "length_m": 57.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 5,
+              "mean_travel_time_s": 5.29
+            },
+            "B": {
+              "vehicles": 5,
+              "mean_travel_time_s": 5.24
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4209681,
+              42.4532549
+            ],
+            [
+              27.420669,
+              42.453647
+            ],
+            [
+              27.420213,
+              42.4542445
+            ],
+            [
+              27.4199167,
+              42.4546328
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313329#2",
+          "name": null,
+          "length_m": 175.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4198266,
+              42.4547431
+            ],
+            [
+              27.419748,
+              42.4548335
+            ],
+            [
+              27.4192034,
+              42.4554914
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313329#3",
+          "name": null,
+          "length_m": 97.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4199423,
+              42.454705
+            ],
+            [
+              27.4201949,
+              42.4548311
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313375#0",
+          "name": null,
+          "length_m": 25.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4203188,
+              42.4548594
+            ],
+            [
+              27.4205909,
+              42.4548414
+            ],
+            [
+              27.4207062,
+              42.4548172
+            ],
+            [
+              27.4208346,
+              42.4548806
+            ],
+            [
+              27.4209934,
+              42.454959
+            ],
+            [
+              27.4209961,
+              42.4550357
+            ],
+            [
+              27.4209596,
+              42.4550938
+            ],
+            [
+              27.4206378,
+              42.4555048
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313375#1",
+          "name": null,
+          "length_m": 129.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 19,
+              "mean_travel_time_s": 11.19
+            },
+            "B": {
+              "vehicles": 19,
+              "mean_travel_time_s": 11.16
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4196909,
+              42.4578492
+            ],
+            [
+              27.4197177,
+              42.4578768
+            ],
+            [
+              27.4199176,
+              42.4580297
+            ],
+            [
+              27.4201214,
+              42.4581536
+            ],
+            [
+              27.4204096,
+              42.4582861
+            ],
+            [
+              27.4217833,
+              42.4589457
+            ],
+            [
+              27.4220425,
+              42.4589971
+            ],
+            [
+              27.4222185,
+              42.4590156
+            ],
+            [
+              27.4223273,
+              42.4590027
+            ],
+            [
+              27.4225956,
+              42.458935
+            ],
+            [
+              27.4227542,
+              42.4588426
+            ],
+            [
+              27.4228896,
+              42.458718
+            ],
+            [
+              27.4232957,
+              42.4582322
+            ],
+            [
+              27.4237028,
+              42.4577453
+            ],
+            [
+              27.4237533,
+              42.4576088
+            ],
+            [
+              27.4237788,
+              42.4574711
+            ],
+            [
+              27.4237871,
+              42.4573469
+            ],
+            [
+              27.4237536,
+              42.4572291
+            ],
+            [
+              27.423694,
+              42.4570848
+            ],
+            [
+              27.4234749,
+              42.456704
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313481#1",
+          "name": null,
+          "length_m": 563.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 53,
+              "mean_travel_time_s": 44.21
+            },
+            "B": {
+              "vehicles": 53,
+              "mean_travel_time_s": 44.4
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4238759,
+              42.4565455
+            ],
+            [
+              27.4235493,
+              42.4566286
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313482#0",
+          "name": null,
+          "length_m": 28.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.423384,
+              42.4566729
+            ],
+            [
+              27.4232004,
+              42.4567247
+            ],
+            [
+              27.4228838,
+              42.4568139
+            ],
+            [
+              27.4227946,
+              42.4568352
+            ],
+            [
+              27.4226593,
+              42.4567522
+            ],
+            [
+              27.4223164,
+              42.4565813
+            ],
+            [
+              27.4218946,
+              42.456382
+            ],
+            [
+              27.4210146,
+              42.4563803
+            ],
+            [
+              27.4208608,
+              42.4563755
+            ],
+            [
+              27.4207775,
+              42.456372
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313482#1",
+          "name": null,
+          "length_m": 233.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4206088,
+              42.4563801
+            ],
+            [
+              27.4205494,
+              42.4563867
+            ],
+            [
+              27.4198865,
+              42.4564864
+            ],
+            [
+              27.4197533,
+              42.4565134
+            ],
+            [
+              27.4196294,
+              42.4565597
+            ],
+            [
+              27.4195721,
+              42.4565988
+            ],
+            [
+              27.419499,
+              42.4566709
+            ],
+            [
+              27.4193748,
+              42.4567933
+            ],
+            [
+              27.4192665,
+              42.4569004
+            ],
+            [
+              27.4190498,
+              42.457129
+            ],
+            [
+              27.4189747,
+              42.4572178
+            ],
+            [
+              27.4195782,
+              42.4577417
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26313482#2",
+          "name": null,
+          "length_m": 250.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 7,
+              "mean_travel_time_s": 20.63
+            },
+            "B": {
+              "vehicles": 7,
+              "mean_travel_time_s": 20.73
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4136458,
+              42.4581969
+            ],
+            [
+              27.4141541,
+              42.4586344
+            ],
+            [
+              27.4144249,
+              42.4588673
+            ],
+            [
+              27.4146109,
+              42.4589911
+            ],
+            [
+              27.4151833,
+              42.4592293
+            ],
+            [
+              27.4152207,
+              42.4592449
+            ],
+            [
+              27.4152566,
+              42.4592581
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26314417#0",
+          "name": "Тракиец",
+          "length_m": 179.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 36,
+              "mean_travel_time_s": 38.91
+            },
+            "B": {
+              "vehicles": 36,
+              "mean_travel_time_s": 40.78
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415843,
+              42.454733
+            ],
+            [
+              27.4154852,
+              42.4548059
+            ],
+            [
+              27.4150843,
+              42.4549297
+            ],
+            [
+              27.4149561,
+              42.4550099
+            ],
+            [
+              27.4154175,
+              42.4552896
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "26314838#0",
+          "name": "Ален Мак",
+          "length_m": 129.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4183912,
+              42.4617144
+            ],
+            [
+              27.4184146,
+              42.4617535
+            ],
+            [
+              27.4185501,
+              42.4619821
+            ],
+            [
+              27.4186795,
+              42.4622134
+            ],
+            [
+              27.4187124,
+              42.4622634
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056389#0",
+          "name": "Апостол Войвода",
+          "length_m": 66.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 45,
+              "mean_travel_time_s": 5.35
+            },
+            "B": {
+              "vehicles": 45,
+              "mean_travel_time_s": 5.34
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4188059,
+              42.4624168
+            ],
+            [
+              27.4189978,
+              42.462762
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056389#1",
+          "name": "Апостол Войвода",
+          "length_m": 41.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4189961,
+              42.4629784
+            ],
+            [
+              27.418976,
+              42.4631122
+            ],
+            [
+              27.4189143,
+              42.4634853
+            ],
+            [
+              27.4189099,
+              42.4635806
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056389#2",
+          "name": "Апостол Войвода",
+          "length_m": 67.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4169355,
+              42.4609506
+            ],
+            [
+              27.417224,
+              42.4606326
+            ],
+            [
+              27.4173011,
+              42.4605386
+            ],
+            [
+              27.4176829,
+              42.4600844
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056396#0",
+          "name": "Константин Петканов",
+          "length_m": 114.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 9.24
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 9.27
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.417776,
+              42.4599749
+            ],
+            [
+              27.4179617,
+              42.4597585
+            ],
+            [
+              27.4181839,
+              42.4594638
+            ],
+            [
+              27.4182752,
+              42.4593494
+            ],
+            [
+              27.4186439,
+              42.4588685
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056396#1",
+          "name": "Константин Петканов",
+          "length_m": 142.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 13,
+              "mean_travel_time_s": 12.1
+            },
+            "B": {
+              "vehicles": 13,
+              "mean_travel_time_s": 24.18
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4190548,
+              42.4582857
+            ],
+            [
+              27.4189796,
+              42.4582465
+            ],
+            [
+              27.4181309,
+              42.4577758
+            ],
+            [
+              27.4176961,
+              42.4575428
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332056399",
+          "name": "Петрова нива",
+          "length_m": 138.9,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4190859,
+              42.4583992
+            ],
+            [
+              27.4187958,
+              42.4587171
+            ],
+            [
+              27.4187529,
+              42.4587649
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332219042#1",
+          "name": "Константин Петканов",
+          "length_m": 49.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 407,
+              "mean_travel_time_s": 5.79
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4192896,
+              42.4582728
+            ],
+            [
+              27.4193319,
+              42.458295
+            ],
+            [
+              27.4205163,
+              42.458931
+            ],
+            [
+              27.4209158,
+              42.4590976
+            ],
+            [
+              27.4213371,
+              42.4592367
+            ],
+            [
+              27.421831,
+              42.45936
+            ],
+            [
+              27.4219007,
+              42.4593779
+            ],
+            [
+              27.4220588,
+              42.4594187
+            ],
+            [
+              27.422319,
+              42.4594857
+            ],
+            [
+              27.422815,
+              42.4596197
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "332219043",
+          "name": "Петрова нива",
+          "length_m": 328.9,
+          "closed_in": [
+            "B"
+          ],
+          "scenarios": {
+            "A": {
+              "vehicles": 414,
+              "mean_travel_time_s": 28.18
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4153884,
+              42.4592507
+            ],
+            [
+              27.4154267,
+              42.4591976
+            ],
+            [
+              27.4157736,
+              42.4586998
+            ],
+            [
+              27.4161632,
+              42.458194
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "380278573#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 133.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 10.54
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 10.35
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4164906,
+              42.4577551
+            ],
+            [
+              27.4168347,
+              42.4572926
+            ],
+            [
+              27.4168704,
+              42.4572447
+            ],
+            [
+              27.4169045,
+              42.4571987
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "380278574#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 70.5,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 5.76
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 5.76
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4170577,
+              42.456997
+            ],
+            [
+              27.4171073,
+              42.4569339
+            ],
+            [
+              27.4184619,
+              42.4552113
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "380278577#0",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 229.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 9,
+              "mean_travel_time_s": 18.22
+            },
+            "B": {
+              "vehicles": 9,
+              "mean_travel_time_s": 18.05
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4170621,
+              42.4572638
+            ],
+            [
+              27.4170232,
+              42.4573153
+            ],
+            [
+              27.4160306,
+              42.458592
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "380278578#1",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 170.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 5,
+              "mean_travel_time_s": 12.46
+            },
+            "B": {
+              "vehicles": 5,
+              "mean_travel_time_s": 12.32
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4172774,
+              42.4571539
+            ],
+            [
+              27.4173083,
+              42.4571704
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "380278579",
+          "name": "Петрова нива",
+          "length_m": 3.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 387,
+              "mean_travel_time_s": 0.44
+            },
+            "B": {
+              "vehicles": 387,
+              "mean_travel_time_s": 0.44
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4186249,
+              42.4623524
+            ],
+            [
+              27.4185706,
+              42.4623466
+            ],
+            [
+              27.4181469,
+              42.4622076
+            ],
+            [
+              27.4180638,
+              42.4621809
+            ],
+            [
+              27.417985,
+              42.4621569
+            ],
+            [
+              27.4172915,
+              42.4619616
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "381521176#2",
+          "name": "Петко Росен",
+          "length_m": 118.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4171248,
+              42.4619131
+            ],
+            [
+              27.4164433,
+              42.4617074
+            ],
+            [
+              27.4162743,
+              42.461682
+            ],
+            [
+              27.4158148,
+              42.4616466
+            ],
+            [
+              27.4155967,
+              42.461644
+            ],
+            [
+              27.415355,
+              42.4616407
+            ],
+            [
+              27.4151146,
+              42.4615963
+            ],
+            [
+              27.4149911,
+              42.4615524
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "381521176#4",
+          "name": "Петко Росен",
+          "length_m": 182.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 6,
+              "mean_travel_time_s": 14.5
+            },
+            "B": {
+              "vehicles": 6,
+              "mean_travel_time_s": 14.4
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4152154,
+              42.4562284
+            ],
+            [
+              27.4155665,
+              42.4563791
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "381539515#0",
+          "name": "Петрова нива",
+          "length_m": 33.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 38,
+              "mean_travel_time_s": 3.33
+            },
+            "B": {
+              "vehicles": 38,
+              "mean_travel_time_s": 3.38
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415733,
+              42.456461
+            ],
+            [
+              27.4160426,
+              42.4566608
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "381539515#1",
+          "name": "Петрова нива",
+          "length_m": 33.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 43,
+              "mean_travel_time_s": 2.9
+            },
+            "B": {
+              "vehicles": 43,
+              "mean_travel_time_s": 2.89
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4161879,
+              42.4567413
+            ],
+            [
+              27.4162655,
+              42.4567796
+            ],
+            [
+              27.4167914,
+              42.4569751
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "381539515#2",
+          "name": "Петрова нива",
+          "length_m": 56.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 43,
+              "mean_travel_time_s": 17.58
+            },
+            "B": {
+              "vehicles": 43,
+              "mean_travel_time_s": 16.94
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4223812,
+              42.453917
+            ],
+            [
+              27.422229,
+              42.4541936
+            ],
+            [
+              27.4221404,
+              42.4543402
+            ],
+            [
+              27.4220508,
+              42.4544975
+            ],
+            [
+              27.421882,
+              42.4547914
+            ],
+            [
+              27.4216636,
+              42.4551116
+            ],
+            [
+              27.4216175,
+              42.455157
+            ],
+            [
+              27.4214558,
+              42.4553167
+            ],
+            [
+              27.4213651,
+              42.4553999
+            ],
+            [
+              27.4212717,
+              42.4554437
+            ],
+            [
+              27.4211591,
+              42.45547
+            ],
+            [
+              27.4206937,
+              42.4555742
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "401022260#0",
+          "name": null,
+          "length_m": 244.4,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 20.16
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 20.2
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4202502,
+              42.4556527
+            ],
+            [
+              27.4199032,
+              42.4557067
+            ],
+            [
+              27.4197438,
+              42.4557326
+            ],
+            [
+              27.4196422,
+              42.4557387
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "401022260#2",
+          "name": null,
+          "length_m": 51.0,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.419458,
+              42.4556959
+            ],
+            [
+              27.4192066,
+              42.4555853
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "401022260#3",
+          "name": null,
+          "length_m": 24.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4190558,
+              42.4555173
+            ],
+            [
+              27.4187173,
+              42.4553605
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "401022260#4",
+          "name": null,
+          "length_m": 32.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 4,
+              "mean_travel_time_s": 3.88
+            },
+            "B": {
+              "vehicles": 4,
+              "mean_travel_time_s": 3.61
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4157841,
+              42.4604755
+            ],
+            [
+              27.415718,
+              42.4602235
+            ],
+            [
+              27.4156879,
+              42.4600336
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "551082966",
+          "name": "Апостол Войвода",
+          "length_m": 49.7,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 3.94
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 3.87
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4155374,
+              42.4594208
+            ],
+            [
+              27.4155736,
+              42.4594683
+            ],
+            [
+              27.4155958,
+              42.4595161
+            ],
+            [
+              27.4156031,
+              42.4595289
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "551082969#0",
+          "name": "Апостол Войвода",
+          "length_m": 13.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4202717,
+              42.4531841
+            ],
+            [
+              27.4192645,
+              42.4545177
+            ],
+            [
+              27.4192323,
+              42.4545584
+            ],
+            [
+              27.4191473,
+              42.4546648
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "551082971#1",
+          "name": "бул. Александър Георгиев Коджакафалията",
+          "length_m": 188.6,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 288,
+              "mean_travel_time_s": 14.81
+            },
+            "B": {
+              "vehicles": 288,
+              "mean_travel_time_s": 14.81
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4203745,
+              42.4556974
+            ],
+            [
+              27.4204039,
+              42.4557857
+            ],
+            [
+              27.4204425,
+              42.4559159
+            ],
+            [
+              27.4204966,
+              42.4560192
+            ],
+            [
+              27.420678,
+              42.4562803
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "575457310",
+          "name": null,
+          "length_m": 69.8,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 30,
+              "mean_travel_time_s": 6.64
+            },
+            "B": {
+              "vehicles": 30,
+              "mean_travel_time_s": 6.67
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4195819,
+              42.4556427
+            ],
+            [
+              27.4201928,
+              42.4549237
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "575457311",
+          "name": null,
+          "length_m": 94.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 3,
+              "mean_travel_time_s": 8.88
+            },
+            "B": {
+              "vehicles": 3,
+              "mean_travel_time_s": 8.49
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4173867,
+              42.4572129
+            ],
+            [
+              27.4178774,
+              42.4574837
+            ],
+            [
+              27.4182564,
+              42.4576933
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "687230263",
+          "name": "Петрова нива",
+          "length_m": 89.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 387,
+              "mean_travel_time_s": 7.29
+            },
+            "B": {
+              "vehicles": 387,
+              "mean_travel_time_s": 7.31
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4184366,
+              42.4551426
+            ],
+            [
+              27.4181038,
+              42.4550045
+            ],
+            [
+              27.4176081,
+              42.4547989
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "687232984#0",
+          "name": null,
+          "length_m": 78.1,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 2,
+              "mean_travel_time_s": 6.44
+            },
+            "B": {
+              "vehicles": 2,
+              "mean_travel_time_s": 6.43
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.4174523,
+              42.4547352
+            ],
+            [
+              27.4165192,
+              42.4543589
+            ],
+            [
+              27.4159521,
+              42.4551635
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "687232984#2",
+          "name": null,
+          "length_m": 188.2,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 8,
+              "mean_travel_time_s": 14.93
+            },
+            "B": {
+              "vehicles": 8,
+              "mean_travel_time_s": 14.98
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              27.415103,
+              42.4562719
+            ],
+            [
+              27.4149988,
+              42.4564071
+            ]
+          ]
+        },
+        "properties": {
+          "edge_id": "726183980#0",
+          "name": null,
+          "length_m": 17.3,
+          "closed_in": [],
+          "scenarios": {
+            "A": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            },
+            "B": {
+              "vehicles": 0,
+              "mean_travel_time_s": null
+            }
+          }
+        }
+      }
+    ]
+  }
+}
