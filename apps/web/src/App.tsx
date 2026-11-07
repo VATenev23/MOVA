@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ROLE_LABELS, type User } from './auth'
 import Clock from './Clock'
 import { ALL_GROUPS, changeOf, DATA_LEVEL_LABELS, DATA_LEVEL_NOTES, loadComparison, type ComparisonData } from './comparison'
 import Legend from './Legend'
@@ -21,7 +22,12 @@ type Load =
   | { status: 'error'; message: string }
   | { status: 'ready'; data: ComparisonData }
 
-export default function App() {
+type Props = {
+  user: User
+  onLogOut: () => void
+}
+
+export default function App({ user, onLogOut }: Props) {
   const [scenario, setScenario] = useState<ScenarioKey>('B')
   const [load, setLoad] = useState<Load>({ status: 'loading' })
 
@@ -65,6 +71,13 @@ export default function App() {
             {data ? DATA_LEVEL_LABELS[data.data_level] : 'Още няма резултати'}
           </span>
           <Clock />
+          <div className="account">
+            <span className="account-who" title={user.email}>
+              <span className="account-email">{user.email}</span>
+              <span className="account-role">{ROLE_LABELS[user.role]}</span>
+            </span>
+            <button type="button" className="account-out" onClick={onLogOut}>Изход</button>
+          </div>
         </div>
       </header>
 

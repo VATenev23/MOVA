@@ -17,6 +17,19 @@ npm run lint
 
 Отваряй сайта на `http://localhost:5173`, не `index.html` с двоен клик: тогава страницата остава празна.
 
+## Вход
+
+Сайтът започва с екран за вход. Нужно е пуснато API (`apps/api`), иначе екранът казва, че сървърът не отговаря. От главната папка на проекта:
+
+```powershell
+docker compose up -d --build
+docker compose exec api python -m mova_api.users add planner@mova.test --role planner   # пита за парола
+```
+
+- Свободна регистрация няма. Акаунтите се правят с командата по-горе, виж [`apps/api/README.md`](../api/README.md#вход-с-акаунт).
+- `npm run dev` препраща всички заявки към `/api` към `http://127.0.0.1:8000`. Така сайтът и API-то са на един адрес и бисквитките за входа работят без допълнителни настройки. Друг адрес на API-то: `$env:MOVA_API_URL = "http://..."` преди `npm run dev`.
+- Сесията е в бисквитка, която страницата не може да прочете (HttpOnly). Затова презареждането не те изкарва, а кодът на сайта никога не вижда токена. „Изход“ горе вдясно я прекратява и на сървъра.
+
 ## Откъде са данните
 
 Докато няма API, сайтът чете `data/regions/meden-rudnik/fixtures/comparison.v1.json`. Това е истинско пускане на SUMO върху мрежата на Меден рудник, във формата от [`packages/contracts/comparison.schema.json`](../../packages/contracts/comparison.schema.json). Файлът е на симулационната част (папка `data/`), затова сайтът не държи свое копие. Как се прави наново: [`data/regions/meden-rudnik/fixtures/README.md`](../../data/regions/meden-rudnik/fixtures/README.md).
