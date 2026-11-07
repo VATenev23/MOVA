@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     lease_seconds: int = 45
     heartbeat_seconds: int = 10
 
+    # Login sessions (brief §14). cookie_secure must be true behind HTTPS in
+    # production; it is false here only because local development is plain http.
+    session_hours: int = 12
+    cookie_secure: bool = False
+
 
 @lru_cache
 def get_settings() -> Settings:

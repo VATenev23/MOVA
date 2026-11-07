@@ -39,15 +39,38 @@ def _in(column: str, values: tuple[str, ...]) -> str:
     return f"{column} IN ({', '.join(repr(v) for v in values)})"
 
 
+ROLES = ("planner", "admin")  # brief §14: планировчик, администратор
+
+
 class User(Base):
+    """An account. No public sign-up (brief §14): accounts come from `python -m mova_api.users add`."""
+
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint(_in("role", ("user", "admin")), name="role_known"),)
+    __table_args__ = (CheckConstraint(_in("role", ROLES), name="role_known"),)
 
     id: Mapped[UUID] = _id()
-    email: Mapped[str] = mapped_column(String(320), unique=True)
-    password_hash: Mapped[str] = mapped_column(Text)
-    role: Mapped[str] = mapped_column(String(16), server_default="user")
+    email: Mapped[str] = mapped_column(String(320), unique=True)  # stored lower-case
+    password_hash: Mapped[str] = mapped_column(Text)  # argon2id, never the password
+    role: Mapped[str] = mapped_column(String(16), server_default="planner")
     created_at: Mapped[datetime] = _created_at()
+
+
+class UserSession(Base):
+    """A logged-in browser (brief §13.1). The browser holds two random tokens:
+    the session token in an HttpOnly cookie, and a CSRF token it must echo in
+    a header on every change. The database keeps only their SHA-256.
+    """
+
+    __tablename__ = "sessions"
+
+    id: Mapped[UUID] = _id()
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    csrf_token_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = _created_at()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # set by logout
 
 
 class Region(Base):

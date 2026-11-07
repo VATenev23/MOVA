@@ -15,6 +15,7 @@ dependencies = [
     "alembic>=1.20,<2",
     "psycopg[binary]>=3.3,<4",
     "pydantic-settings>=2.16,<3",
+    "argon2-cffi>=25.1,<26",  # password hashing (argon2id), brief §14
 ]
 
 [project.optional-dependencies]
