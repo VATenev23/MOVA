@@ -763,3 +763,103 @@
     font-size: 24px;
   }
 }
+
+/* Run panel: pick an intervention, start, follow the jobs. */
+.run-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.run-field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(5, 7, 10, 0.9);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.run-field select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.run-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(238, 244, 255, 0.25);
+}
+
+.run-button:hover:not(:disabled) { background: #ffffff; }
+.run-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.run-button:disabled { opacity: 0.6; cursor: wait; }
+
+.panel-body .run-note,
+.source-note {
+  margin: 8px 0 0;
+  color: var(--ink-faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.source-note {
+  margin: 0;
+  padding: 0 4px;
+}
+
+.panel-body .run-error {
+  margin: 8px 0 0;
+  color: var(--warn-ink);
+  font-size: 13px;
+}
+
+.run-jobs {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-job {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.run-job-label {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-job-status { color: var(--ink-faint); font-size: 12px; }
+.run-running .run-job-status { color: var(--accent); }
+.run-succeeded .run-job-status { color: var(--ink); }
+.run-failed .run-job-status { color: var(--slower); }
+
+.run-job-error {
+  grid-column: 1 / -1;
+  color: var(--warn-ink);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
