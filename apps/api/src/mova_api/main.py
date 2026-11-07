@@ -1,0 +1,18 @@
+"""FastAPI application. Run: uvicorn mova_api.main:app"""
+
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Response, status
+
+from .db import database_ok
+
+app = FastAPI(title="MOVA API", version="0.0.1")
+
+
+@app.get("/api/health")
+def health(response: Response, db_ok: Annotated[bool, Depends(database_ok)]) -> dict[str, str]:
+    """Is the API up, and can it reach the database?"""
+    if not db_ok:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        return {"status": "degraded", "database": "unavailable"}
+    return {"status": "ok", "database": "ok"}

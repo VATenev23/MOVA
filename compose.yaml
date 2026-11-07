@@ -1,0 +1,35 @@
+# Local development: the API and its PostgreSQL database.
+#   docker compose up --build      API on http://127.0.0.1:8000, database on 127.0.0.1:5432
+# Ports are bound to 127.0.0.1, so nothing is reachable from other machines.
+# The password default is for local development only; set POSTGRES_PASSWORD
+# in a .env file (see .env.example) to use another one.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mova
+      POSTGRES_USER: mova
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mova-local-dev}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mova -d mova"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./apps/api
+    environment:
+      DATABASE_URL: postgresql+psycopg://mova:${POSTGRES_PASSWORD:-mova-local-dev}@db:5432/mova
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  db-data:
