@@ -19,6 +19,51 @@ The consumer must still check these, and refuse the data otherwise:
 - `quality.passed` is true exactly when `quality.reasons` is empty.
 - A, B and C use the same trips: every scenario's `groups.all.expected` is equal.
 
+### Scenario C: interventions (addition to v1)
+
+Agreed in the D2 review (#50). A **C** scenario is B plus catalog interventions from [`docs/decisions/0002-intervention-catalog.md`](../../docs/decisions/0002-intervention-catalog.md). The closure stays in `closed_edges`, and the catalog items go in `interventions`:
+
+```json
+{
+  "key": "C",
+  "label": "Петрова нива closed + C1a",
+  "closed_edges": ["332219043#0"],
+  "interventions": [
+    {
+      "id": "C1",
+      "variant": "a",
+      "label": "Временен светофар на Петко Росен / Георги Попаянов",
+      "changes_routes": false,
+      "edge_ids": ["…"],
+      "point": [27.42261, 42.46146]
+    }
+  ],
+  "quality": { "…": "…" },
+  "groups": { "…": "…" }
+}
+```
+
+- `id` and `variant` are the catalog's (C1 + `"a"` = C1a). `variant` is `null` when there is only one.
+- `label` is copied from the catalog, so a shared report reads on its own.
+- `changes_routes: false` marks the items that only change delays, because routing is fixed before the run (C1, C2, E6). The web app then adds the honest note that the effect may be understated.
+- `edge_ids` are the SUMO edges the run changed. `point` is WGS84 `[lon, lat]` for the sign on the map.
+
+**The schema checks two new rules:**
+
+- a `C` scenario has at least one intervention (otherwise it is just B);
+- when there is a `C`, `comparisons` contains `{ "base": "B", "variant": "C" }`, because a variant is judged against the closure, not the baseline (brief §4).
+
+A B → C comparison can sit next to A → C; the web app shows C against B.
+
+This is **additive**: `interventions` is optional, so every existing v1 file (the Stage 0 example and the Meden Rudnik fixture) stays valid and `schema_version` stays 1.
+
+**Not in this change (next contract, for "Find variants"):**
+- the list of candidates;
+- the ones rejected by the reachability check, with their reason;
+- results per traffic level (0.8 / 1.0 / 1.2) and per seed.
+
+One comparison file stays A, B and one C, the finalist being looked at.
+
 ### What changes compared with today's Stage 0 output
 
 | Today (`result.json` / `comparison.json`) | Proposed | Why |
