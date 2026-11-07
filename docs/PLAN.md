@@ -127,6 +127,8 @@ Counting here makes the **method** trustworthy (homes per building, trips per ho
 
 ## Draft intervention catalog (D2)
 
+**Proposal with exact streets and junctions:** [`docs/decisions/0002-intervention-catalog.md`](decisions/0002-intervention-catalog.md) (4 core items, 2 extras, built from the first Петрова нива run). The original generic draft:
+
 Pick 6–8. The first four are the safest technically:
 
 1. **Change traffic-light green split** (±10 s between directions). No network rebuild needed.

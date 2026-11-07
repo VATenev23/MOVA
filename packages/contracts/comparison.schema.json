@@ -86,6 +86,21 @@
       "$ref": "#/$defs/streets"
     }
   },
+  "if": {
+    "properties": { "scenarios": { "contains": { "properties": { "key": { "const": "C" } }, "required": ["key"] } } },
+    "required": ["scenarios"]
+  },
+  "then": {
+    "description": "A variant is judged against the closure, not against the baseline (brief §4), so C needs a B -> C comparison.",
+    "properties": {
+      "comparisons": {
+        "contains": {
+          "properties": { "base": { "const": "B" }, "variant": { "const": "C" } },
+          "required": ["base", "variant"]
+        }
+      }
+    }
+  },
   "$defs": {
     "scenario_key": { "enum": ["A", "B", "C"] },
 
@@ -97,12 +112,58 @@
         "key": { "$ref": "#/$defs/scenario_key" },
         "label": { "type": "string" },
         "closed_edges": { "type": "array", "items": { "type": "string" } },
+        "interventions": {
+          "description": "Catalog interventions applied on top of the mandatory closure (docs/decisions/0002-intervention-catalog.md). Missing or empty for A and B.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/intervention" }
+        },
         "quality": { "$ref": "#/$defs/quality" },
         "groups": {
           "description": "Metrics per origin->destination group. The key \"all\" is every trip and must be present.",
           "type": "object",
           "required": ["all"],
           "additionalProperties": { "$ref": "#/$defs/group_metrics" }
+        }
+      },
+      "if": { "properties": { "key": { "const": "C" } } },
+      "then": {
+        "description": "C is B plus at least one catalog intervention; otherwise it is just B again.",
+        "required": ["interventions"],
+        "properties": { "interventions": { "minItems": 1 } }
+      }
+    },
+
+    "intervention": {
+      "description": "One catalog intervention as it was applied in this run. The label is copied from the catalog so a shared report reads on its own.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "variant", "label", "changes_routes", "edge_ids", "point"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][0-9]+$", "examples": ["C1", "C4", "E6"] },
+        "variant": {
+          "description": "Which variant of the intervention, e.g. \"a\" for C1a; null when it has only one.",
+          "type": ["string", "null"],
+          "pattern": "^[a-z]$"
+        },
+        "label": { "type": "string", "examples": ["Временен светофар на Петко Росен / Георги Попаянов"] },
+        "changes_routes": {
+          "description": "false when routing is fixed before the run and this only changes delays (C1, C2, E6). The report must then say the effect may be understated.",
+          "type": "boolean"
+        },
+        "edge_ids": {
+          "description": "SUMO edges this run changed for the intervention.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "point": {
+          "description": "WGS84 [lon, lat] where the map draws its sign: the junction or the middle of the street.",
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": -180, "maximum": 180 },
+            { "type": "number", "minimum": -90, "maximum": 90 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
         }
       }
     },

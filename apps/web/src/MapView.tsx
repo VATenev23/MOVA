@@ -1,9 +1,12 @@
-import { useEffect, useRef } from 'react'
-import type { FeatureCollection, LineString } from 'geojson'
-import { MapLibreMap, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import { useEffect, useRef, useState } from 'react'
+import type { ExpressionSpecification, FilterSpecification, GeoJSONSource } from 'maplibre-gl'
+import { MapLibreMap, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import type { StreetFeature } from './comparison'
 import { MEDEN_RUDNIK, bboxPolygon } from './region'
+import type { ScenarioKey } from './scenarios'
+import { MAP_COLORS, maxChange } from './streetColors'
 
 // MapLibre finds its worker file next to its own script, but Vite bundles that
 // script elsewhere. Point it at the worker file explicitly (dev and build).
@@ -12,18 +15,53 @@ setWorkerUrl(workerUrl)
 // Free OpenStreetMap-based basemap, no API key. Its style carries the OSM attribution.
 const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
 
-// Same as --map-area in index.css: MapLibre paint can't read CSS variables.
-const AREA_COLOR = '#5b5bd6'
-const BUILDING_COLOR = '#d3d9e4'
-const CLOSURE_INK = '#1e2140' // dashes on a white casing, like a road barrier
-
-// The closed section from OpenStreetMap, made by scripts/fetch_closure.py.
-const CLOSURE_URL = '/regions/meden-rudnik/closure.geojson'
-
 // Tilted 3D view over the study area.
 const CAMERA = { pitch: 55, bearing: -20 }
 
-function addOverlays(map: MapLibreMap) {
+// MapLibre can't read nested objects or arrays from GeoJSON properties, so each
+// street gets flat values per scenario: vA/vB (cars), tA/tB (seconds),
+// closedB, and dB (cars in B minus cars in A).
+function flatten(streets: StreetFeature[]) {
+  return {
+    type: 'FeatureCollection' as const,
+    features: streets.map((f) => {
+      const p = f.properties
+      const flat: Record<string, unknown> = { edge_id: p.edge_id, name: p.name, length_m: p.length_m }
+      for (const key of ['A', 'B', 'C'] as const) {
+        const s = p.scenarios[key]
+        if (!s) continue
+        flat[`v${key}`] = s.vehicles
+        flat[`t${key}`] = s.mean_travel_time_s
+        flat[`closed${key}`] = p.closed_in.includes(key)
+        const a = p.scenarios.A
+        if (key !== 'A' && a) flat[`d${key}`] = s.vehicles - a.vehicles
+      }
+      return { ...f, properties: flat }
+    }),
+  }
+}
+
+function widthBy(scenario: ScenarioKey): ExpressionSpecification {
+  // Line width grows with the number of cars, so busy streets stand out.
+  return ['interpolate', ['linear'], ['coalesce', ['get', `v${scenario}`], 0], 0, 1.5, 100, 4, 500, 9]
+}
+
+function colorBy(scenario: ScenarioKey, max: number): ExpressionSpecification {
+  const cars: ExpressionSpecification = ['coalesce', ['get', `v${scenario}`], 0]
+  const carsInA: ExpressionSpecification = ['coalesce', ['get', 'vA'], 0]
+  if (scenario === 'A' || max === 0) {
+    return ['case', ['==', cars, 0], MAP_COLORS.noData, MAP_COLORS.volume]
+  }
+  return [
+    'case',
+    // No car in either scenario: "no data", not "no change" (fixture README).
+    ['all', ['==', cars, 0], ['==', carsInA, 0]], MAP_COLORS.noData,
+    ['interpolate', ['linear'], ['coalesce', ['get', `d${scenario}`], 0],
+      -max, MAP_COLORS.fewer, 0, MAP_COLORS.same, max, MAP_COLORS.more],
+  ]
+}
+
+function addBase(map: MapLibreMap) {
   // Put our layers under the basemap's labels so street names stay readable.
   const firstLabel = map.getStyle().layers.find((l) => l.type === 'symbol')?.id
 
@@ -35,7 +73,7 @@ function addOverlays(map: MapLibreMap) {
     'source-layer': 'building',
     minzoom: 14,
     paint: {
-      'fill-extrusion-color': BUILDING_COLOR,
+      'fill-extrusion-color': MAP_COLORS.building,
       'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
       'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
       'fill-extrusion-opacity': 0.85,
@@ -44,52 +82,85 @@ function addOverlays(map: MapLibreMap) {
 
   map.addSource('study-area', { type: 'geojson', data: bboxPolygon(MEDEN_RUDNIK.bbox) })
   map.addLayer({
-    id: 'study-area-fill',
-    type: 'fill',
-    source: 'study-area',
-    paint: { 'fill-color': AREA_COLOR, 'fill-opacity': 0.06 },
-  }, firstLabel)
-  map.addLayer({
     id: 'study-area-outline',
     type: 'line',
     source: 'study-area',
-    paint: { 'line-color': AREA_COLOR, 'line-width': 2.5, 'line-dasharray': [3, 2] },
-  })
-}
+    paint: { 'line-color': MAP_COLORS.area, 'line-width': 2, 'line-dasharray': [3, 2] },
+  }, firstLabel)
 
-// The street closed in scenario B, drawn as a barrier with a label on top.
-async function addClosure(map: MapLibreMap) {
-  const response = await fetch(CLOSURE_URL)
-  if (!response.ok) throw new Error(`${CLOSURE_URL}: ${response.status}`)
-  const closure = (await response.json()) as FeatureCollection<LineString>
-
-  map.addSource('closure', { type: 'geojson', data: closure })
+  map.addSource('streets', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
+  // Two-way streets have one feature per direction on the same line; the
+  // offset puts each direction on its own side so both stay visible.
   map.addLayer({
-    id: 'closure-casing',
+    id: 'streets',
     type: 'line',
-    source: 'closure',
+    source: 'streets',
     layout: { 'line-cap': 'round' },
+    paint: { 'line-offset': 2.5, 'line-opacity': 0.9, 'line-color': MAP_COLORS.noData },
+  }, firstLabel)
+  // Invisible wide copy of the streets, so a click doesn't need to hit a thin line.
+  map.addLayer({
+    id: 'streets-hit',
+    type: 'line',
+    source: 'streets',
+    paint: { 'line-width': 16, 'line-opacity': 0 },
+  })
+  // The closed street, drawn like a road barrier.
+  map.addLayer({
+    id: 'streets-closed-casing',
+    type: 'line',
+    source: 'streets',
+    filter: false,
     paint: { 'line-color': '#ffffff', 'line-width': 11 },
   })
   map.addLayer({
-    id: 'closure-line',
+    id: 'streets-closed',
     type: 'line',
-    source: 'closure',
-    paint: { 'line-color': CLOSURE_INK, 'line-width': 7, 'line-dasharray': [1, 0.7] },
+    source: 'streets',
+    filter: false,
+    paint: { 'line-color': MAP_COLORS.closure, 'line-width': 7, 'line-dasharray': [1, 0.7] },
   })
-
-  const street = closure.features[0]
-  const points = street.geometry.coordinates
-  const label = document.createElement('div')
-  label.className = 'closure-label'
-  label.textContent = `Затворено · ${street.properties?.name} · ${street.properties?.length_m} м`
-  new Marker({ element: label, anchor: 'bottom', offset: [0, -10] })
-    .setLngLat(points[Math.floor(points.length / 2)] as [number, number])
-    .addTo(map)
 }
 
-export default function MapView() {
+// Popup for the clicked spot. A two-way street is two edges on the same line
+// (X and -X), so every edge under the click gets its own rows.
+function streetPopup(edges: Record<string, unknown>[], scenario: ScenarioKey): HTMLElement {
+  const box = document.createElement('div')
+  const title = document.createElement('strong')
+  title.textContent = (edges[0].name as string | null) ?? 'Улица без име'
+  const table = document.createElement('table')
+  const header = table.insertRow()
+  for (const cell of ['', 'Коли', 'Време за улицата']) header.insertCell().textContent = cell
+  for (const props of edges) {
+    const edgeRow = table.insertRow()
+    edgeRow.className = 'popup-edge'
+    const edgeCell = edgeRow.insertCell()
+    edgeCell.colSpan = 3
+    edgeCell.textContent = `${edges.length > 1 ? 'Посока: ' : ''}edge ${props.edge_id} · ${Math.round(props.length_m as number)} м`
+    for (const key of scenario === 'A' ? ['A'] : ['A', scenario]) {
+      const time = props[`t${key}`]
+      const tr = table.insertRow()
+      tr.insertCell().textContent = key
+      tr.insertCell().textContent = String(props[`v${key}`] ?? '—')
+      // null means no car used the street, not zero seconds.
+      tr.insertCell().textContent = typeof time === 'number' ? `${Math.round(time)} сек` : '—'
+    }
+  }
+  box.append(title, table)
+  return box
+}
+
+type Props = {
+  streets: StreetFeature[] | undefined
+  scenario: ScenarioKey
+}
+
+export default function MapView({ streets, scenario }: Props) {
   const container = useRef<HTMLDivElement>(null)
+  const mapRef = useRef<MapLibreMap | null>(null)
+  const scenarioRef = useRef(scenario)
+  const popupRef = useRef<Popup | null>(null)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     if (!container.current) return
@@ -104,11 +175,66 @@ export default function MapView() {
     })
     map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right')
     map.on('load', () => {
-      addOverlays(map)
-      addClosure(map).catch((error) => console.error('Closure not drawn:', error))
+      addBase(map)
+      setLoaded(true)
     })
-    return () => map.remove()
+    // Click a street to see its numbers (brief §10.3).
+    map.on('click', 'streets-hit', (e) => {
+      const seen = new Set<string>()
+      const edges = (e.features ?? [])
+        .map((f) => f.properties)
+        .filter((p) => !seen.has(p.edge_id) && seen.add(p.edge_id))
+      if (!edges.length) return
+      popupRef.current?.remove()
+      popupRef.current = new Popup({ maxWidth: '280px' })
+        .setLngLat(e.lngLat)
+        .setDOMContent(streetPopup(edges, scenarioRef.current))
+        .addTo(map)
+    })
+    map.on('mouseenter', 'streets-hit', () => (map.getCanvas().style.cursor = 'pointer'))
+    map.on('mouseleave', 'streets-hit', () => (map.getCanvas().style.cursor = ''))
+    mapRef.current = map
+    return () => {
+      map.remove()
+      mapRef.current = null
+    }
   }, [])
+
+  // Street data once both the map and the data are ready.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !loaded || !streets) return
+    ;(map.getSource('streets') as GeoJSONSource).setData(flatten(streets))
+  }, [loaded, streets])
+
+  // Restyle for the selected scenario; the barrier and its label show only
+  // where the street is actually closed.
+  useEffect(() => {
+    scenarioRef.current = scenario
+    // An open popup shows the previous scenario's numbers.
+    popupRef.current?.remove()
+    const map = mapRef.current
+    if (!map || !loaded || !streets) return
+    map.setPaintProperty('streets', 'line-color', colorBy(scenario, maxChange(streets, scenario)))
+    map.setPaintProperty('streets', 'line-width', widthBy(scenario))
+    const closedHere: FilterSpecification = ['==', ['get', `closed${scenario}`], true]
+    map.setFilter('streets', ['!', closedHere])
+    map.setFilter('streets-closed', closedHere)
+    map.setFilter('streets-closed-casing', closedHere)
+
+    const closed = streets.find((f) => f.properties.closed_in.includes(scenario))
+    if (!closed) return
+    const points = closed.geometry.coordinates
+    const label = document.createElement('div')
+    label.className = 'closure-label'
+    label.textContent = `Затворено · ${closed.properties.name ?? closed.properties.edge_id}`
+    const marker = new Marker({ element: label, anchor: 'bottom', offset: [0, -10] })
+      .setLngLat(points[Math.floor(points.length / 2)])
+      .addTo(map)
+    return () => {
+      marker.remove()
+    }
+  }, [loaded, streets, scenario])
 
   return <div ref={container} className="map" />
 }
