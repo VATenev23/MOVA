@@ -5,8 +5,10 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Response, status
 
 from .db import database_ok
+from .internal import router as internal_router
 
 app = FastAPI(title="MOVA API", version="0.0.1")
+app.include_router(internal_router)
 
 
 @app.get("/api/health")

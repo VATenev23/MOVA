@@ -101,10 +101,30 @@ class Experiment(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class Worker(Base):
+    """A machine allowed to run jobs (brief §12.2). It proves who it is with a bearer token.
+
+    Only the token's SHA-256 is stored: a database dump doesn't let anyone act
+    as a worker. `python -m mova_api.workers add <name>` prints the token once.
+    """
+
+    __tablename__ = "workers"
+
+    id: Mapped[UUID] = _id()
+    name: Mapped[str] = mapped_column(String(64), unique=True)  # e.g. "valeri-laptop"
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    engine_version: Mapped[str | None] = mapped_column(Text)  # reported at claim, e.g. "Eclipse SUMO sumo 1.28.0"
+    created_at: Mapped[datetime] = _created_at()
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class Job(Base):
     """One simulation run (brief §12.1), claimed by a worker under a lease (§12.3).
 
-    The lease fields are a first draft for Valeri's job queue (#16).
+    A claim gives the job a new attempt_id and a random lease token (stored
+    as its SHA-256). Heartbeat, complete and fail must present both while the
+    lease is still valid, so a late answer from an old attempt changes nothing.
     """
 
     __tablename__ = "jobs"
@@ -123,12 +143,16 @@ class Job(Base):
     status: Mapped[str] = mapped_column(String(16), server_default="queued")
     attempts: Mapped[int] = mapped_column(Integer, server_default="0")
     max_attempts: Mapped[int] = mapped_column(Integer, server_default="3")
-    attempt_id: Mapped[UUID | None] = mapped_column()
-    lease_token: Mapped[str | None] = mapped_column(Text)
+    attempt_id: Mapped[UUID | None] = mapped_column(unique=True)
+    lease_token_hash: Mapped[str | None] = mapped_column(String(64))
     lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    worker_id: Mapped[str | None] = mapped_column(Text)
+    worker_id: Mapped[UUID | None] = mapped_column(ForeignKey("workers.id"))
     result: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # comparison-contract fragment
     error_code: Mapped[str | None] = mapped_column(Text)
+    error_message: Mapped[str | None] = mapped_column(Text)
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = _created_at()
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
