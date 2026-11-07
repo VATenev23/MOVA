@@ -16,7 +16,21 @@ Python · FastAPI · PostgreSQL · [SUMO](https://eclipse.dev/sumo/) · React ·
 
 ## Стартиране
 
-Инструкциите ще бъдат добавени, след като бъдат проверени на чиста среда.
+Нужни са Python 3.12+ и SUMO 1.28. Командите са за Windows PowerShell от главната папка на проекта.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -e "packages/simulation[dev]" eclipse-sumo==1.28.0
+$env:REQUIRE_SUMO = "1"
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m simulation.stage0
+```
+
+- **SUMO** се инсталира с `eclipse-sumo` в средата и кодът го намира сам. Може и с [инсталатора за Windows](https://eclipse.dev/sumo/docs/Downloads.html), като тогава `SUMO_HOME` трябва да сочи към папката на SUMO.
+- **`REQUIRE_SUMO=1`** кара тестовете със SUMO да се провалят, ако SUMO липсва. Без него те се отбелязват като `skipped` и изходът изглежда като успех, а реалната симулация не е проверена.
+- **Папка с кирилица** в пътя (напр. `Джон Атанасов 26-27`) работи. Възможно е SUMO да покаже предупреждението „SUMO_HOME is not set properly, disabling XML validation“. То е безобидно: изключва се само проверката на XML схемите.
+
+`simulation.stage0` пуска едни и същи пътувания върху малка изкуствена мрежа — базов вариант (A) и със затворена улица (B) — и записва резултатите в `runs/stage0/<време>/`, заедно с копие на входните файлове. Това проверява софтуера, а не трафика на Бургас.
 
 ## Лиценз
 

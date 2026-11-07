@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "try-the-city-simulation"
+version = "0.0.1"
+description = "SUMO pipeline, trip accounting and metrics for Изпробвай града"
+requires-python = ">=3.12"
+license = "GPL-3.0-only"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
