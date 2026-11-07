@@ -98,6 +98,35 @@ SUMO's coordinates are metric, so they need the network projection (`net.convert
 3. **Time intervals.** Whole window only in v1, intervals (the brief's timeline) later?
 4. **Python side.** Generate Pydantic models from this schema, or write the models by hand and test them against the example?
 
+## Variants (draft v1, for agreement)
+
+[`variants.schema.json`](variants.schema.json) describes the result of one "Find variants" search: every candidate, why some were never run or never recommended, every run, the verdicts and up to three finalists. The rules behind it are in [decision 0003](../../docs/decisions/0003-find-variants.md). The search writes it as `variants.json` (`python -m simulation.find_variants`). Later, `GET /api/experiments/{id}/variants` would return the same shape.
+
+[`examples/variants.meden-rudnik.json`](examples/variants.meden-rudnik.json) is a real search on Meden Rudnik: 9 candidates, 45 simulations, working model.
+
+What the web app can show from it:
+
+- **Form / progress (#28):** `candidates` (with Bulgarian labels and `changes_routes`) and `rejected_before_running` with the reason. `traffic_levels` gives the trip counts.
+- **Finalist cards (#29):**
+  - `finalists`, each with:
+    - its `labels`;
+    - `mean_change_s` and `worst_group_change_s` against B (with `worst_group`);
+    - `faster_in_runs` of `compared_runs`;
+    - `confirmed` / `rerun_failures`.
+  - When `faster_in_runs < compared_runs`, say that the gain is within seed-to-seed variation.
+  - When a finalist has an item with `changes_routes: false`, show the note from `limits`.
+- **Why not the others:** `stage1` gives every candidate's verdict: `why_invalid` (never recommended), `dominated_by` ("B" means doing nothing is at least as good), or finalist.
+- **Out of range:** `out_of_range` lists traffic levels where B itself failed. Show them as "outside the model's working range", not as a failure of the candidates.
+
+### Rules the schema can't check
+
+The search refuses to write a file that breaks these (`find_variants.variant_problems`):
+
+- `valid` is true exactly when `why_invalid` is empty, and an invalid candidate has no scores.
+- Every finalist was valid and not dominated in stage 1.
+- A finalist marked `confirmed` is valid after the reruns.
+- Every run belongs to A, B or a listed candidate.
+
 ## Endpoints the web app needs first (week 2)
 
 From brief §13.2. Week 2 builds these in this order:
