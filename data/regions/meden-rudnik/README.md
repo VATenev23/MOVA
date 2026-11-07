@@ -51,12 +51,13 @@ The first run downloads the OSM extract (`osm_extract` in `region.json`, ~4 MB, 
 
 ### The network
 
-The import keeps roads from `residential` up to `primary`, inside the study area. That gives 190 edges, 10 named streets and 1 traffic light (on бул. Коджакафалията). Traffic enters and leaves at about 20 dead ends on the edge of the area.
+The import keeps roads from `residential` up to `primary`, inside the study area. That gives 190 edges, 10 named streets and 2 traffic lights: бул. Коджакафалията × Апостол Войвода / Тракиец, and бул. Коджакафалията × Петрова нива (added by a fix, below). Traffic enters and leaves at about 20 dead ends on the edge of the area.
 
-OSM has more traffic signals around Петрова нива than SUMO kept: `--tls.guess-signals` and `--tls.discard-simple` merged or dropped some. Checking them on site is still open.
+OSM has more traffic signals than SUMO keeps: `--tls.discard-simple` drops pedestrian-only signals, which is what we want, but it also dropped the junction light at бул. Коджакафалията × Петрова нива. That one is added back by a fix. Checking the lights on site is still open.
 
 Fixes so far, with the reason for each in `network-fixes.json`:
 
+- The traffic light at бул. Коджакафалията × Петрова нива (OSM node 12785166858) is added back. The real timing is unknown, so it is **actuated**: each phase gets 5–50 s of green depending on the cars waiting. With netconvert's default fixed-time program instead, the baseline no longer finished (mean 308 s, 3 trips unfinished).
 - Two OSM ways that duplicate the end of Георги Попаянов are removed. They made parallel 0–6 m edges next to the Петрова нива junction.
 - About 20 m of Георги Попаянов between Петрова нива and the 4-lane section get 2 lanes per direction instead of 1. This is an assumption: the way has no `lanes` tag.
 
@@ -88,18 +89,20 @@ Above 0.1 the baseline already jams. Cars on side streets wait too long to turn 
 
 ### First result (working model, not measured traffic)
 
-Run on 3 Nov 2026 with SUMO 1.28.0 and 901 trips. Both scenarios pass the quality check, and every trip arrives.
+Run on 7 Nov 2026 with SUMO 1.28.0 and 901 trips, with the traffic light at Коджакафалията × Петрова нива. Both scenarios pass the quality check, and every trip arrives.
 
 | | A | B (Петрова нива closed) | Change |
 |---|---|---|---|
-| Mean trip time | 145.2 s | 158.7 s | +13.5 s |
-| P90 trip time | 216.5 s | 254.0 s | +37.5 s |
+| Mean trip time | 142.9 s | 161.6 s | +18.6 s |
+| P90 trip time | 193.2 s | 256.0 s | +62.8 s |
 
 The change is not the same for everyone:
 
-- From бул. Коджакафалията S to Георги Попаянов N (288 trips, the ones that used Петрова нива): mean +61 s.
-- From the south and west side streets toward Георги Попаянов N: mean about +51 s.
-- Northbound Георги Попаянов through traffic (100 trips): mean −74 s, because it no longer gives way to Петрова нива.
+- From бул. Коджакафалията S to Георги Попаянов N (288 trips, the ones that used Петрова нива): mean +51 s.
+- From the south and west side streets toward Георги Попаянов N: mean +44 to +52 s.
+- Northbound Георги Попаянов through traffic (100 trips): mean −29 s, because it no longer gives way to Петрова нива.
+
+Before the light was added (3 Nov), the closure cost +13.5 s mean and +37.5 s P90. The light makes A a little faster and B slower: with it, the Петрова нива traffic also waits at the boulevard.
 
 **Run time:** about 2 s for the network and demand, and about 1.5–1.7 s per scenario (real time, on Valeri's PC). Running the same inputs again gives the same comparison.
 
@@ -125,6 +128,6 @@ The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes th
 - [ ] A safe place to film the Петрова нива / Георги Попаянов junction.
 - [ ] Who gives way at Петрова нива / Георги Попаянов (the model: Георги Попаянов from the south yields), and whether there is a traffic light.
 - [ ] Георги Попаянов has 2 lanes per direction between Петрова нива and the 4-lane section (fix in `network-fixes.json`).
-- [ ] Which traffic lights exist around Петрова нива and бул. Коджакафалията (OSM tags more than SUMO kept).
+- [ ] Which traffic lights exist around Петрова нива and бул. Коджакафалията (OSM tags more than SUMO kept). Especially: is бул. Коджакафалията × Петрова нива a light, and what are its phases (the model guesses with an actuated light)?
 
 _Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)._
