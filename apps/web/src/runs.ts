@@ -81,7 +81,8 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     response = await fetch(path, {
       credentials: 'same-origin',
       ...init,
-      headers: init.method === 'POST'
+      // Anything that changes data must echo the CSRF token (auth.ts).
+      headers: init.method && init.method !== 'GET'
         ? { 'Content-Type': 'application/json', [CSRF_HEADER]: csrfToken() }
         : undefined,
     })
@@ -90,6 +91,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   if (response.status === 401) throw new RunError('Сесията изтече. Влез отново.')
   if (!response.ok) throw new RunError(await reason(response))
+  if (response.status === 204) return null as T
   return (await response.json()) as T
 }
 
@@ -128,4 +130,30 @@ export async function startRun(region: string, codes: string[]): Promise<Experim
 
 export async function fetchComparison(id: string): Promise<ComparisonData> {
   return checkedComparison(await call<unknown>(`/api/experiments/${id}/comparison`))
+}
+
+// --- read-only share links (brief §10.5) ---
+
+export type ShareLink = { token: string; path: string; expires_at: string }
+
+export type SharedExperiment = {
+  scenario_name: string
+  region: string
+  interventions: string[]
+  finished_at: string | null
+  expires_at: string
+}
+
+export const shareRun = (id: string) => call<ShareLink>(`/api/experiments/${id}/share`, { method: 'POST' })
+
+// Every link to this run stops working at once.
+export const revokeShares = (id: string) =>
+  call<null>(`/api/experiments/${id}/share`, { method: 'DELETE' })
+
+// No login needed: the token in the address is the permission.
+export async function fetchShared(token: string): Promise<{ experiment: SharedExperiment; data: ComparisonData }> {
+  const { experiment, comparison } = await call<{ experiment: SharedExperiment; comparison: unknown }>(
+    `/api/shared/${encodeURIComponent(token)}`,
+  )
+  return { experiment, data: checkedComparison(comparison) }
 }
