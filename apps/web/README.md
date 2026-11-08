@@ -51,6 +51,33 @@ docker compose exec api python -m mova_api.users add planner@mova.test --role pl
 - **CSV:** един ред за всеки сценарий и група пътувания. Празна клетка значи „няма пристигнали“ (`null`), не 0. Файлът е UTF-8 и Excel чете кирилицата.
 - **Печат:** скрива картата и бутоните и печата числата на бял фон.
 
+## Тест на целия поток (Playwright)
+
+`e2e/main-flow.spec.ts` минава през главния поток като човек в браузъра:
+1. вход;
+2. избор на C4 и „Пусни“;
+3. изчакване A, B и C да станат „готово“;
+4. проверка, че е показано сравнението от базата;
+5. линк само за четене, отворен без вход;
+6. „Спри линковете“ и проверка, че линкът вече не работи.
+
+Отделен тест проверява, че грешна парола е отказана.
+
+Тестът не пуска сървъри сам. Трябват ти пуснати:
+- сайтът (`npm run dev`);
+- API-то с регистриран район;
+- **поне един работник**, защото пусканията са истински SUMO.
+
+Акаунтът идва от променливи на средата, никога от файл в Git:
+
+```powershell
+$env:E2E_EMAIL = "e2e@mova.test"
+$env:E2E_PASSWORD = "..."          # акаунт, направен с python -m mova_api.users add
+npm run e2e                        # с инсталирания Edge; за Chrome: $env:MOVA_E2E_BROWSER = "chrome"
+```
+
+Без `E2E_EMAIL` и `E2E_PASSWORD` тестовете се пропускат. Ако нещо падне, записът (trace) и снимката са в `e2e-results/`, а отчетът е в `e2e-report/`.
+
 ## Откъде са данните
 
 Докато нямаш свое пускане, сайтът чете `data/regions/meden-rudnik/fixtures/comparison.v1.json`. Това е истинско пускане на SUMO върху мрежата на Меден рудник, във формата от [`packages/contracts/comparison.schema.json`](../../packages/contracts/comparison.schema.json). Файлът е на симулационната част (папка `data/`), затова сайтът не държи свое копие. Как се прави наново: [`data/regions/meden-rudnik/fixtures/README.md`](../../data/regions/meden-rudnik/fixtures/README.md).
