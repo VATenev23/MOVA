@@ -6,7 +6,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import type { StreetFeature } from './comparison'
 import { MEDEN_RUDNIK, bboxPolygon } from './region'
 import type { ScenarioKey } from './scenarios'
-import { MAP_COLORS, maxChange } from './streetColors'
+import { BASEMAP_COLORS, MAP_COLORS, maxChange } from './streetColors'
 
 // MapLibre finds its worker file next to its own script, but Vite bundles that
 // script elsewhere. Point it at the worker file explicitly (dev and build).
@@ -82,6 +82,27 @@ function decorRings() {
       },
     })),
   }
+}
+
+// Repaint the basemap's own layers (OpenMapTiles layer ids) in night blue.
+// A layer missing from a future style version is simply skipped.
+function tintBasemap(map: MapLibreMap) {
+  const c = BASEMAP_COLORS
+  const paint = (ids: string[], property: Parameters<MapLibreMap['setPaintProperty']>[1], value: string) => {
+    for (const id of ids) if (map.getLayer(id)) map.setPaintProperty(id, property, value)
+  }
+  paint(['background'], 'background-color', c.land)
+  paint(['landuse_residential', 'landcover_ice_shelf', 'landcover_glacier'], 'fill-color', c.residential)
+  paint(['landcover_wood', 'landuse_park'], 'fill-color', c.park)
+  paint(['water'], 'fill-color', c.water)
+  paint(['waterway'], 'line-color', c.water)
+  paint(['building'], 'fill-color', c.building)
+  paint(['highway_path', 'highway_minor', 'highway_motorway_subtle', 'road_pier'], 'line-color', c.road)
+  paint(['highway_major_inner', 'highway_major_subtle', 'highway_motorway_inner'], 'line-color', c.majorRoad)
+  paint(['highway_major_casing', 'highway_motorway_casing'], 'line-color', c.roadCasing)
+  const labels = map.getStyle().layers.filter((l) => l.type === 'symbol' && l.paint && 'text-color' in l.paint)
+  paint(labels.map((l) => l.id), 'text-color', c.label)
+  paint(labels.map((l) => l.id), 'text-halo-color', c.land)
 }
 
 function addBase(map: MapLibreMap) {
@@ -227,6 +248,7 @@ export default function MapView({ streets, scenario }: Props) {
     })
     map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right')
     map.on('load', () => {
+      tintBasemap(map)
       addBase(map)
       setLoaded(true)
     })

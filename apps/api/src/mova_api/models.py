@@ -139,6 +139,23 @@ class Experiment(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class ShareLink(Base):
+    """A read-only link to one finished experiment (brief §10.5). Anyone with the
+    link sees the comparison without logging in, so only the token's SHA-256 is
+    stored, and the link expires or can be revoked.
+    """
+
+    __tablename__ = "share_links"
+
+    id: Mapped[UUID] = _id()
+    experiment_id: Mapped[UUID] = mapped_column(ForeignKey("experiments.id", ondelete="CASCADE"))
+    created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = _created_at()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class Worker(Base):
     """A machine allowed to run jobs (brief §12.2). It proves who it is with a bearer token.
 
