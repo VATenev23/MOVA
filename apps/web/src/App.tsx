@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ROLE_LABELS, type User } from './auth'
 import Clock from './Clock'
 import { ALL_GROUPS, changeOf, DATA_LEVEL_LABELS, DATA_LEVEL_NOTES, loadComparison, type ComparisonData } from './comparison'
+import DataPanel from './DataPanel'
 import Legend from './Legend'
 import MapView from './MapView'
 import Panel from './Panel'
@@ -152,6 +153,7 @@ export default function App({ viewer }: Props) {
           maxChange={streets ? maxChange(streets, scenario) : 0}
           hasStreetData={!!streets?.some((f) => f.properties.scenarios[scenario])}
         />
+        {data && <DataPanel data={data} />}
       </aside>
 
       <aside className="column column-right" aria-label={`Показатели за сценарий ${scenario}`}>
