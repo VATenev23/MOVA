@@ -41,8 +41,10 @@ test('log in → pick an intervention → run → compare → share read-only �
   // The comparison from the database: C, judged against the closure B.
   await expect(page.locator('.source-note')).toContainText('C: C4')
   await expect(page.getByRole('button', { name: /C\s*Вариант/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.panel', { hasText: 'Средно време' })).toContainText('B')
-  await expect(page.locator('.panel', { hasText: 'Проверка за качество' })).toBeVisible()
+  const panel = (title: string) =>
+    page.locator('.panel').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+  await expect(panel('Средно време')).toContainText('B')
+  await expect(panel('Проверка за качество')).toBeVisible()
 
   // Share it: a guest with no login sees the same run, read-only.
   await page.getByRole('button', { name: 'Създай линк само за четене' }).click()
