@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     session_hours: int = 12
     cookie_secure: bool = False
 
+    # Read-only share links (brief §10.5): how long a new link works.
+    share_days: int = 30
+
     # Job inputs and uploaded results (storage.py). Relative to where the API runs.
     storage_dir: str = "storage"
     max_artifact_bytes: int = 50 * 1024 * 1024

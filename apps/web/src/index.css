@@ -20,7 +20,7 @@
 
   --slower: #ffa940; /* more cars, longer times */
   --faster: #22d3ee; /* fewer cars, shorter times */
-  --no-data: #262c36;
+  --no-data: #4d6286;
 
   --warn-bg: rgba(255, 169, 64, 0.12);
   --warn-ink: #ffc580;

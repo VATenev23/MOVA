@@ -5,13 +5,27 @@ import type { ScenarioKey } from './scenarios'
 // variables, so they live here as plain values (same as index.css).
 export const MAP_COLORS = {
   area: '#eef4ff',
-  building: '#1a1f27',
+  building: '#2b3e5e',
   volume: '#dfe6f2', // scenario A: how many cars, no change to show
   more: '#ffa940', // more cars than in A
   same: '#4a5262',
   fewer: '#22d3ee', // fewer cars than in A
-  noData: '#262c36',
+  noData: '#4d6286', // streets with no car, lighter than the land so they stay visible
   closure: '#ff4d5e', // red dashes on a white casing, like a road barrier
+}
+
+// "Night blue" over the OpenFreeMap dark style: its near-black hid the
+// streets and blocks, so land, roads and labels get lighter blues.
+export const BASEMAP_COLORS = {
+  land: '#17233a',
+  residential: '#1a2740',
+  park: '#1b2c3c',
+  water: '#0f1a2c',
+  building: '#22324d', // flat footprints, under the 3D buildings
+  road: '#3d5376',
+  majorRoad: '#50689a',
+  roadCasing: '#2c3d58',
+  label: '#9fb1cf',
 }
 
 // Largest change in cars on any street, so the colour scale fits the data.
