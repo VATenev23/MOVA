@@ -894,3 +894,88 @@
   margin: 0;
   color: var(--ink-soft);
 }
+
+/* Share and export (SharePanel) */
+.share-button {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.share-button:hover:not(:disabled) { background: #ffffff; }
+.share-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.share-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.share-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(5, 7, 10, 0.9);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.share-actions button {
+  flex: 1 1 auto;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.share-actions button:hover:not(:disabled) { border-color: var(--accent); }
+.share-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-actions button:disabled,
+.share-button:disabled { opacity: 0.6; cursor: wait; }
+
+.panel-body .share-note {
+  margin: 8px 0 0;
+  color: var(--ink-faint);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+a.account-out { text-decoration: none; }
+
+/* Print (brief §10.5): the numbers on white paper, without the map and the controls. */
+@media print {
+  :root { color-scheme: light; }
+  body, .app { background: #ffffff !important; color: #000000; }
+  .map, .maplibregl-ctrl, .run, .share, .tab:not([aria-pressed='true']) { display: none !important; }
+  .app, .column { position: static !important; display: block !important; height: auto !important; overflow: visible !important; }
+  .app::after, .topbar::after, .clock { display: none !important; }
+  .column { width: auto !important; max-width: none !important; max-height: none !important; }
+  .topbar { position: static !important; background: none !important; }
+  .topbar *, .data-level { color: #000000 !important; }
+  .panel { break-inside: avoid; background: #ffffff !important; border-color: #999999 !important; box-shadow: none !important; color: #000000; }
+  .panel *, .source-note { color: #000000 !important; }
+}

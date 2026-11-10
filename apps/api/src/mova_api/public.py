@@ -9,6 +9,9 @@
     GET  /api/experiments                      -> the user's latest experiments
     GET  /api/experiments/{id}                 -> status and each job's progress (poll this)
     GET  /api/experiments/{id}/comparison      -> the comparison document, once every job succeeded
+    POST   /api/experiments/{id}/share         -> 201 {token, path, expires_at}: a read-only link
+    DELETE /api/experiments/{id}/share         -> 204, every link to it stops working
+    GET  /api/shared/{token}                   -> no login: that one comparison, read-only
 
 POST needs the X-CSRF-Token header (auth.py). Starting an experiment only
 writes rows: workers do the running (brief §13.2). A user sees only their
@@ -18,7 +21,9 @@ own scenarios and experiments; an admin sees all. Someone else's id answers
 
 from __future__ import annotations
 
+import hashlib
 import json
+import secrets
 from datetime import datetime
 from typing import Annotated, Any
 from uuid import UUID
@@ -31,9 +36,12 @@ from sqlalchemy.orm import Session
 
 from . import comparison, regions, storage
 from .auth import ChangingUserDep, CurrentUser, UserDep
+from .config import get_settings
 from .db import get_session
 
 router = APIRouter(prefix="/api", tags=["web app"])
+# The one place without a login: a share link's token is its own permission.
+shared_router = APIRouter(prefix="/api", tags=["shared"])
 SessionDep = Annotated[Session, Depends(get_session)]
 
 NOT_FOUND = "няма такъв запис"
@@ -163,6 +171,10 @@ def _codes(interventions: list[dict]) -> list[str]:
     return [i["id"] + (i.get("variant") or "") for i in interventions]
 
 
+def _sha256(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 def _may_see(user: CurrentUser, owner_id: UUID) -> bool:
     return user.role == "admin" or owner_id == user.id
 
@@ -251,19 +263,95 @@ def get_comparison(experiment_id: UUID, user: UserDep, db: SessionDep, response:
                   "message": "сравнението още не е готово" if experiment.status in ("queued", "running")
                   else "някое от пусканията не завърши успешно, затова няма сравнение"}
         raise HTTPException(status.HTTP_409_CONFLICT, detail)
+    response.headers["Cache-Control"] = "private, max-age=3600"  # a finished comparison never changes
+    return _comparison_document(db, experiment_id, experiment.region)
+
+
+def _comparison_document(db: Session, experiment_id: UUID, region_slug: str) -> dict[str, Any]:
+    """The comparison of a succeeded experiment, checked against the contract's rules."""
     row = db.execute(text("SELECT finished_at FROM experiments WHERE id = :e"), {"e": experiment_id}).one()
     results = dict(db.execute(text("SELECT scenario_key, result FROM jobs WHERE experiment_id = :e"),
                               {"e": experiment_id}).all())
-    region = _region(db, experiment.region)
+    region = _region(db, region_slug)
     try:
-        document = comparison.build(experiment_id=str(experiment_id), finished_at=row.finished_at,
-                                    region=region, results=results)
+        return comparison.build(experiment_id=str(experiment_id), finished_at=row.finished_at,
+                                region=region, results=results)
     except comparison.ComparisonProblem as error:
         # Never show numbers that break the contract's rules (AGENTS.md, data honesty).
         raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
                             {"message": "резултатите не могат да се сравнят честно", "problems": error.problems})
-    response.headers["Cache-Control"] = "private, max-age=3600"  # a finished comparison never changes
-    return document
+
+
+# --- read-only share links (brief §10.5) ---
+
+class ShareOut(BaseModel):
+    token: str  # shown once: only its SHA-256 is stored
+    path: str  # where the web app shows it, e.g. "/shared/<token>"
+    expires_at: datetime
+
+
+class SharedExperiment(BaseModel):
+    scenario_name: str
+    region: str
+    interventions: list[str]
+    finished_at: datetime | None
+    expires_at: datetime
+
+
+class SharedOut(BaseModel):
+    experiment: SharedExperiment
+    comparison: dict[str, Any]
+
+
+@router.post("/experiments/{experiment_id}/share", response_model=ShareOut,
+             status_code=status.HTTP_201_CREATED,
+             responses={409: {"description": "Only a finished, successful experiment can be shared."}})
+def share_experiment(experiment_id: UUID, user: ChangingUserDep, db: SessionDep):
+    """A new read-only link. Anyone who has it sees this one comparison, without logging in."""
+    experiment = _experiment(db, experiment_id, user)
+    if experiment.status != "succeeded":
+        raise HTTPException(status.HTTP_409_CONFLICT, "може да се сподели само завършено успешно пускане")
+    token = secrets.token_urlsafe(24)
+    expires_at = db.execute(text("""
+        INSERT INTO share_links (experiment_id, created_by, token_hash, expires_at)
+        VALUES (:e, :u, :h, now() + make_interval(days => :d)) RETURNING expires_at
+    """), {"e": experiment_id, "u": user.id, "h": _sha256(token), "d": get_settings().share_days}).scalar_one()
+    db.commit()
+    return ShareOut(token=token, path=f"/shared/{token}", expires_at=expires_at)
+
+
+@router.delete("/experiments/{experiment_id}/share", status_code=status.HTTP_204_NO_CONTENT)
+def revoke_shares(experiment_id: UUID, user: ChangingUserDep, db: SessionDep):
+    """Stop every link to this experiment at once."""
+    _experiment(db, experiment_id, user)
+    db.execute(text("UPDATE share_links SET revoked_at = now() WHERE experiment_id = :e AND revoked_at IS NULL"),
+               {"e": experiment_id})
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@shared_router.get("/shared/{token}", response_model=SharedOut)
+def shared_comparison(token: str, db: SessionDep, response: Response):
+    """No login: the token is the permission. Unknown, expired and revoked links all answer 404."""
+    row = db.execute(text("""
+        SELECT e.id, e.status, e.finished_at, l.expires_at, s.name, s.interventions, r.slug
+        FROM share_links l
+        JOIN experiments e ON e.id = l.experiment_id
+        JOIN scenarios s ON s.id = e.scenario_id
+        JOIN regions r ON r.id = s.region_id
+        WHERE l.token_hash = :h AND l.revoked_at IS NULL AND l.expires_at > now()
+    """), {"h": _sha256(token)}).one_or_none()
+    if row is None or row.status != "succeeded":
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "линкът не съществува, изтекъл е или е спрян")
+    document = _comparison_document(db, row.id, row.slug)
+    response.headers["Cache-Control"] = "no-store"  # a revoked link must stop working at once
+    response.headers["Referrer-Policy"] = "no-referrer"  # don't leak the token to linked sites
+    return SharedOut(
+        experiment=SharedExperiment(scenario_name=row.name, region=row.slug,
+                                    interventions=_codes(row.interventions),
+                                    finished_at=row.finished_at, expires_at=row.expires_at),
+        comparison=document,
+    )
 
 
 def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> ExperimentOut:

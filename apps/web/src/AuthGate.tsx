@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import App from './App'
+import { useEffect, useMemo, useState } from 'react'
+import App, { type Viewer } from './App'
 import { AuthError, fetchMe, logOut, type User } from './auth'
 import LoginScreen from './LoginScreen'
 
@@ -8,9 +8,21 @@ type Auth =
   | { status: 'out'; message?: string }
   | { status: 'in'; user: User }
 
-// The whole site needs a login (brief §14). On load it asks the API whether
-// the browser still has a live session, so a reload doesn't log you out.
+// /shared/<token>: a read-only link (brief §10.5). The token is the permission, so no login.
+function sharedToken(): string | null {
+  const match = window.location.pathname.match(/^\/shared\/([A-Za-z0-9_-]+)\/?$/)
+  return match ? match[1] : null
+}
+
 export default function AuthGate() {
+  const token = sharedToken()
+  if (token) return <App viewer={{ kind: 'guest', token }} />
+  return <LoggedIn />
+}
+
+// Everything else needs a login (brief §14). On load it asks the API whether
+// the browser still has a live session, so a reload doesn't log you out.
+function LoggedIn() {
   const [auth, setAuth] = useState<Auth>({ status: 'checking' })
 
   useEffect(() => {
@@ -23,14 +35,22 @@ export default function AuthGate() {
     }
   }, [])
 
-  async function handleLogOut() {
-    try {
-      await logOut()
-      setAuth({ status: 'out' })
-    } catch (error) {
-      setAuth({ status: 'out', message: error instanceof AuthError ? error.message : undefined })
-    }
-  }
+  const user = auth.status === 'in' ? auth.user : null
+  // One object per login, so the app doesn't reload its results on every render.
+  const viewer = useMemo<Viewer | null>(
+    () =>
+      user && {
+        kind: 'user',
+        user,
+        onLogOut: () =>
+          logOut()
+            .then(() => setAuth({ status: 'out' }))
+            .catch((error) =>
+              setAuth({ status: 'out', message: error instanceof AuthError ? error.message : undefined }),
+            ),
+      },
+    [user],
+  )
 
   if (auth.status === 'checking') {
     return (
@@ -39,8 +59,13 @@ export default function AuthGate() {
       </main>
     )
   }
-  if (auth.status === 'out') {
-    return <LoginScreen message={auth.message} onLoggedIn={(user) => setAuth({ status: 'in', user })} />
+  if (!viewer) {
+    return (
+      <LoginScreen
+        message={auth.status === 'out' ? auth.message : undefined}
+        onLoggedIn={(user) => setAuth({ status: 'in', user })}
+      />
+    )
   }
-  return <App user={auth.user} onLogOut={handleLogOut} />
+  return <App viewer={viewer} />
 }

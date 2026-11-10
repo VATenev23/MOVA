@@ -12,8 +12,9 @@ import { maxChange } from './streetColors'
 import TripAccounting from './TripAccounting'
 import { MEDEN_RUDNIK } from './region'
 import RunPanel from './RunPanel'
-import { fetchComparison, listExperiments, type Experiment } from './runs'
+import { fetchComparison, fetchShared, listExperiments, type Experiment, type SharedExperiment } from './runs'
 import type { ScenarioKey } from './scenarios'
+import SharePanel from './SharePanel'
 import './App.css'
 
 // A real Meden Rudnik run in the agreed contract, shown until the user has a
@@ -21,8 +22,15 @@ import './App.css'
 // see data/regions/meden-rudnik/fixtures/.
 import COMPARISON_URL from '../../../data/regions/meden-rudnik/fixtures/comparison.v1.json?url'
 
-// Where the numbers on screen come from: the committed example file, or a run in the database.
-type Source = { kind: 'file' } | { kind: 'run'; experiment: Experiment }
+// Where the numbers on screen come from: the committed example file, a run in
+// the database, or a run someone shared through a read-only link.
+type Source =
+  | { kind: 'file' }
+  | { kind: 'run'; experiment: Experiment }
+  | { kind: 'shared'; experiment: SharedExperiment }
+
+// Who is looking: a logged-in user, or a guest with a share link (read-only, no login).
+export type Viewer = { kind: 'user'; user: User; onLogOut: () => void } | { kind: 'guest'; token: string }
 
 type Load =
   | { status: 'loading' }
@@ -31,8 +39,12 @@ type Load =
 
 const REGION = 'meden-rudnik'
 
-// The user's latest finished run, or the example file when there is none yet.
-async function initialResults(): Promise<{ data: ComparisonData; source: Source }> {
+// A guest gets the shared run; a user their latest finished run, or the example file when there is none yet.
+async function initialResults(viewer: Viewer): Promise<{ data: ComparisonData; source: Source }> {
+  if (viewer.kind === 'guest') {
+    const { experiment, data } = await fetchShared(viewer.token)
+    return { data, source: { kind: 'shared', experiment } }
+  }
   try {
     const latest = (await listExperiments()).find((e) => e.status === 'succeeded')
     if (latest) return { data: await fetchComparison(latest.id), source: { kind: 'run', experiment: latest } }
@@ -43,17 +55,16 @@ async function initialResults(): Promise<{ data: ComparisonData; source: Source 
 }
 
 type Props = {
-  user: User
-  onLogOut: () => void
+  viewer: Viewer
 }
 
-export default function App({ user, onLogOut }: Props) {
+export default function App({ viewer }: Props) {
   const [scenario, setScenario] = useState<ScenarioKey>('B')
   const [load, setLoad] = useState<Load>({ status: 'loading' })
 
   useEffect(() => {
     let cancelled = false
-    initialResults()
+    initialResults(viewer)
       .then(({ data, source }) => {
         if (cancelled) return
         setLoad({ status: 'ready', data, source })
@@ -63,7 +74,7 @@ export default function App({ user, onLogOut }: Props) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [viewer])
 
   // A run finished: show its comparison, and C if it has one.
   const showRun = useCallback((experiment: Experiment) => {
@@ -109,13 +120,23 @@ export default function App({ user, onLogOut }: Props) {
             {data ? DATA_LEVEL_LABELS[data.data_level] : 'Още няма резултати'}
           </span>
           <Clock />
-          <div className="account">
-            <span className="account-who" title={user.email}>
-              <span className="account-email">{user.email}</span>
-              <span className="account-role">{ROLE_LABELS[user.role]}</span>
-            </span>
-            <button type="button" className="account-out" onClick={onLogOut}>Изход</button>
-          </div>
+          {viewer.kind === 'user' ? (
+            <div className="account">
+              <span className="account-who" title={viewer.user.email}>
+                <span className="account-email">{viewer.user.email}</span>
+                <span className="account-role">{ROLE_LABELS[viewer.user.role]}</span>
+              </span>
+              <button type="button" className="account-out" onClick={viewer.onLogOut}>Изход</button>
+            </div>
+          ) : (
+            <div className="account">
+              <span className="account-who">
+                <span className="account-email">Само за четене</span>
+                <span className="account-role">споделен резултат</span>
+              </span>
+              <a className="account-out" href="/">Вход</a>
+            </div>
+          )}
         </div>
       </header>
 
@@ -136,7 +157,7 @@ export default function App({ user, onLogOut }: Props) {
       </aside>
 
       <aside className="column column-right" aria-label={`Показатели за сценарий ${scenario}`}>
-        <RunPanel region={REGION} onSucceeded={showRun} />
+        {viewer.kind === 'user' && <RunPanel region={REGION} onSucceeded={showRun} />}
         {source && <SourceNote source={source} variant={result?.interventions} />}
         {load.status === 'loading' && <Panel title="Резултати"><p>Зареждам резултатите…</p></Panel>}
         {load.status === 'error' && (
@@ -165,6 +186,9 @@ export default function App({ user, onLogOut }: Props) {
             )}
           </>
         )}
+        {data && (
+          <SharePanel data={data} runId={source?.kind === 'run' ? source.experiment.id : undefined} />
+        )}
       </aside>
     </div>
   )
@@ -181,6 +205,19 @@ function SourceNote({ source, variant }: SourceNoteProps) {
     return (
       <p className="source-note">
         Показан е запазен пример (A и B от файл). Натисни „Пусни“ за изчисление от базата.
+      </p>
+    )
+  }
+  const short = { dateStyle: 'short', timeStyle: 'short' } as const
+  if (source.kind === 'shared') {
+    const { experiment } = source
+    return (
+      <p className="source-note">
+        Споделено пускане
+        {experiment.finished_at ? ` от ${new Date(experiment.finished_at).toLocaleString('bg-BG', short)}` : ''}
+        {experiment.interventions.length ? ` · C: ${experiment.interventions.join(' + ')}` : ''}
+        {' · само за четене, линкът важи до '}
+        {new Date(experiment.expires_at).toLocaleString('bg-BG', short)}
       </p>
     )
   }
