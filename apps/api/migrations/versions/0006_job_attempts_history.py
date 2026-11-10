@@ -4,8 +4,8 @@ Generated with alembic revision --autogenerate, then reviewed. One row per
 claim: which worker, when, and how it ended (succeeded, failed, or its lease
 ran out). jobs keeps only the current attempt.
 
-Revision ID: 0005
-Revises: 0004
+Revision ID: 0006
+Revises: 0005
 Create Date: 2026-11-06 10:11:38.163756
 """
 
@@ -13,8 +13,8 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision = '0005'
-down_revision = '0004'
+revision = '0006'
+down_revision = '0005'
 branch_labels = None
 depends_on = None
 
