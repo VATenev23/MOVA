@@ -22,7 +22,9 @@ services:
       retries: 30
 
   api:
-    build: ./apps/api
+    build:
+      context: .  # the API image also installs packages/simulation (apps/api/Dockerfile)
+      dockerfile: apps/api/Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://mova:${POSTGRES_PASSWORD:-mova-local-dev}@db:5432/mova
       STORAGE_DIR: /app/storage

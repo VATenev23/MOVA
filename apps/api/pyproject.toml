@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx2>=2.16"]  # httpx2: what starlette.testclient uses now
+dev = ["pytest>=8", "httpx2>=2.16", "jsonschema>=4.18"]  # httpx2: what starlette.testclient uses now
 
 [tool.setuptools.packages.find]
 where = ["src"]

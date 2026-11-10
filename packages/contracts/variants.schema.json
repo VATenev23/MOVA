@@ -117,11 +117,11 @@
           "seed": { "type": "integer" },
           "passed": { "type": "boolean" },
           "reasons": {
-            "description": "Quality reason codes (comparison.schema.json), or cuts_access / invalid_scenario when the run was refused.",
+            "description": "Quality reason codes (comparison.schema.json), or cuts_access / invalid_scenario when the run was refused, or run_failed when a worker reported any other failure (e.g. SUMO stopped).",
             "type": "array",
             "items": {
               "enum": ["unroutable", "missing_record", "unfinished", "teleports", "unexpected_record",
-                       "cuts_access", "invalid_scenario"]
+                       "cuts_access", "invalid_scenario", "run_failed"]
             }
           },
           "mean_time_s": { "type": ["number", "null"], "minimum": 0 }
