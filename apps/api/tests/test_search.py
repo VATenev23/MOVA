@@ -27,7 +27,7 @@ def search(client) -> dict:
     return response.json()
 
 
-def play(Session, outcome) -> list[dict]:
+def play(Session, outcome, report_level=True) -> list[dict]:
     """Claim and finish every job, stage 2 included. `outcome(name, level, seed)` says how each run went:
     a number of seconds to subtract from every trip time, "teleports", or "cuts_access"."""
     seen = []
@@ -41,6 +41,8 @@ def play(Session, outcome) -> list[dict]:
                 queue.fail(s, job.job_id, job.attempt_id, job.lease_token, "cuts_access", "cuts off 3 zones")
                 continue
             result = worker_result(job.params)
+            if report_level:  # what apps/worker reports since traffic levels (#65)
+                result["demand_level"] = found["level"]
             scenario = result["scenario"]
             if how == "teleports":
                 scenario["quality"] = {"passed": False, "teleports": 3, "reasons": [{"code": "teleports", "count": 3}]}
@@ -136,3 +138,13 @@ def test_the_result_waits_for_the_search_and_belongs_to_its_owner(db):
     # A comparison experiment has no variants.
     compare_id = start(client)["id"]
     assert client.get(f"/api/experiments/{compare_id}/variants").status_code == 409
+
+
+def test_a_worker_that_ignores_the_traffic_level_is_refused(db):
+    """An older worker runs the full trip file whatever the level says: its numbers must not be shown."""
+    client = logged_in()
+    experiment_id = search(client)["id"]
+    play(db, realistic, report_level=False)
+    response = client.get(f"/api/experiments/{experiment_id}/variants")
+    assert response.status_code == 500
+    assert "update the worker" in " ".join(response.json()["detail"]["problems"])

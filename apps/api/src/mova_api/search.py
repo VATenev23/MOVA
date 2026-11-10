@@ -256,10 +256,29 @@ def document(session: Session, experiment_id: UUID, region: Any) -> dict[str, An
         "limits": LIMITS,
         "wall_time_s": round((finished - row.created_at).total_seconds(), 1),
     }
-    problems = variant_problems(summary)
+    problems = _level_problems(jobs) + variant_problems(summary)
     if problems:
         raise SearchProblem(problems)
     return summary
+
+
+def _level_problems(jobs) -> list[str]:
+    """Every result must say it ran at the traffic level its job asked for.
+
+    A worker older than traffic levels ignores settings.demand_level and runs
+    the full trip file: its numbers would look valid but compare the wrong
+    traffic. Such a search is refused, never shown.
+    """
+    problems = []
+    for job in jobs:
+        if job.status != "succeeded":
+            continue
+        asked = job.params["search"]["level"]
+        ran = job.result.get("demand_level")
+        if ran is None or abs(ran - asked) > 1e-9:
+            problems.append(f"{job.params['search']['candidate']} at traffic {asked:g}: the worker reported "
+                            f"{'no traffic level' if ran is None else f'traffic {ran:g}'} (update the worker)")
+    return problems
 
 
 def finalist_results(session: Session, experiment_id: UUID, name: str) -> dict[str, dict]:

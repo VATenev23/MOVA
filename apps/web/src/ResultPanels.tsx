@@ -5,6 +5,7 @@ import {
   type GroupChange,
   type ScenarioResult,
 } from './comparison'
+import { groupLabel } from './groups'
 import Panel from './Panel'
 
 // The numbers that answer "what happened" first (brief §10.3), one panel each.
@@ -24,15 +25,6 @@ function signed(value: number, unit: string): string {
 function tone(value: number | null, higherIsWorse: boolean): string {
   if (value === null || Math.round(value) === 0) return ''
   return (value > 0) === higherIsWorse ? 'worse' : 'better'
-}
-
-// Group names come from the simulation ("inside->Георги Попаянов N"); only
-// their wording changes for the screen.
-function groupLabel(name: string): string {
-  return name
-    .replace('->', ' → ')
-    .replace(/\binside\b/, 'вътре в района')
-    .replace(/\bunnamed\b/g, 'улица без име')
 }
 
 // Ring showing the share of expected trips that arrived.
