@@ -1,0 +1,64 @@
+# The online version (week 4, brief §16): the site, the API and PostgreSQL on
+# one Linux server, behind Caddy with automatic HTTPS. Used on top of the
+# development file, so the API is built exactly as in development:
+#
+#   docker compose -f compose.yaml -f deploy/compose.prod.yaml --env-file deploy/.env up -d --build
+#
+# deploy/README.md has the steps from a clean server. Every secret comes from
+# deploy/.env, which is never committed (see deploy/.env.example).
+
+services:
+  db:
+    environment:
+      # Required here: the server never runs on the development password.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    restart: unless-stopped
+
+  api:
+    environment:
+      DATABASE_URL: postgresql+psycopg://mova:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@db:5432/mova
+      COOKIE_SECURE: "true"  # the login cookies travel only over HTTPS
+      SESSION_HOURS: ${SESSION_HOURS:-12}
+    restart: unless-stopped
+
+  # The public entrance: HTTPS certificates from Let's Encrypt, the built site,
+  # and /api plus /internal (workers on other machines) passed to the API.
+  web:
+    build:
+      context: .  # paths are relative to compose.yaml, the first file
+      dockerfile: deploy/web.Dockerfile
+    environment:
+      MOVA_DOMAIN: ${MOVA_DOMAIN:?set MOVA_DOMAIN in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data  # certificates survive a rebuild
+      - caddy-config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # A nightly copy of the database and the stored job files (brief §16, week 4).
+  # 14 days are kept in the "backups" volume; deploy/README.md says how to
+  # copy them off the server and how to restore one.
+  backup:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - backups:/backups
+      - storage:/storage:ro
+      - ./deploy/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
+  backups:
