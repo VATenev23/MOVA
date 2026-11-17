@@ -56,7 +56,16 @@ def main(argv: list[str] | None = None) -> int:
         key = job["params"]["scenario"]["key"]
         print(f"Job {job['job_id']} (scenario {key}, attempt {job['attempt']}) ...")
         started = time.perf_counter()
-        outcome = process(client, job, sumo, args.work_dir)
+        try:
+            outcome = process(client, job, sumo, args.work_dir)
+        except ApiError as error:
+            # The API went away mid-job. Nothing is reported; the lease runs
+            # out and the job goes back to the queue for any worker (#23).
+            print(f"Job {job['job_id']}: lost the API ({error}); it will be retried", file=sys.stderr)
+            if args.until_empty:
+                return 1
+            time.sleep(args.poll_s)
+            continue
         detail = f" ({outcome.detail})" if outcome.detail else ""
         print(f"Job {job['job_id']}: {outcome.status}{detail} in {time.perf_counter() - started:.1f} s")
 

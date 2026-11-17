@@ -13,8 +13,14 @@ Every operation is one short transaction; no lock is held while SUMO runs.
 - Repeating an accepted complete or fail with the same body is safe and
   returns the same answer (brief §12.3).
 
-Not here yet (recovery, #23): putting jobs with an expired lease back in the
-queue, and retrying temporary failures.
+Recovery (#23):
+- Every claim first sweeps jobs whose lease ran out (the worker died or lost
+  the network): back to the queue, or failed with `lease_expired` once all
+  `max_attempts` (3) were used. So a dead worker's job goes to another one.
+- `fail(retryable=True)` is for temporary problems only (e.g. a full disk):
+  the job goes back to the queue if attempts are left. Everything else fails
+  at once, so an invalid network isn't run three times unchanged.
+- job_attempts keeps every claim and how it ended.
 """
 
 from __future__ import annotations
@@ -31,6 +37,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from . import search
+
 
 def token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
@@ -88,6 +95,7 @@ _CLAIM = text("""
 
 def claim(session: Session, worker_id: UUID, lease_s: int) -> Claim | None:
     """Give the oldest free job to this worker, or None if nothing is queued."""
+    sweep_expired(session)
     attempt_id, token = uuid4(), new_token()
     row = session.execute(_CLAIM, {
         "attempt_id": attempt_id, "token_hash": token_hash(token), "lease_s": lease_s, "worker_id": worker_id,
@@ -95,6 +103,9 @@ def claim(session: Session, worker_id: UUID, lease_s: int) -> Claim | None:
     if row is None:
         session.commit()
         return None
+    session.execute(text("""
+        INSERT INTO job_attempts (id, job_id, worker_id, number) VALUES (:a, :j, :w, :n)
+    """), {"a": attempt_id, "j": row.id, "w": worker_id, "n": row.attempts})
     session.execute(
         text("UPDATE experiments SET status = 'running' WHERE id = :e AND status = 'queued'"),
         {"e": row.experiment_id},
@@ -102,6 +113,38 @@ def claim(session: Session, worker_id: UUID, lease_s: int) -> Claim | None:
     session.commit()
     return Claim(row.id, row.experiment_id, row.scenario_key, row.params, row.attempts,
                  attempt_id, token, row.lease_expires_at)
+
+
+def sweep_expired(session: Session) -> int:
+    """Jobs whose lease ran out go back to the queue, or fail after their last attempt.
+
+    Two claims sweeping at once can't both move a job: the UPDATE locks the
+    row, and the second one finds it no longer 'running'. Returns how many
+    jobs were moved. The caller commits.
+    """
+    rows = session.execute(text("""
+        UPDATE jobs SET
+            status = CASE WHEN attempts < max_attempts THEN 'queued' ELSE 'failed' END,
+            error_code = CASE WHEN attempts < max_attempts THEN NULL ELSE 'lease_expired' END,
+            error_message = CASE WHEN attempts < max_attempts THEN NULL
+                ELSE 'no heartbeat from the worker within the lease, on all ' || attempts || ' attempts' END,
+            finished_at = CASE WHEN attempts < max_attempts THEN NULL ELSE now() END,
+            updated_at = now()
+        WHERE status = 'running' AND lease_expires_at <= now()
+        RETURNING attempt_id, experiment_id, status
+    """)).all()
+    for row in rows:
+        _end_attempt(session, row.attempt_id, "lease_expired", None)
+        if row.status == "failed":
+            _update_experiment(session, row.experiment_id)
+    return len(rows)
+
+
+def _end_attempt(session: Session, attempt_id: UUID, outcome: str, error_code: str | None) -> None:
+    session.execute(text("""
+        UPDATE job_attempts SET outcome = :o, error_code = :c, finished_at = now()
+        WHERE id = :a AND outcome = 'running'
+    """), {"a": attempt_id, "o": outcome, "c": error_code})
 
 
 # The checks every call from a worker must pass, in one WHERE clause.
@@ -157,32 +200,43 @@ def complete(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str,
 
 
 def fail(session: Session, job_id: UUID, attempt_id: UUID, lease_token: str,
-         error_code: str, error_message: str | None) -> str:
-    """Record that the current attempt failed, and why. Returns the job's status."""
+         error_code: str, error_message: str | None, retryable: bool = False) -> str:
+    """Record that the current attempt failed, and why.
+
+    Returns the job's status: "failed", or "queued" when the failure is
+    temporary (`retryable`) and attempts are left, so another try follows.
+    """
     return _finish(session, _args(job_id, attempt_id, lease_token), "failed",
-                   {"error_code": error_code, "error_message": error_message})
+                   {"error_code": error_code, "error_message": error_message}, retryable)
 
 
-def _finish(session: Session, args: dict, status: str, fields: dict) -> str:
+def _finish(session: Session, args: dict, status: str, fields: dict, retryable: bool = False) -> str:
     values = {"result": None, "error_code": None, "error_message": None, **fields}
     row = session.execute(text(f"""
-        UPDATE jobs SET status = :status, result = CAST(:result AS jsonb),
-                        error_code = :error_code, error_message = :error_message,
-                        finished_at = now(), updated_at = now()
+        UPDATE jobs SET
+            status = CASE WHEN :retry AND attempts < max_attempts THEN 'queued' ELSE :status END,
+            result = CAST(:result AS jsonb),
+            error_code = :error_code, error_message = :error_message,
+            finished_at = CASE WHEN :retry AND attempts < max_attempts THEN NULL ELSE now() END,
+            updated_at = now()
         WHERE {_CURRENT_ATTEMPT}
-        RETURNING experiment_id
-    """), {**args, "status": status, **values, "result": _json(values["result"])}).one_or_none()
+        RETURNING experiment_id, status
+    """), {**args, "status": status, "retry": retryable, **values,
+           "result": _json(values["result"])}).one_or_none()
     if row is not None:
-        _update_experiment(session, row.experiment_id)
+        _end_attempt(session, args["attempt_id"], status, values["error_code"])
+        if row.status != "queued":
+            _update_experiment(session, row.experiment_id)
         session.commit()
-        return status
+        return row.status
 
     current = _current(session, args)
     session.commit()
     # The same finish sent again (e.g. the reply was lost): same answer, no change.
-    if (current.status == status and current.attempt_matches
+    accepted = {status, "queued"} if retryable else {status}
+    if (current.status in accepted and current.attempt_matches
             and current.result == values["result"] and current.error_code == values["error_code"]):
-        return status
+        return current.status
     raise QueueConflict(_why_not(current))
 
 
@@ -236,6 +290,8 @@ def _current(session: Session, args: dict) -> _Current:
 def _why_not(current: _Current) -> str:
     if not current.attempt_matches:
         return "not_current_attempt"  # an older attempt, or a wrong token
+    if current.status == "queued":
+        return "attempt_ended"  # its lease ran out or it failed; the job waits for a new attempt
     if current.status != "running":
         return f"job_{current.status}"
     return "lease_expired"
