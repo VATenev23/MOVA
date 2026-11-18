@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .access import AccessCutError
 from .accounting import ALL_GROUPS
-from .contract import scenario_entry
+from .contract import DATA_LEVEL_CODES, scenario_entry
 from .interventions import CATALOG_FILE, InterventionError, load_catalog
 from .pipeline import NetworkSource, Scenario, ScenarioError, SimulationSettings, run_scenario, write_json
 from .region import DATA_LEVEL, prepare_region
@@ -42,6 +42,8 @@ from .variants import (
     scale_trips,
 )
 
+VARIANTS_FILE = "variants.json"
+VARIANTS_SCHEMA = Path(__file__).resolve().parents[4] / "packages" / "contracts" / "variants.schema.json"
 STAGE1_SEED = 42
 STAGE2_SEEDS = (43, 44)
 
@@ -123,10 +125,11 @@ def find_variants(
 
     summary = {
         "schema_version": 1,
+        "experiment_id": None,  # set by the API once searches run on workers
         "run_id": run_dir.name,
         "created_at": created.isoformat(),
         "region": {"id": region["id"], "name": region["name"]},
-        "data_level": DATA_LEVEL,
+        "data_level": DATA_LEVEL_CODES[DATA_LEVEL],
         "application_revision": _git_revision(),
         "engine_version": sumo.version(),
         "closure": {"street": street, "sumo_edges": prepared.closed},
@@ -161,8 +164,38 @@ def find_variants(
         ],
         "wall_time_s": round(time.perf_counter() - started, 1),
     }
-    write_json(run_dir / "variants.json", summary)
+    write_variants(run_dir / VARIANTS_FILE, summary)
     return run_dir, summary
+
+
+def variant_problems(summary: dict) -> list[str]:
+    """Rules the schema can't express (packages/contracts/README.md, variants). Empty means fine."""
+    problems = []
+    verdicts = {v["name"]: v for v in summary["stage1"]}
+    for f in summary["finalists"]:
+        first = verdicts.get(f["name"])
+        if first is None or not first["valid"] or first["dominated_by"]:
+            problems.append(f"finalist {f['name']} was not a valid, non-dominated candidate in stage 1")
+        if f["confirmed"] and not f["valid"]:
+            problems.append(f"finalist {f['name']} is marked confirmed but is not valid after the reruns")
+    for v in summary["stage1"]:
+        if not v["valid"] and v["mean_change_s"] is not None:
+            problems.append(f"{v['name']} is invalid but has scores")
+        if v["valid"] == bool(v["why_invalid"]):
+            problems.append(f"{v['name']}: valid must be true exactly when why_invalid is empty")
+    names = {c["name"] for c in summary["candidates"]}
+    for run in summary["runs"]:
+        if run["candidate"] not in names | {"A", "B"}:
+            problems.append(f"run of unknown candidate {run['candidate']}")
+    return problems
+
+
+def write_variants(path: Path, summary: dict) -> None:
+    """Write the search result, refusing one that breaks the rules above."""
+    problems = variant_problems(summary)
+    if problems:
+        raise ValueError("variants result breaks the contract: " + "; ".join(problems))
+    write_json(path, summary)
 
 
 def _item(catalog, code: str) -> dict:

@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VATenev23/MOVA/packages/contracts/variants.schema.json",
+  "title": "Variants",
+  "description": "The result of one \"Find variants\" search (brief §9, docs/decisions/0003-find-variants.md): every candidate, why some were never run or never recommended, the runs, the verdicts and the finalists. Times in seconds. null means 'not available', never 0. A finalist's own A/B/C numbers come from a comparison document (comparison.schema.json) for that candidate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "experiment_id", "run_id", "created_at", "region", "data_level",
+    "application_revision", "engine_version", "closure", "traffic_levels", "seeds",
+    "candidates", "rejected_before_running", "runs", "stage1", "finalists",
+    "objectives", "limits", "wall_time_s"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment_id": {
+      "description": "UUID of the experiment, or null for a search run on one computer (python -m simulation.find_variants).",
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "run_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
+    },
+    "data_level": { "enum": ["synthetic_fixture", "working_model", "validated"] },
+    "application_revision": { "type": ["string", "null"] },
+    "engine_version": { "type": "string" },
+    "closure": {
+      "description": "The mandatory change, in every candidate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["street", "sumo_edges"],
+      "properties": {
+        "street": { "type": "string" },
+        "sumo_edges": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "traffic_levels": {
+      "description": "Multipliers of the assumed demand and the trip count each gave. A, B and every candidate at one level used the identical trips.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "trips"],
+        "properties": {
+          "level": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+          "trips": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "seeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage1", "stage2", "demand"],
+      "properties": {
+        "stage1": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+        "stage2": { "type": "array", "items": { "type": "integer" } },
+        "demand": { "type": ["integer", "null"] }
+      }
+    },
+    "candidates": {
+      "description": "The candidates that were run. Each one is the closure plus these interventions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "interventions"],
+        "properties": {
+          "name": { "$ref": "#/$defs/candidate_name" },
+          "interventions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "id", "variant", "label", "changes_routes"],
+              "properties": {
+                "code": { "type": "string", "pattern": "^[A-Z][0-9]+[a-z]?$" },
+                "id": { "type": "string", "pattern": "^[A-Z][0-9]+$" },
+                "variant": { "type": ["string", "null"], "pattern": "^[a-z]$" },
+                "label": { "type": "string" },
+                "changes_routes": {
+                  "description": "false: routing is fixed before the run, so this only changes delays and the effect may be understated.",
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rejected_before_running": {
+      "description": "Candidates that were never run, with the reason shown to the user: an excluded pair, two variants of one item, over the candidate limit.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "reason"],
+        "properties": { "name": { "type": "string" }, "reason": { "type": "string" } }
+      }
+    },
+    "runs": {
+      "description": "Every simulation of the search, references (A, B) included.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["candidate", "level", "seed", "passed", "reasons", "mean_time_s"],
+        "properties": {
+          "candidate": { "type": "string" },
+          "level": { "type": "number" },
+          "seed": { "type": "integer" },
+          "passed": { "type": "boolean" },
+          "reasons": {
+            "description": "Quality reason codes (comparison.schema.json), or cuts_access / invalid_scenario when the run was refused.",
+            "type": "array",
+            "items": {
+              "enum": ["unroutable", "missing_record", "unfinished", "teleports", "unexpected_record",
+                       "cuts_access", "invalid_scenario"]
+            }
+          },
+          "mean_time_s": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "stage1": {
+      "description": "One verdict per candidate after stage 1 (one seed, every level).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/verdict" }
+    },
+    "finalists": {
+      "description": "At most three. Scores over every seed, after the reruns.",
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/verdict" },
+          {
+            "type": "object",
+            "required": ["labels", "confirmed", "rerun_failures"],
+            "properties": {
+              "labels": {
+                "description": "Bulgarian, e.g. \"най-кратки пътувания сред проверените\".",
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              },
+              "confirmed": {
+                "description": "false: it failed a rerun where B passed. It stays listed with the reason, but is not recommended.",
+                "type": "boolean"
+              },
+              "rerun_failures": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        ]
+      }
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "limits": {
+      "description": "What the search can't show; the report must repeat these.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "wall_time_s": { "type": "number", "minimum": 0 }
+  },
+  "$defs": {
+    "candidate_name": {
+      "description": "Catalog codes joined with +, e.g. C1a+C3.",
+      "type": "string",
+      "pattern": "^[A-Z][0-9]+[a-z]?(\\+[A-Z][0-9]+[a-z]?)*$"
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "name", "changes", "valid", "why_invalid", "out_of_range", "compared_runs", "faster_in_runs",
+        "mean_change_s", "worst_group_change_s", "worst_group", "dominated_by"
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/candidate_name" },
+        "changes": { "type": "integer", "minimum": 1 },
+        "valid": {
+          "description": "false: never recommended, whatever its times. why_invalid says why.",
+          "type": "boolean"
+        },
+        "why_invalid": { "type": "array", "items": { "type": "string" } },
+        "out_of_range": {
+          "description": "Runs where B itself failed, so they judge no candidate (outside the model's working range).",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "compared_runs": { "type": "integer", "minimum": 0 },
+        "faster_in_runs": {
+          "description": "Of the compared runs (paired with B by level and seed), how many had a lower mean time than B. Fewer than compared_runs: the gain is within seed-to-seed variation.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_change_s": { "type": ["number", "null"] },
+        "worst_group_change_s": { "type": ["number", "null"] },
+        "worst_group": { "type": ["string", "null"] },
+        "dominated_by": {
+          "description": "\"B\" when doing nothing is at least as good on every score, another candidate's name, or null.",
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}

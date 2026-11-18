@@ -12,7 +12,7 @@ from simulation.contract import SCHEMA_FILE, rule_problems
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
 COMMITTED = sorted(
-    [*ROOT.glob("packages/contracts/examples/*.json"), *ROOT.glob("data/regions/*/fixtures/*.json")]
+    [*ROOT.glob("packages/contracts/examples/comparison.*.json"), *ROOT.glob("data/regions/*/fixtures/*.json")]
 )
 
 
