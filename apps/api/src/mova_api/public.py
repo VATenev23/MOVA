@@ -25,7 +25,7 @@ import hashlib
 import json
 import secrets
 from datetime import datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -34,7 +34,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from . import comparison, regions, storage
+from . import comparison, regions, search, storage
 from .auth import ChangingUserDep, CurrentUser, UserDep
 from .config import get_settings
 from .db import get_session
@@ -183,6 +183,8 @@ def _may_see(user: CurrentUser, owner_id: UUID) -> bool:
 
 class ExperimentIn(BaseModel):
     scenario_id: UUID
+    # compare: A, B and the scenario's C. find_variants: search the catalog around the closure (search.py).
+    kind: Literal["compare", "find_variants"] = "compare"
 
 
 class JobOut(BaseModel):
@@ -192,10 +194,16 @@ class JobOut(BaseModel):
     attempts: int
     error_code: str | None
     error_message: str | None
+    # Find variants only: which candidate, traffic level, seed and stage this run is.
+    candidate: str | None = None
+    level: float | None = None
+    seed: int | None = None
+    stage: int | None = None
 
 
 class ExperimentOut(BaseModel):
     id: UUID
+    kind: str  # compare or find_variants
     scenario_id: UUID
     scenario_name: str
     region: str
@@ -203,6 +211,7 @@ class ExperimentOut(BaseModel):
     done: int  # jobs that finished, any way
     total: int
     jobs: list[JobOut]
+    stage: int | None = None  # Find variants: 1 while the candidates run, 2 while the finalists are rerun
     created_at: datetime
     finished_at: datetime | None
 
@@ -215,6 +224,8 @@ def create_experiment(body: ExperimentIn, user: ChangingUserDep, db: SessionDep)
     config = region.config
     closure = config["closure"]
     codes = _codes(scenario.interventions)
+    if body.kind == search.KIND:
+        return _start_search(db, scenario, region, codes, user)
     specs = [
         {"key": "A", "label": "без промяна"},
         {"key": "B", "label": f"{closure['street']} затворена", "closed_edges": closure["closed_edges"]},
@@ -241,6 +252,25 @@ def create_experiment(body: ExperimentIn, user: ChangingUserDep, db: SessionDep)
     return _experiment(db, experiment_id, user)
 
 
+def _start_search(db: Session, scenario, region, codes: list[str], user: CurrentUser) -> ExperimentOut:
+    """Stage 1 of „Намери варианти“: A, B and every candidate at each traffic level (search.py)."""
+    if codes:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            "търсенето започва само от затварянето: изберете „Само затварянето“")
+    config = region.config
+    # Frozen now, like a comparison: re-registering the region later doesn't change this search.
+    plan = {"region": region.slug, "simulation": config["simulation"], "inputs": config["inputs"],
+            "closure": config["closure"], "search": search.plan(config)}
+    experiment_id = db.execute(text("""
+        INSERT INTO experiments (scenario_id, created_by, kind, plan)
+        VALUES (:s, :u, :k, CAST(:p AS jsonb)) RETURNING id
+    """), {"s": scenario.id, "u": user.id, "k": search.KIND,
+           "p": json.dumps(plan, ensure_ascii=False)}).scalar_one()
+    search.insert_jobs(db, experiment_id, search.stage1_jobs(plan, plan["search"]))
+    db.commit()
+    return _experiment(db, experiment_id, user)
+
+
 @router.get("/experiments", response_model=list[ExperimentOut])
 def list_experiments(user: UserDep, db: SessionDep):
     ids = db.execute(text("""
@@ -258,6 +288,10 @@ def get_experiment(experiment_id: UUID, user: UserDep, db: SessionDep):
             responses={409: {"description": "Not finished yet, or a job failed."}})
 def get_comparison(experiment_id: UUID, user: UserDep, db: SessionDep, response: Response):
     experiment = _experiment(db, experiment_id, user)
+    if experiment.kind == search.KIND:
+        raise HTTPException(status.HTTP_409_CONFLICT, {
+            "status": experiment.status,
+            "message": "това е търсене на варианти: сравнението е за всеки финалист поотделно"})
     if experiment.status != "succeeded":
         detail = {"status": experiment.status,
                   "message": "сравнението още не е готово" if experiment.status in ("queued", "running")
@@ -267,11 +301,13 @@ def get_comparison(experiment_id: UUID, user: UserDep, db: SessionDep, response:
     return _comparison_document(db, experiment_id, experiment.region)
 
 
-def _comparison_document(db: Session, experiment_id: UUID, region_slug: str) -> dict[str, Any]:
+def _comparison_document(db: Session, experiment_id: UUID, region_slug: str,
+                         results: dict[str, dict] | None = None) -> dict[str, Any]:
     """The comparison of a succeeded experiment, checked against the contract's rules."""
     row = db.execute(text("SELECT finished_at FROM experiments WHERE id = :e"), {"e": experiment_id}).one()
-    results = dict(db.execute(text("SELECT scenario_key, result FROM jobs WHERE experiment_id = :e"),
-                              {"e": experiment_id}).all())
+    if results is None:
+        results = dict(db.execute(text("SELECT scenario_key, result FROM jobs WHERE experiment_id = :e"),
+                                  {"e": experiment_id}).all())
     region = _region(db, region_slug)
     try:
         return comparison.build(experiment_id=str(experiment_id), finished_at=row.finished_at,
@@ -280,6 +316,55 @@ def _comparison_document(db: Session, experiment_id: UUID, region_slug: str) -> 
         # Never show numbers that break the contract's rules (AGENTS.md, data honesty).
         raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
                             {"message": "резултатите не могат да се сравнят честно", "problems": error.problems})
+
+
+# --- Find variants (brief §9, search.py) ---
+
+@router.get("/experiments/{experiment_id}/variants",
+            responses={409: {"description": "Not a search, or not finished yet."}})
+def get_variants(experiment_id: UUID, user: UserDep, db: SessionDep, response: Response):
+    """The finished search in the shape of packages/contracts/variants.schema.json."""
+    experiment = _search(db, experiment_id, user)
+    document = _variants_document(db, experiment_id, experiment.region)
+    response.headers["Cache-Control"] = "private, max-age=3600"
+    return document
+
+
+@router.get("/experiments/{experiment_id}/variants/{name}/comparison",
+            responses={404: {"description": "Not a finalist of this search."}})
+def get_variant_comparison(experiment_id: UUID, name: str, user: UserDep, db: SessionDep, response: Response):
+    """A, B and one finalist at the assumed traffic, as a normal comparison: the finalist's map."""
+    experiment = _search(db, experiment_id, user)
+    finalist_names = {f["name"] for f in _variants_document(db, experiment_id, experiment.region)["finalists"]}
+    if name not in finalist_names:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "това не е финалист на търсенето")
+    results = search.finalist_results(db, experiment_id, name)
+    if set(results) != {"A", "B", "C"}:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "липсва успешно пускане на A, B или финалиста при допуснатия трафик")
+    response.headers["Cache-Control"] = "private, max-age=3600"
+    return _comparison_document(db, experiment_id, experiment.region, results)
+
+
+def _search(db: Session, experiment_id: UUID, user: CurrentUser) -> ExperimentOut:
+    experiment = _experiment(db, experiment_id, user)
+    if experiment.kind != search.KIND:
+        raise HTTPException(status.HTTP_409_CONFLICT, "това пускане не е търсене на варианти")
+    if experiment.status != "succeeded":
+        raise HTTPException(status.HTTP_409_CONFLICT, {
+            "status": experiment.status,
+            "message": "търсенето още не е завършило" if experiment.status in ("queued", "running")
+            else "търсенето не завърши"})
+    return experiment
+
+
+def _variants_document(db: Session, experiment_id: UUID, region_slug: str) -> dict[str, Any]:
+    try:
+        return search.document(db, experiment_id, _region(db, region_slug))
+    except search.SearchProblem as error:
+        # Same honesty rule as the comparison: a result that breaks the contract is never shown.
+        raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
+                            {"message": "резултатът от търсенето нарушава правилата", "problems": error.problems})
 
 
 # --- read-only share links (brief §10.5) ---
@@ -356,7 +441,7 @@ def shared_comparison(token: str, db: SessionDep, response: Response):
 
 def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> ExperimentOut:
     row = db.execute(text("""
-        SELECT e.id, e.created_by, e.status, e.plan, e.created_at, e.finished_at,
+        SELECT e.id, e.created_by, e.kind, e.status, e.plan, e.created_at, e.finished_at,
                s.id AS scenario_id, s.name AS scenario_name, r.slug
         FROM experiments e JOIN scenarios s ON s.id = e.scenario_id JOIN regions r ON r.id = s.region_id
         WHERE e.id = :e
@@ -364,17 +449,25 @@ def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> Experime
     if row is None or not _may_see(user, row.created_by):
         raise HTTPException(status.HTTP_404_NOT_FOUND, NOT_FOUND)
     labels = {s["key"]: s["label"] for s in row.plan.get("scenarios", [])}
-    jobs = [
-        JobOut(key=j.scenario_key, label=labels.get(j.scenario_key, j.scenario_key), status=j.status,
-               attempts=j.attempts, error_code=j.error_code, error_message=j.error_message)
-        for j in db.execute(text("""
-            SELECT scenario_key, status, attempts, error_code, error_message
-            FROM jobs WHERE experiment_id = :e ORDER BY scenario_key
-        """), {"e": experiment_id})
-    ]
+    jobs = []
+    for j in db.execute(text("""
+        SELECT scenario_key, status, attempts, error_code, error_message, params->'search' AS search
+        FROM jobs WHERE experiment_id = :e ORDER BY created_at
+    """), {"e": experiment_id}):
+        found = j.search or {}
+        label = (f"{found['candidate']} · трафик {found['level']:g} · seed {found['seed']}" if found
+                 else labels.get(j.scenario_key, j.scenario_key))
+        jobs.append(JobOut(key=j.scenario_key, label=label, status=j.status, attempts=j.attempts,
+                           error_code=j.error_code, error_message=j.error_message,
+                           candidate=found.get("candidate"), level=found.get("level"),
+                           seed=found.get("seed"), stage=found.get("stage")))
+    if row.kind != search.KIND:
+        jobs.sort(key=lambda j: j.key)
     db.commit()
     return ExperimentOut(
-        id=row.id, scenario_id=row.scenario_id, scenario_name=row.scenario_name, region=row.slug,
-        status=row.status, done=sum(j.status in ("succeeded", "failed", "cancelled") for j in jobs),
-        total=len(jobs), jobs=jobs, created_at=row.created_at, finished_at=row.finished_at,
+        id=row.id, kind=row.kind, scenario_id=row.scenario_id, scenario_name=row.scenario_name,
+        region=row.slug, status=row.status,
+        done=sum(j.status in ("succeeded", "failed", "cancelled") for j in jobs),
+        total=len(jobs), jobs=jobs, stage=max((j.stage for j in jobs if j.stage), default=None),
+        created_at=row.created_at, finished_at=row.finished_at,
     )

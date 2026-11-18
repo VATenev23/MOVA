@@ -36,6 +36,8 @@ from uuid import UUID, uuid4
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from . import search
+
 
 def token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
@@ -245,6 +247,8 @@ def _update_experiment(session: Session, experiment_id: UUID) -> None:
     two jobs at the same moment, the second one waits and then sees both.
     """
     session.execute(text("SELECT id FROM experiments WHERE id = :e FOR UPDATE"), {"e": experiment_id})
+    if search.advance(session, experiment_id):  # Find variants moves between stages instead
+        return
     counts = dict(session.execute(
         text("SELECT status, count(*) FROM jobs WHERE experiment_id = :e GROUP BY status"),
         {"e": experiment_id},

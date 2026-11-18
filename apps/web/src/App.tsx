@@ -15,6 +15,7 @@ import RunPanel from './RunPanel'
 import { fetchComparison, fetchShared, listExperiments, type Experiment, type SharedExperiment } from './runs'
 import type { ScenarioKey } from './scenarios'
 import SharePanel from './SharePanel'
+import VariantsPanel from './VariantsPanel'
 import './App.css'
 
 // A real Meden Rudnik run in the agreed contract, shown until the user has a
@@ -28,6 +29,7 @@ type Source =
   | { kind: 'file' }
   | { kind: 'run'; experiment: Experiment }
   | { kind: 'shared'; experiment: SharedExperiment }
+  | { kind: 'variant'; experiment: Experiment; name: string } // a finalist of „Намери варианти“
 
 // Who is looking: a logged-in user, or a guest with a share link (read-only, no login).
 export type Viewer = { kind: 'user'; user: User; onLogOut: () => void } | { kind: 'guest'; token: string }
@@ -46,7 +48,7 @@ async function initialResults(viewer: Viewer): Promise<{ data: ComparisonData; s
     return { data, source: { kind: 'shared', experiment } }
   }
   try {
-    const latest = (await listExperiments()).find((e) => e.status === 'succeeded')
+    const latest = (await listExperiments()).find((e) => e.kind === 'compare' && e.status === 'succeeded')
     if (latest) return { data: await fetchComparison(latest.id), source: { kind: 'run', experiment: latest } }
   } catch {
     // The API can't give a run right now: the example file still shows something honest.
@@ -77,6 +79,12 @@ export default function App({ viewer }: Props) {
   }, [viewer])
 
   // A run finished: show its comparison, and C if it has one.
+  // A finalist from „Намери варианти“: its A / B / C at the assumed traffic.
+  const showFinalist = useCallback((data: ComparisonData, experiment: Experiment, name: string) => {
+    setLoad({ status: 'ready', data, source: { kind: 'variant', experiment, name } })
+    setScenario('C')
+  }, [])
+
   const showRun = useCallback((experiment: Experiment) => {
     fetchComparison(experiment.id)
       .then((data) => {
@@ -158,6 +166,7 @@ export default function App({ viewer }: Props) {
 
       <aside className="column column-right" aria-label={`Показатели за сценарий ${scenario}`}>
         {viewer.kind === 'user' && <RunPanel region={REGION} onSucceeded={showRun} />}
+        {viewer.kind === 'user' && <VariantsPanel region={REGION} onShowFinalist={showFinalist} />}
         {source && <SourceNote source={source} variant={result?.interventions} />}
         {load.status === 'loading' && <Panel title="Резултати"><p>Зареждам резултатите…</p></Panel>}
         {load.status === 'error' && (
@@ -209,6 +218,14 @@ function SourceNote({ source, variant }: SourceNoteProps) {
     )
   }
   const short = { dateStyle: 'short', timeStyle: 'short' } as const
+  if (source.kind === 'variant') {
+    const when = new Date(source.experiment.finished_at ?? source.experiment.created_at)
+    return (
+      <p className="source-note">
+        Финалист {source.name} от търсене на {when.toLocaleString('bg-BG', short)} · трафик 1,0 · seed 42
+      </p>
+    )
+  }
   if (source.kind === 'shared') {
     const { experiment } = source
     return (

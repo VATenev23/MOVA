@@ -1,0 +1,12 @@
+# The API image is built from the repository root (apps/api/Dockerfile) and
+# needs only apps/api and packages/simulation. Everything else stays out of
+# the build context: it is big (data, runs, node_modules) or private (.env).
+*
+!apps/api/pyproject.toml
+!apps/api/src
+!apps/api/alembic.ini
+!apps/api/migrations
+!packages/simulation/pyproject.toml
+!packages/simulation/src
+**/__pycache__
+**/*.egg-info

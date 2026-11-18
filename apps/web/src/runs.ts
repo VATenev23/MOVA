@@ -26,6 +26,8 @@ export type JobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'cancell
 
 export type Experiment = {
   id: string
+  kind: 'compare' | 'find_variants'
+  stage?: number | null // Find variants: 1 while the candidates run, 2 while the finalists are rerun
   scenario_id: string
   scenario_name: string
   region: string
@@ -75,7 +77,7 @@ export class RunError extends Error {}
 
 const SERVER_DOWN = 'Сървърът не отговаря. Пуснат ли е API-то (docker compose up -d)?'
 
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response
   try {
     response = await fetch(path, {

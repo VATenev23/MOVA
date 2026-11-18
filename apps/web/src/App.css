@@ -979,3 +979,85 @@ a.account-out { text-decoration: none; }
   .panel { break-inside: avoid; background: #ffffff !important; border-color: #999999 !important; box-shadow: none !important; color: #000000; }
   .panel *, .source-note { color: #000000 !important; }
 }
+
+/* „Намери варианти“ (VariantsPanel) */
+.panel-body .variants-plan { margin: 0 0 4px; }
+
+.variants-progress { margin-top: 10px; }
+
+.variants-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.variants-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.variants-result { display: grid; gap: 10px; margin-top: 12px; }
+
+.variants-none { margin: 0; color: var(--ink); font-size: 13px; font-weight: 700; }
+
+.finalist {
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: rgba(238, 244, 255, 0.04);
+}
+
+.finalist-dropped { border-color: var(--warn-ink); opacity: 0.85; }
+
+.finalist-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.finalist-labels { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }
+
+.finalist-numbers {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.finalist-numbers dt { color: var(--ink-soft); }
+.finalist-numbers dd { margin: 0; color: var(--ink); font-weight: 800; text-align: right; }
+.finalist-group { display: block; color: var(--ink-faint); font-weight: 500; font-size: 11px; }
+
+.finalist-text { margin: 8px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
+
+.finalist-show {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.finalist-show:hover { border-color: var(--accent); }
+.finalist-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.variants-others summary { cursor: pointer; color: var(--ink); font-size: 12px; font-weight: 700; }
+.variants-others ul,
+.variants-limits { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 16px; color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
+.variants-others strong { color: var(--ink); }
+.variants-limits { color: var(--ink-faint); }
