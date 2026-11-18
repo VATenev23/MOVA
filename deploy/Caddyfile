@@ -1,0 +1,35 @@
+# The public entrance of MOVA (deploy/compose.prod.yaml).
+# Caddy gets and renews the HTTPS certificate for MOVA_DOMAIN by itself
+# (Let's Encrypt). With MOVA_DOMAIN=localhost it uses its own local
+# certificate instead, for a check on a laptop.
+
+{$MOVA_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The API for the site, and the worker contract for workers on other machines (brief §12-13).
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle /internal/* {
+		reverse_proxy api:8000
+	}
+
+	# The site. Unknown paths (e.g. /shared/<token>) get index.html: the app reads the address itself.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Built files have content hashes in their names, so they can be cached for long.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}
