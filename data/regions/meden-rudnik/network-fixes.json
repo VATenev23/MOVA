@@ -15,5 +15,15 @@
       "reason": "About 20 m of Георги Попаянов between the Петрова нива junction (2 lanes in) and way 1050188790 (lanes=4, 2 per direction). The way has no lanes tag, so it was imported with 1 lane per direction, which made a bottleneck that jammed the baseline.",
       "checked": "2026-11-03, assumption from the neighbouring ways; confirm on site"
     }
+  ],
+  "add_traffic_lights": [
+    {
+      "osm_node": "12785166858",
+      "where": "бул. Александър Георгиев Коджакафалията × Петрова нива (about 42.4571, 27.4170)",
+      "reason": "OSM tags this junction as signalised: traffic_signals on nodes 288270050, 3414516917 and 9725393778 and signalised crossings around it. netconvert builds the light with --tls.guess-signals, but --tls.discard-simple (kept, because it removes pedestrian-only lights that stop cars for nothing) drops it again. Found by Iveta in the #50 review.",
+      "tl_type": "actuated",
+      "timing": "Actuated: SUMO gives each phase 5-50 s of green depending on waiting cars, because the real program is unknown. Tried first with netconvert's default fixed-time program (90 s cycle): the baseline no longer finished (3 trips unfinished, mean 308 s instead of 145 s), so a fixed guess is worse than an adaptive one.",
+      "checked": "2026-11-07, OSM data only; confirm on site that the light exists and note its phases"
+    }
   ]
 }

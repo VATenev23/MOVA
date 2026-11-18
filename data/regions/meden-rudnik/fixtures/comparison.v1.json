@@ -7,12 +7,12 @@
   },
   "data_level": "working_model",
   "source": {
-    "run_id": "20261103T194610515971Z",
+    "run_id": "20261107T195528619342Z",
     "engine_version": "Eclipse SUMO sumo 1.28.0",
-    "application_revision": "988653ae2ae6d6efa5a03df2e8cf2cd80a99e225",
-    "created_at": "2026-11-03T19:46:10.515971+00:00",
+    "application_revision": "1f5ae5cedc3a6a6690c1f2cd0868a6a20a06b778",
+    "created_at": "2026-11-07T19:55:28.619342+00:00",
     "input_hashes": {
-      "base.net.xml": "284f44258d798bef68b38b38e8079ce6c71f31a29945cc55f5e4d3b896bd09de",
+      "base.net.xml": "be202181a96bc5f686f12f6986c873c8910904e57ddb3ec282ad79d417441e23",
       "trips.xml": "fb4e8a00fe09a9e299feba8a4464d3f8cbd707f0966db226502e8c6ebeadaf2c",
       "bg-urban.typ.xml": "c6ec53dd6eb31bf12ea44e7e4b31135326ace3d89f8ae72e7aa206787939bdcc",
       "osm.xml": "49b9e032b730058685f4f5b7e796fd8cb60556486670f1bb75caa2d87168046e"
@@ -46,9 +46,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 145.215538290788,
-          "p90_time_s": 216.5,
-          "total_time_s": 130839.2,
+          "mean_time_s": 142.9103218645949,
+          "p90_time_s": 193.2,
+          "total_time_s": 128762.2,
           "total_time_is_lower_bound": false
         },
         "inside->unnamed N": {
@@ -59,9 +59,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 96.85478260869564,
-          "p90_time_s": 124.7,
-          "total_time_s": 11138.3,
+          "mean_time_s": 96.9504347826087,
+          "p90_time_s": 124.3,
+          "total_time_s": 11149.3,
           "total_time_is_lower_bound": false
         },
         "inside->unnamed S": {
@@ -72,9 +72,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 23.368750000000002,
-          "p90_time_s": 49.7,
-          "total_time_s": 373.90000000000003,
+          "mean_time_s": 23.431250000000002,
+          "p90_time_s": 48.7,
+          "total_time_s": 374.90000000000003,
           "total_time_is_lower_bound": false
         },
         "inside->Георги Попаянов N": {
@@ -85,9 +85,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 173.81255060728745,
-          "p90_time_s": 253.3,
-          "total_time_s": 42931.7,
+          "mean_time_s": 154.8165991902834,
+          "p90_time_s": 198.9,
+          "total_time_s": 38239.7,
           "total_time_is_lower_bound": false
         },
         "inside->Тракиец W": {
@@ -98,9 +98,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 83.5,
-          "p90_time_s": 111.3,
-          "total_time_s": 334.0,
+          "mean_time_s": 115.5,
+          "p90_time_s": 141.2,
+          "total_time_s": 462.0,
           "total_time_is_lower_bound": false
         },
         "inside->бул. Александър Георгиев Коджакафалията W": {
@@ -111,9 +111,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 74.81111111111112,
+          "mean_time_s": 77.07037037037037,
           "p90_time_s": 110.1,
-          "total_time_s": 2019.9,
+          "total_time_s": 2080.9,
           "total_time_is_lower_bound": false
         },
         "unnamed S->Георги Попаянов N": {
@@ -124,9 +124,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 164.6904761904762,
-          "p90_time_s": 198.4,
-          "total_time_s": 3458.5,
+          "mean_time_s": 171.3095238095238,
+          "p90_time_s": 208.9,
+          "total_time_s": 3597.5,
           "total_time_is_lower_bound": false
         },
         "unnamed W->Георги Попаянов N": {
@@ -137,9 +137,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 147.59666666666666,
-          "p90_time_s": 174.0,
-          "total_time_s": 4427.9,
+          "mean_time_s": 159.29666666666665,
+          "p90_time_s": 189.2,
+          "total_time_s": 4778.9,
           "total_time_is_lower_bound": false
         },
         "Георги Попаянов S->Георги Попаянов N": {
@@ -150,9 +150,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 186.142,
-          "p90_time_s": 244.5,
-          "total_time_s": 18614.2,
+          "mean_time_s": 140.812,
+          "p90_time_s": 180.2,
+          "total_time_s": 14081.2,
           "total_time_is_lower_bound": false
         },
         "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
@@ -163,9 +163,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 53.163888888888884,
-          "p90_time_s": 88.6,
-          "total_time_s": 1913.8999999999999,
+          "mean_time_s": 53.05277777777778,
+          "p90_time_s": 87.6,
+          "total_time_s": 1909.8999999999999,
           "total_time_is_lower_bound": false
         },
         "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
@@ -176,9 +176,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 155.55,
-          "p90_time_s": 175.5,
-          "total_time_s": 44798.4,
+          "mean_time_s": 178.0013888888889,
+          "p90_time_s": 201.5,
+          "total_time_s": 51264.4,
           "total_time_is_lower_bound": false
         },
         "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
@@ -189,9 +189,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 48.73529411764706,
-          "p90_time_s": 76.6,
-          "total_time_s": 828.5,
+          "mean_time_s": 48.44117647058823,
+          "p90_time_s": 75.6,
+          "total_time_s": 823.5,
           "total_time_is_lower_bound": false
         }
       }
@@ -216,9 +216,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 158.69722530521645,
-          "p90_time_s": 254.0,
-          "total_time_s": 142986.2,
+          "mean_time_s": 161.55405105438402,
+          "p90_time_s": 256.0,
+          "total_time_s": 145560.2,
           "total_time_is_lower_bound": false
         },
         "inside->unnamed N": {
@@ -229,9 +229,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 104.77652173913043,
-          "p90_time_s": 140.5,
-          "total_time_s": 12049.3,
+          "mean_time_s": 103.73304347826087,
+          "p90_time_s": 134.4,
+          "total_time_s": 11929.3,
           "total_time_is_lower_bound": false
         },
         "inside->unnamed S": {
@@ -242,9 +242,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 23.493750000000002,
+          "mean_time_s": 23.306250000000002,
           "p90_time_s": 48.7,
-          "total_time_s": 375.90000000000003,
+          "total_time_s": 372.90000000000003,
           "total_time_is_lower_bound": false
         },
         "inside->Георги Попаянов N": {
@@ -255,9 +255,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 167.05141700404857,
-          "p90_time_s": 255.6,
-          "total_time_s": 41261.7,
+          "mean_time_s": 162.04736842105262,
+          "p90_time_s": 235.0,
+          "total_time_s": 40025.7,
           "total_time_is_lower_bound": false
         },
         "inside->Тракиец W": {
@@ -268,9 +268,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 83.75,
-          "p90_time_s": 111.3,
-          "total_time_s": 335.0,
+          "mean_time_s": 115.75,
+          "p90_time_s": 141.2,
+          "total_time_s": 463.0,
           "total_time_is_lower_bound": false
         },
         "inside->бул. Александър Георгиев Коджакафалията W": {
@@ -281,9 +281,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 74.73703703703704,
+          "mean_time_s": 77.2925925925926,
           "p90_time_s": 110.1,
-          "total_time_s": 2017.9,
+          "total_time_s": 2086.9,
           "total_time_is_lower_bound": false
         },
         "unnamed S->Георги Попаянов N": {
@@ -294,9 +294,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 215.88095238095238,
-          "p90_time_s": 296.5,
-          "total_time_s": 4533.5,
+          "mean_time_s": 223.3095238095238,
+          "p90_time_s": 287.5,
+          "total_time_s": 4689.5,
           "total_time_is_lower_bound": false
         },
         "unnamed W->Георги Попаянов N": {
@@ -307,9 +307,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 200.26333333333332,
-          "p90_time_s": 248.9,
-          "total_time_s": 6007.9,
+          "mean_time_s": 203.59666666666666,
+          "p90_time_s": 267.9,
+          "total_time_s": 6107.9,
           "total_time_is_lower_bound": false
         },
         "Георги Попаянов S->Георги Попаянов N": {
@@ -320,9 +320,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 111.73200000000001,
+          "mean_time_s": 111.72200000000001,
           "p90_time_s": 126.4,
-          "total_time_s": 11173.2,
+          "total_time_s": 11172.2,
           "total_time_is_lower_bound": false
         },
         "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
@@ -333,9 +333,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 54.99722222222223,
-          "p90_time_s": 91.3,
-          "total_time_s": 1979.9,
+          "mean_time_s": 53.163888888888884,
+          "p90_time_s": 88.6,
+          "total_time_s": 1913.8999999999999,
           "total_time_is_lower_bound": false
         },
         "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
@@ -346,9 +346,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 216.75833333333333,
-          "p90_time_s": 267.1,
-          "total_time_s": 62426.4,
+          "mean_time_s": 229.1819444444444,
+          "p90_time_s": 266.2,
+          "total_time_s": 66004.4,
           "total_time_is_lower_bound": false
         },
         "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
@@ -359,9 +359,9 @@
           "unroutable": 0,
           "missing": 0,
           "completion_rate": 1.0,
-          "mean_time_s": 48.55882352941177,
-          "p90_time_s": 74.6,
-          "total_time_s": 825.5,
+          "mean_time_s": 46.73529411764706,
+          "p90_time_s": 75.6,
+          "total_time_s": 794.5,
           "total_time_is_lower_bound": false
         }
       }
@@ -374,86 +374,86 @@
       "groups": {
         "all": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 13.481687014428445,
-          "mean_time_change_pct": 9.283914912350449,
-          "p90_time_change_s": 37.5,
+          "mean_time_change_s": 18.643729189789127,
+          "mean_time_change_pct": 13.04575411106676,
+          "p90_time_change_s": 62.80000000000001,
           "same_trips_completed": true
         },
         "inside->unnamed N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 7.921739130434787,
-          "mean_time_change_pct": 8.178986021206114,
-          "p90_time_change_s": 15.799999999999997,
+          "mean_time_change_s": 6.782608695652172,
+          "mean_time_change_pct": 6.995954902998393,
+          "p90_time_change_s": 10.100000000000009,
           "same_trips_completed": true
         },
         "inside->unnamed S": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 0.125,
-          "mean_time_change_pct": 0.5349023803155923,
-          "p90_time_change_s": -1.0,
+          "mean_time_change_s": -0.125,
+          "mean_time_change_pct": -0.5334755934915977,
+          "p90_time_change_s": 0.0,
           "same_trips_completed": true
         },
         "inside->Георги Попаянов N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": -6.761133603238875,
-          "mean_time_change_pct": -3.889899538103551,
-          "p90_time_change_s": 2.299999999999983,
+          "mean_time_change_s": 7.230769230769226,
+          "mean_time_change_pct": 4.67053873330596,
+          "p90_time_change_s": 36.099999999999994,
           "same_trips_completed": true
         },
         "inside->Тракиец W": {
           "completion_rate_change": 0.0,
           "mean_time_change_s": 0.25,
-          "mean_time_change_pct": 0.29940119760479045,
+          "mean_time_change_pct": 0.21645021645021645,
           "p90_time_change_s": 0.0,
           "same_trips_completed": true
         },
         "inside->бул. Александър Георгиев Коджакафалията W": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": -0.07407407407407618,
-          "mean_time_change_pct": -0.09901480271300839,
+          "mean_time_change_s": 0.22222222222222854,
+          "mean_time_change_pct": 0.28833677735596,
           "p90_time_change_s": 0.0,
           "same_trips_completed": true
         },
         "unnamed S->Георги Попаянов N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 51.190476190476176,
-          "mean_time_change_pct": 31.082839381234628,
-          "p90_time_change_s": 98.1,
+          "mean_time_change_s": 52.0,
+          "mean_time_change_pct": 30.354412786657402,
+          "p90_time_change_s": 78.6,
           "same_trips_completed": true
         },
         "unnamed W->Георги Попаянов N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 52.66666666666666,
-          "mean_time_change_pct": 35.68282933218907,
-          "p90_time_change_s": 74.9,
+          "mean_time_change_s": 44.30000000000001,
+          "mean_time_change_pct": 27.80974701291093,
+          "p90_time_change_s": 78.69999999999999,
           "same_trips_completed": true
         },
         "Георги Попаянов S->Георги Попаянов N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": -74.40999999999998,
-          "mean_time_change_pct": -39.97485790418067,
-          "p90_time_change_s": -118.1,
+          "mean_time_change_s": -29.090000000000003,
+          "mean_time_change_pct": -20.65875067465841,
+          "p90_time_change_s": -53.79999999999998,
           "same_trips_completed": true
         },
         "Тракиец W->бул. Александър Георгиев Коджакафалията W": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 1.8333333333333428,
-          "mean_time_change_pct": 3.448456032185608,
-          "p90_time_change_s": 2.700000000000003,
+          "mean_time_change_s": 0.11111111111110716,
+          "mean_time_change_pct": 0.20943504895543524,
+          "p90_time_change_s": 1.0,
           "same_trips_completed": true
         },
         "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": 61.208333333333314,
-          "mean_time_change_pct": 39.34961962927246,
-          "p90_time_change_s": 91.60000000000002,
+          "mean_time_change_s": 51.180555555555515,
+          "mean_time_change_pct": 28.752896747060312,
+          "p90_time_change_s": 64.69999999999999,
           "same_trips_completed": true
         },
         "бул. Александър Георгиев Коджакафалията W->бул. Александър Георгиев Коджакафалията W": {
           "completion_rate_change": 0.0,
-          "mean_time_change_s": -0.17647058823528994,
-          "mean_time_change_pct": -0.36210018105008196,
-          "p90_time_change_s": -2.0,
+          "mean_time_change_s": -1.705882352941174,
+          "mean_time_change_pct": -3.5215543412264676,
+          "p90_time_change_s": 0.0,
           "same_trips_completed": true
         }
       }
@@ -485,11 +485,11 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 8.49
+              "mean_travel_time_s": 9.48
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 8.57
+              "mean_travel_time_s": 9.36
             }
           }
         }
@@ -585,11 +585,11 @@
           "scenarios": {
             "A": {
               "vehicles": 22,
-              "mean_travel_time_s": 4.37
+              "mean_travel_time_s": 4.31
             },
             "B": {
               "vehicles": 22,
-              "mean_travel_time_s": 4.22
+              "mean_travel_time_s": 4.26
             }
           }
         }
@@ -673,11 +673,11 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 6.71
+              "mean_travel_time_s": 6.68
             },
             "B": {
               "vehicles": 26,
-              "mean_travel_time_s": 6.67
+              "mean_travel_time_s": 6.64
             }
           }
         }
@@ -705,11 +705,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 9.51
+              "mean_travel_time_s": 9.58
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 9.53
+              "mean_travel_time_s": 9.57
             }
           }
         }
@@ -877,11 +877,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 5.16
+              "mean_travel_time_s": 5.15
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 5.17
+              "mean_travel_time_s": 5.16
             }
           }
         }
@@ -981,11 +981,11 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 6.52
+              "mean_travel_time_s": 6.67
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 6.67
+              "mean_travel_time_s": 6.75
             }
           }
         }
@@ -1245,11 +1245,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 13.84
+              "mean_travel_time_s": 13.95
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 20.62
+              "mean_travel_time_s": 14.37
             }
           }
         }
@@ -1285,11 +1285,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.02
+              "mean_travel_time_s": 8.04
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 9.06
+              "mean_travel_time_s": 12.08
             }
           }
         }
@@ -1317,11 +1317,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 1.75
+              "mean_travel_time_s": 1.78
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 1.88
+              "mean_travel_time_s": 1.73
             }
           }
         }
@@ -1429,11 +1429,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 17.99
+              "mean_travel_time_s": 17.97
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 17.94
+              "mean_travel_time_s": 18.17
             }
           }
         }
@@ -1489,11 +1489,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 33.24
+              "mean_travel_time_s": 33.11
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 33.51
+              "mean_travel_time_s": 33.21
             }
           }
         }
@@ -1749,11 +1749,11 @@
           "scenarios": {
             "A": {
               "vehicles": 52,
-              "mean_travel_time_s": 28.62
+              "mean_travel_time_s": 22.94
             },
             "B": {
               "vehicles": 466,
-              "mean_travel_time_s": 11.79
+              "mean_travel_time_s": 11.26
             }
           }
         }
@@ -1781,11 +1781,11 @@
           "scenarios": {
             "A": {
               "vehicles": 85,
-              "mean_travel_time_s": 7.14
+              "mean_travel_time_s": 7.23
             },
             "B": {
               "vehicles": 85,
-              "mean_travel_time_s": 11.91
+              "mean_travel_time_s": 12.39
             }
           }
         }
@@ -1853,11 +1853,11 @@
           "scenarios": {
             "A": {
               "vehicles": 31,
-              "mean_travel_time_s": 44.02
+              "mean_travel_time_s": 44.1
             },
             "B": {
               "vehicles": 31,
-              "mean_travel_time_s": 43.19
+              "mean_travel_time_s": 43.29
             }
           }
         }
@@ -1925,11 +1925,11 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 7.42
+              "mean_travel_time_s": 7.49
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 7.45
+              "mean_travel_time_s": 7.51
             }
           }
         }
@@ -1965,11 +1965,11 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 8.64
+              "mean_travel_time_s": 8.39
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 7.98
+              "mean_travel_time_s": 8.64
             }
           }
         }
@@ -2041,11 +2041,11 @@
           "scenarios": {
             "A": {
               "vehicles": 34,
-              "mean_travel_time_s": 6.03
+              "mean_travel_time_s": 6.1
             },
             "B": {
               "vehicles": 34,
-              "mean_travel_time_s": 6.06
+              "mean_travel_time_s": 6.07
             }
           }
         }
@@ -2105,7 +2105,7 @@
             },
             "B": {
               "vehicles": 18,
-              "mean_travel_time_s": 19.69
+              "mean_travel_time_s": 19.82
             }
           }
         }
@@ -2157,11 +2157,11 @@
           "scenarios": {
             "A": {
               "vehicles": 3,
-              "mean_travel_time_s": 18.16
+              "mean_travel_time_s": 18.09
             },
             "B": {
               "vehicles": 3,
-              "mean_travel_time_s": 17.83
+              "mean_travel_time_s": 18.18
             }
           }
         }
@@ -2193,11 +2193,11 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 13.78
+              "mean_travel_time_s": 13.91
             },
             "B": {
               "vehicles": 440,
-              "mean_travel_time_s": 21.93
+              "mean_travel_time_s": 17.66
             }
           }
         }
@@ -2305,11 +2305,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 10.6
+              "mean_travel_time_s": 10.59
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 10.55
+              "mean_travel_time_s": 10.48
             }
           }
         }
@@ -2401,11 +2401,11 @@
           "scenarios": {
             "A": {
               "vehicles": 10,
-              "mean_travel_time_s": 27.81
+              "mean_travel_time_s": 27.61
             },
             "B": {
               "vehicles": 10,
-              "mean_travel_time_s": 27.87
+              "mean_travel_time_s": 27.68
             }
           }
         }
@@ -2645,11 +2645,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 19.83
+              "mean_travel_time_s": 19.85
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 19.91
+              "mean_travel_time_s": 19.81
             }
           }
         }
@@ -2749,11 +2749,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 42.81
+              "mean_travel_time_s": 42.75
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 42.86
+              "mean_travel_time_s": 42.93
             }
           }
         }
@@ -2781,11 +2781,11 @@
           "scenarios": {
             "A": {
               "vehicles": 108,
-              "mean_travel_time_s": 4.34
+              "mean_travel_time_s": 4.4
             },
             "B": {
               "vehicles": 108,
-              "mean_travel_time_s": 4.43
+              "mean_travel_time_s": 4.28
             }
           }
         }
@@ -2849,7 +2849,7 @@
             },
             "B": {
               "vehicles": 55,
-              "mean_travel_time_s": 18.48
+              "mean_travel_time_s": 18.46
             }
           }
         }
@@ -2953,11 +2953,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.42
+              "mean_travel_time_s": 13.61
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.64
+              "mean_travel_time_s": 13.49
             }
           }
         }
@@ -3073,11 +3073,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 3.96
+              "mean_travel_time_s": 4.08
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 3.97
+              "mean_travel_time_s": 3.99
             }
           }
         }
@@ -3113,11 +3113,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 6.54
+              "mean_travel_time_s": 6.59
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 6.59
+              "mean_travel_time_s": 6.54
             }
           }
         }
@@ -3149,7 +3149,7 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.71
+              "mean_travel_time_s": 6.21
             },
             "B": {
               "vehicles": 0,
@@ -3193,11 +3193,11 @@
           "scenarios": {
             "A": {
               "vehicles": 72,
-              "mean_travel_time_s": 13.21
+              "mean_travel_time_s": 13.26
             },
             "B": {
               "vehicles": 72,
-              "mean_travel_time_s": 13.21
+              "mean_travel_time_s": 13.2
             }
           }
         }
@@ -3241,11 +3241,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.8
+              "mean_travel_time_s": 9.77
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 10.0
+              "mean_travel_time_s": 9.9
             }
           }
         }
@@ -3297,11 +3297,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.85
+              "mean_travel_time_s": 13.81
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.86
+              "mean_travel_time_s": 13.94
             }
           }
         }
@@ -3361,11 +3361,11 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 3.94
+              "mean_travel_time_s": 3.89
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 3.72
+              "mean_travel_time_s": 3.82
             }
           }
         }
@@ -3469,11 +3469,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.71
+              "mean_travel_time_s": 20.84
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.89
+              "mean_travel_time_s": 20.65
             }
           }
         }
@@ -3509,11 +3509,11 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.23
+              "mean_travel_time_s": 5.17
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.39
+              "mean_travel_time_s": 5.19
             }
           }
         }
@@ -3541,11 +3541,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 1.9
+              "mean_travel_time_s": 1.89
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 1.92
+              "mean_travel_time_s": 1.9
             }
           }
         }
@@ -3573,11 +3573,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 4.5
+              "mean_travel_time_s": 4.45
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 4.44
+              "mean_travel_time_s": 4.6
             }
           }
         }
@@ -3613,7 +3613,7 @@
             },
             "B": {
               "vehicles": 10,
-              "mean_travel_time_s": 3.94
+              "mean_travel_time_s": 3.97
             }
           }
         }
@@ -3725,11 +3725,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.6
+              "mean_travel_time_s": 8.54
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.52
+              "mean_travel_time_s": 8.65
             }
           }
         }
@@ -3760,12 +3760,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 6,
-              "mean_travel_time_s": 15.3
+              "vehicles": 0,
+              "mean_travel_time_s": null
             },
             "B": {
-              "vehicles": 6,
-              "mean_travel_time_s": 15.07
+              "vehicles": 0,
+              "mean_travel_time_s": null
             }
           }
         }
@@ -3793,11 +3793,11 @@
           "scenarios": {
             "A": {
               "vehicles": 30,
-              "mean_travel_time_s": 2.32
+              "mean_travel_time_s": 2.28
             },
             "B": {
               "vehicles": 30,
-              "mean_travel_time_s": 2.32
+              "mean_travel_time_s": 2.31
             }
           }
         }
@@ -3833,7 +3833,7 @@
             },
             "B": {
               "vehicles": 54,
-              "mean_travel_time_s": 2.9
+              "mean_travel_time_s": 2.35
             }
           }
         }
@@ -3869,7 +3869,7 @@
             },
             "B": {
               "vehicles": 80,
-              "mean_travel_time_s": 9.3
+              "mean_travel_time_s": 9.31
             }
           }
         }
@@ -3896,12 +3896,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 24,
-              "mean_travel_time_s": 6.87
+              "vehicles": 30,
+              "mean_travel_time_s": 7.37
             },
             "B": {
-              "vehicles": 24,
-              "mean_travel_time_s": 6.84
+              "vehicles": 30,
+              "mean_travel_time_s": 7.26
             }
           }
         }
@@ -3928,12 +3928,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 29,
+              "vehicles": 35,
               "mean_travel_time_s": 6.88
             },
             "B": {
-              "vehicles": 29,
-              "mean_travel_time_s": 6.87
+              "vehicles": 35,
+              "mean_travel_time_s": 6.93
             }
           }
         }
@@ -4093,11 +4093,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 29.77
+              "mean_travel_time_s": 29.78
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 29.79
+              "mean_travel_time_s": 29.81
             }
           }
         }
@@ -4149,11 +4149,11 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 12.09
+              "mean_travel_time_s": 12.1
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 11.95
+              "mean_travel_time_s": 11.98
             }
           }
         }
@@ -4249,11 +4249,11 @@
           "scenarios": {
             "A": {
               "vehicles": 686,
-              "mean_travel_time_s": 46.37
+              "mean_travel_time_s": 46.47
             },
             "B": {
               "vehicles": 686,
-              "mean_travel_time_s": 46.73
+              "mean_travel_time_s": 46.6
             }
           }
         }
@@ -4289,11 +4289,11 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 4.61
+              "mean_travel_time_s": 48.96
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 4.7
+              "mean_travel_time_s": 50.17
             }
           }
         }
@@ -4328,12 +4328,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 306,
-              "mean_travel_time_s": 9.0
+              "vehicles": 300,
+              "mean_travel_time_s": 9.02
             },
             "B": {
-              "vehicles": 306,
-              "mean_travel_time_s": 9.01
+              "vehicles": 300,
+              "mean_travel_time_s": 8.99
             }
           }
         }
@@ -4405,11 +4405,11 @@
           "scenarios": {
             "A": {
               "vehicles": 288,
-              "mean_travel_time_s": 4.64
+              "mean_travel_time_s": 4.63
             },
             "B": {
               "vehicles": 288,
-              "mean_travel_time_s": 4.64
+              "mean_travel_time_s": 4.63
             }
           }
         }
@@ -4444,12 +4444,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 306,
-              "mean_travel_time_s": 10.01
+              "vehicles": 300,
+              "mean_travel_time_s": 30.59
             },
             "B": {
-              "vehicles": 306,
-              "mean_travel_time_s": 10.03
+              "vehicles": 300,
+              "mean_travel_time_s": 31.42
             }
           }
         }
@@ -4517,11 +4517,11 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 25.31
+              "mean_travel_time_s": 33.04
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 25.2
+              "mean_travel_time_s": 43.87
             }
           }
         }
@@ -4561,11 +4561,11 @@
           "scenarios": {
             "A": {
               "vehicles": 17,
-              "mean_travel_time_s": 28.86
+              "mean_travel_time_s": 28.76
             },
             "B": {
               "vehicles": 17,
-              "mean_travel_time_s": 28.79
+              "mean_travel_time_s": 28.85
             }
           }
         }
@@ -4597,11 +4597,11 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 23.8
+              "mean_travel_time_s": 23.77
             },
             "B": {
               "vehicles": 26,
-              "mean_travel_time_s": 23.98
+              "mean_travel_time_s": 23.77
             }
           }
         }
@@ -4665,11 +4665,11 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 7.03
+              "mean_travel_time_s": 7.2
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 6.67
+              "mean_travel_time_s": 6.66
             }
           }
         }
@@ -4701,11 +4701,11 @@
           "scenarios": {
             "A": {
               "vehicles": 387,
-              "mean_travel_time_s": 6.8
+              "mean_travel_time_s": 6.85
             },
             "B": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.45
+              "mean_travel_time_s": 7.8
             }
           }
         }
@@ -4869,11 +4869,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 3.45
+              "mean_travel_time_s": 3.51
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 3.5
+              "mean_travel_time_s": 3.45
             }
           }
         }
@@ -4984,12 +4984,12 @@
           "closed_in": [],
           "scenarios": {
             "A": {
-              "vehicles": 40,
-              "mean_travel_time_s": 26.81
+              "vehicles": 46,
+              "mean_travel_time_s": 33.63
             },
             "B": {
-              "vehicles": 40,
-              "mean_travel_time_s": 23.7
+              "vehicles": 46,
+              "mean_travel_time_s": 32.9
             }
           }
         }
@@ -5141,11 +5141,11 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.4
+              "mean_travel_time_s": 5.36
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.37
+              "mean_travel_time_s": 5.33
             }
           }
         }
@@ -5205,11 +5205,11 @@
           "scenarios": {
             "A": {
               "vehicles": 18,
-              "mean_travel_time_s": 15.52
+              "mean_travel_time_s": 15.46
             },
             "B": {
               "vehicles": 432,
-              "mean_travel_time_s": 16.99
+              "mean_travel_time_s": 17.08
             }
           }
         }
@@ -5245,11 +5245,11 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 7.52
+              "mean_travel_time_s": 7.4
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 7.31
+              "mean_travel_time_s": 7.5
             }
           }
         }
@@ -5389,11 +5389,11 @@
           "scenarios": {
             "A": {
               "vehicles": 108,
-              "mean_travel_time_s": 17.43
+              "mean_travel_time_s": 17.42
             },
             "B": {
               "vehicles": 108,
-              "mean_travel_time_s": 17.4
+              "mean_travel_time_s": 17.39
             }
           }
         }
@@ -5449,11 +5449,11 @@
           "scenarios": {
             "A": {
               "vehicles": 220,
-              "mean_travel_time_s": 97.21
+              "mean_travel_time_s": 54.73
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 29.73
+              "mean_travel_time_s": 29.7
             }
           }
         }
@@ -5581,7 +5581,7 @@
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 1.41
+              "mean_travel_time_s": 1.42
             }
           }
         }
@@ -5745,11 +5745,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 14.24
+              "mean_travel_time_s": 14.29
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 14.22
+              "mean_travel_time_s": 14.06
             }
           }
         }
@@ -5817,11 +5817,11 @@
           "scenarios": {
             "A": {
               "vehicles": 115,
-              "mean_travel_time_s": 44.32
+              "mean_travel_time_s": 44.25
             },
             "B": {
               "vehicles": 115,
-              "mean_travel_time_s": 44.15
+              "mean_travel_time_s": 44.01
             }
           }
         }
@@ -5953,11 +5953,11 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 11.44
+              "mean_travel_time_s": 11.74
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 11.6
+              "mean_travel_time_s": 11.55
             }
           }
         }
@@ -5993,11 +5993,11 @@
           "scenarios": {
             "A": {
               "vehicles": 37,
-              "mean_travel_time_s": 7.44
+              "mean_travel_time_s": 7.4
             },
             "B": {
               "vehicles": 37,
-              "mean_travel_time_s": 7.38
+              "mean_travel_time_s": 7.37
             }
           }
         }
@@ -6033,11 +6033,11 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 7.08
+              "mean_travel_time_s": 7.11
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 7.08
+              "mean_travel_time_s": 7.07
             }
           }
         }
@@ -6073,11 +6073,11 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 2.12
+              "mean_travel_time_s": 2.13
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 2.13
+              "mean_travel_time_s": 2.12
             }
           }
         }
@@ -6169,11 +6169,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 19.6
+              "mean_travel_time_s": 19.52
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 19.7
+              "mean_travel_time_s": 19.56
             }
           }
         }
@@ -6265,11 +6265,11 @@
           "scenarios": {
             "A": {
               "vehicles": 15,
-              "mean_travel_time_s": 17.1
+              "mean_travel_time_s": 17.09
             },
             "B": {
               "vehicles": 15,
-              "mean_travel_time_s": 17.82
+              "mean_travel_time_s": 17.81
             }
           }
         }
@@ -6301,11 +6301,11 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 11.38
+              "mean_travel_time_s": 11.37
             },
             "B": {
               "vehicles": 459,
-              "mean_travel_time_s": 39.03
+              "mean_travel_time_s": 33.69
             }
           }
         }
@@ -6337,11 +6337,11 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 11.45
+              "mean_travel_time_s": 11.55
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 47.64
+              "mean_travel_time_s": 11.49
             }
           }
         }
@@ -6369,11 +6369,11 @@
           "scenarios": {
             "A": {
               "vehicles": 15,
-              "mean_travel_time_s": 13.38
+              "mean_travel_time_s": 11.27
             },
             "B": {
               "vehicles": 15,
-              "mean_travel_time_s": 23.36
+              "mean_travel_time_s": 16.51
             }
           }
         }
@@ -6413,11 +6413,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 12.39
+              "mean_travel_time_s": 12.43
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 12.37
+              "mean_travel_time_s": 12.4
             }
           }
         }
@@ -6445,11 +6445,11 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 2.58
+              "mean_travel_time_s": 2.64
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 2.71
+              "mean_travel_time_s": 2.61
             }
           }
         }
@@ -6477,7 +6477,7 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 5.29
+              "mean_travel_time_s": 5.37
             },
             "B": {
               "vehicles": 5,
@@ -6641,11 +6641,11 @@
           "scenarios": {
             "A": {
               "vehicles": 19,
-              "mean_travel_time_s": 11.19
+              "mean_travel_time_s": 11.08
             },
             "B": {
               "vehicles": 19,
-              "mean_travel_time_s": 11.16
+              "mean_travel_time_s": 11.18
             }
           }
         }
@@ -6745,11 +6745,11 @@
           "scenarios": {
             "A": {
               "vehicles": 53,
-              "mean_travel_time_s": 44.21
+              "mean_travel_time_s": 44.38
             },
             "B": {
               "vehicles": 53,
-              "mean_travel_time_s": 44.4
+              "mean_travel_time_s": 44.47
             }
           }
         }
@@ -6913,11 +6913,11 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 20.63
+              "mean_travel_time_s": 20.6
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 20.73
+              "mean_travel_time_s": 20.63
             }
           }
         }
@@ -6965,11 +6965,11 @@
           "scenarios": {
             "A": {
               "vehicles": 36,
-              "mean_travel_time_s": 38.91
+              "mean_travel_time_s": 38.88
             },
             "B": {
               "vehicles": 36,
-              "mean_travel_time_s": 40.78
+              "mean_travel_time_s": 38.86
             }
           }
         }
@@ -7053,11 +7053,11 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 5.35
+              "mean_travel_time_s": 5.33
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 5.34
+              "mean_travel_time_s": 5.32
             }
           }
         }
@@ -7165,11 +7165,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.24
+              "mean_travel_time_s": 9.29
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.27
+              "mean_travel_time_s": 9.32
             }
           }
         }
@@ -7209,11 +7209,11 @@
           "scenarios": {
             "A": {
               "vehicles": 13,
-              "mean_travel_time_s": 12.1
+              "mean_travel_time_s": 12.16
             },
             "B": {
               "vehicles": 13,
-              "mean_travel_time_s": 24.18
+              "mean_travel_time_s": 21.16
             }
           }
         }
@@ -7289,7 +7289,7 @@
             },
             "B": {
               "vehicles": 407,
-              "mean_travel_time_s": 5.79
+              "mean_travel_time_s": 6.13
             }
           }
         }
@@ -7351,7 +7351,7 @@
           "scenarios": {
             "A": {
               "vehicles": 414,
-              "mean_travel_time_s": 28.18
+              "mean_travel_time_s": 28.84
             },
             "B": {
               "vehicles": 0,
@@ -7391,11 +7391,11 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 10.54
+              "mean_travel_time_s": 10.49
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 10.35
+              "mean_travel_time_s": 10.63
             }
           }
         }
@@ -7431,11 +7431,11 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 5.76
+              "mean_travel_time_s": 5.56
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 5.76
+              "mean_travel_time_s": 5.87
             }
           }
         }
@@ -7467,11 +7467,11 @@
           "scenarios": {
             "A": {
               "vehicles": 9,
-              "mean_travel_time_s": 18.22
+              "mean_travel_time_s": 18.07
             },
             "B": {
               "vehicles": 9,
-              "mean_travel_time_s": 18.05
+              "mean_travel_time_s": 18.17
             }
           }
         }
@@ -7503,11 +7503,11 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 12.46
+              "mean_travel_time_s": 12.5
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 12.32
+              "mean_travel_time_s": 12.58
             }
           }
         }
@@ -7639,11 +7639,11 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 14.5
+              "mean_travel_time_s": 14.47
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 14.4
+              "mean_travel_time_s": 14.47
             }
           }
         }
@@ -7671,7 +7671,7 @@
           "scenarios": {
             "A": {
               "vehicles": 38,
-              "mean_travel_time_s": 3.33
+              "mean_travel_time_s": 3.34
             },
             "B": {
               "vehicles": 38,
@@ -7703,11 +7703,11 @@
           "scenarios": {
             "A": {
               "vehicles": 43,
-              "mean_travel_time_s": 2.9
+              "mean_travel_time_s": 2.92
             },
             "B": {
               "vehicles": 43,
-              "mean_travel_time_s": 2.89
+              "mean_travel_time_s": 2.9
             }
           }
         }
@@ -7739,11 +7739,11 @@
           "scenarios": {
             "A": {
               "vehicles": 43,
-              "mean_travel_time_s": 17.58
+              "mean_travel_time_s": 31.37
             },
             "B": {
               "vehicles": 43,
-              "mean_travel_time_s": 16.94
+              "mean_travel_time_s": 26.76
             }
           }
         }
@@ -7815,7 +7815,7 @@
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.2
+              "mean_travel_time_s": 20.24
             }
           }
         }
@@ -7915,11 +7915,11 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 3.88
+              "mean_travel_time_s": 3.72
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 3.61
+              "mean_travel_time_s": 3.75
             }
           }
         }
@@ -7955,7 +7955,7 @@
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 3.87
+              "mean_travel_time_s": 3.91
             }
           }
         }
@@ -8031,11 +8031,11 @@
           "scenarios": {
             "A": {
               "vehicles": 288,
-              "mean_travel_time_s": 14.81
+              "mean_travel_time_s": 14.8
             },
             "B": {
               "vehicles": 288,
-              "mean_travel_time_s": 14.81
+              "mean_travel_time_s": 14.8
             }
           }
         }
@@ -8075,11 +8075,11 @@
           "scenarios": {
             "A": {
               "vehicles": 30,
-              "mean_travel_time_s": 6.64
+              "mean_travel_time_s": 6.68
             },
             "B": {
               "vehicles": 30,
-              "mean_travel_time_s": 6.67
+              "mean_travel_time_s": 6.65
             }
           }
         }
@@ -8107,11 +8107,11 @@
           "scenarios": {
             "A": {
               "vehicles": 3,
-              "mean_travel_time_s": 8.88
+              "mean_travel_time_s": 8.48
             },
             "B": {
               "vehicles": 3,
-              "mean_travel_time_s": 8.49
+              "mean_travel_time_s": 8.78
             }
           }
         }
@@ -8143,11 +8143,11 @@
           "scenarios": {
             "A": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.29
+              "mean_travel_time_s": 7.34
             },
             "B": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.31
+              "mean_travel_time_s": 7.35
             }
           }
         }
@@ -8183,7 +8183,7 @@
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 6.43
+              "mean_travel_time_s": 6.47
             }
           }
         }
@@ -8215,11 +8215,11 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 14.93
+              "mean_travel_time_s": 15.04
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 14.98
+              "mean_travel_time_s": 15.08
             }
           }
         }
