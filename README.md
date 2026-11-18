@@ -183,7 +183,7 @@ cd apps/api; ..\..\.venv\Scripts\python -m pytest   # API-то
 </td>
 <td align="center" width="50%">
 <img src="https://github.com/VATenev23.png?size=160" width="96" alt=""><br>
-<a href="https://github.com/VATenev23"><b>Валери</b></a><br>
+<a href="https://github.com/VATenev23"><b>Валери Тенев</b></a><br>
 <sub>Симулация, данни и работници</sub><br>
 <sub><code>packages/simulation</code> · <code>apps/worker</code> · <code>data</code></sub>
 </td>
