@@ -512,3 +512,15 @@ def test_success_after_a_retry_clears_the_old_error(client, db):
     row = job_row(db, job_id)
     assert (row.status, row.error_code, row.attempts) == ("succeeded", None, 2)
     assert experiment_row(db, experiment).status == "succeeded"
+
+
+def test_a_requeued_job_shows_no_old_error(client, db):
+    """Waiting for its next attempt, the job isn't failed: the reason stays in job_attempts."""
+    _, token = add_worker(db)
+    _, (job_id,) = add_experiment(db)
+    first = claim(client, token)
+    body = {**attempt(first), "error_code": "worker_io_error", "error_message": "disk full", "retryable": True}
+    assert client.post(f"/internal/jobs/{job_id}/fail", json=body, headers=auth(token)).json() == {"status": "queued"}
+    row = job_row(db, job_id)
+    assert (row.status, row.error_code, row.error_message) == ("queued", None, None)
+    assert attempts_of(db, job_id) == [(1, "failed", "worker_io_error", "w1")]

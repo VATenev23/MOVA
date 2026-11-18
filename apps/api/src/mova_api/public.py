@@ -34,7 +34,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from . import comparison, regions, search, storage
+from . import comparison, queue, regions, search, storage
 from .auth import ChangingUserDep, CurrentUser, UserDep
 from .config import get_settings
 from .db import get_session
@@ -440,6 +440,10 @@ def shared_comparison(token: str, db: SessionDep, response: Response):
 
 
 def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> ExperimentOut:
+    # A dead worker's job goes back to the queue here too, not only when another
+    # worker claims: with no worker left, the site then says "чака работник"
+    # instead of "изчислява се" forever. Committed below.
+    queue.sweep_expired(db)
     row = db.execute(text("""
         SELECT e.id, e.created_by, e.kind, e.status, e.plan, e.created_at, e.finished_at,
                s.id AS scenario_id, s.name AS scenario_name, r.slug

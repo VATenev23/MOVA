@@ -278,3 +278,16 @@ def test_other_users_cant_see_my_runs_but_an_admin_can(db):
     assert [e["id"] for e in mine.get("/api/experiments").json()] == [experiment["id"]]
     # Someone else's scenario can't be run either.
     assert other.post("/api/experiments", json={"scenario_id": experiment["scenario_id"]}).status_code == 404
+
+
+def test_a_dead_workers_job_waits_again_even_with_no_worker_left(db):
+    """The status poll itself sweeps expired leases (queue.sweep_expired), so nothing stays "running" forever."""
+    client = logged_in()
+    experiment = start(client)
+    with db() as s:
+        worker = s.execute(text("SELECT id FROM workers")).scalar_one()
+        queue.claim(s, worker, 60)  # the worker takes A, then dies
+        s.execute(text("UPDATE jobs SET lease_expires_at = now() - interval '1 second' WHERE status = 'running'"))
+        s.commit()
+    jobs = client.get(f"/api/experiments/{experiment['id']}").json()["jobs"]
+    assert [(j["key"], j["status"]) for j in jobs] == [("A", "queued"), ("B", "queued")]
