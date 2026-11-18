@@ -38,7 +38,7 @@ import sumolib
 from .accounting import compare_groups
 from .contract import CONTRACT_FILE, comparison_document, street_features, write_comparison
 from .interventions import CATALOG_FILE, load_catalog
-from .netlookup import edges_of_way
+from .netlookup import edges_of_way, junction
 from .osm_demand import BBox, read_osm, study_area_flows
 from .pipeline import NetworkSource, Scenario, SimulationSettings, run_scenario, sha256, write_json
 from .stage0 import _git_revision, print_changes, print_report
@@ -144,13 +144,29 @@ def build_network(sumo: Sumo, region_dir: Path, region: dict, fixes: dict) -> Pa
         for edge in edges:
             ET.SubElement(patch, "edge", {"id": edge, "numLanes": str(fix["lanes"])})
     ET.ElementTree(patch).write(region_dir / "generated" / "fixes.edg.xml", encoding="utf-8")
+    # Traffic lights the import dropped (--tls.discard-simple removes pedestrian
+    # signals, and sometimes a real junction light with them): a node patch.
+    lights = ET.Element("nodes")
+    light_ids = []
+    for fix in fixes.get("add_traffic_lights", []):
+        node = junction(imported, fix["osm_node"])
+        if node.getType().startswith("traffic_light"):
+            raise ValueError(f"add_traffic_lights: {node.getID()} is already a traffic light; drop the fix")
+        ET.SubElement(lights, "node", {"id": node.getID(), "type": "traffic_light", "tlType": fix.get("tl_type", "actuated")})
+        light_ids.append(node.getID())
+    ET.ElementTree(lights).write(region_dir / "generated" / "fixes.nod.xml", encoding="utf-8")
     log.append(sumo.run("netconvert", [
         "--sumo-net-file", "generated/osm.net.xml",
         "--edge-files", "generated/fixes.edg.xml",
+        "--node-files", "generated/fixes.nod.xml",
         "--remove-edges.explicit", ",".join(removed),
         "--output-file", "generated/base.net.xml",
     ], cwd=region_dir))
     (region_dir / "generated" / "netconvert.log").write_text("\n".join(log), encoding="utf-8")
+    fixed = sumolib.net.readNet(str(region_dir / "generated" / "base.net.xml"))
+    for node_id in light_ids:  # netconvert ignores a patch it can't apply; check it took
+        if not fixed.getNode(node_id).getType().startswith("traffic_light"):
+            raise ValueError(f"add_traffic_lights: {node_id} did not become a traffic light")
     return region_dir / "generated" / "base.net.xml"
 
 
