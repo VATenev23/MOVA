@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Намери варианти: 9 мерки и двойки при три нива на трафика, 33 пускания. Всяка мярка получава присъда. C2, C1a и C4 са по-бавни от само затварянето, а другите шест създават задръствания. Извод: нито една мярка не е по-добра от само затварянето.">
+  <rect width="1280" height="460" rx="24" fill="#17233a"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="60" y="64" fill="#7dd3fc" font-size="15" font-weight="700" letter-spacing="3">НАМЕРИ ВАРИАНТИ</text>
+    <text x="60" y="100" fill="#eef4ff" font-size="24" font-weight="800">9 мерки и двойки × трафик 0,8 / 1,0 / 1,2 = 33 пускания</text>
+
+    <!-- progress -->
+    <rect x="60" y="124" width="560" height="12" rx="6" fill="#22324d"/>
+    <rect x="60" y="124" width="0" height="12" rx="6" fill="#eef4ff">
+      <animate attributeName="width" values="0;560;560;0" keyTimes="0;0.45;0.97;1" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <text x="640" y="135" fill="#9fb1cf" font-size="15">
+      <tspan>изчислява се…<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.44;0.45;0.99;1" dur="10s" repeatCount="indefinite"/></tspan>
+    </text>
+    <text x="640" y="135" fill="#99f6e4" font-size="15" font-weight="700" opacity="0">33 от 33 · 103 сек на един работник
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.45;0.46;0.97;1" dur="10s" repeatCount="indefinite"/>
+    </text>
+
+    <!-- verdicts, one by one -->
+    <g font-size="17">
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.1;0.12;0.97;1" dur="10s" repeatCount="indefinite"/>
+        <rect x="60" y="164" width="560" height="44" rx="8" fill="#22324d"/>
+        <text x="80" y="192" fill="#eef4ff" font-weight="700">C2 · предимство по обхода</text>
+        <text x="600" y="192" fill="#ffc580" font-weight="700" text-anchor="end">+6,0 сек спрямо B</text></g>
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.16;0.18;0.97;1" dur="10s" repeatCount="indefinite"/>
+        <rect x="60" y="216" width="560" height="44" rx="8" fill="#22324d"/>
+        <text x="80" y="244" fill="#eef4ff" font-weight="700">C1a · временен светофар</text>
+        <text x="600" y="244" fill="#ffc580" font-weight="700" text-anchor="end">+10,9 сек спрямо B</text></g>
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.22;0.24;0.97;1" dur="10s" repeatCount="indefinite"/>
+        <rect x="60" y="268" width="560" height="44" rx="8" fill="#22324d"/>
+        <text x="80" y="296" fill="#eef4ff" font-weight="700">C4 · забрана за ляв завой</text>
+        <text x="600" y="296" fill="#ffc580" font-weight="700" text-anchor="end">+19,5 сек спрямо B</text></g>
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.28;0.3;0.97;1" dur="10s" repeatCount="indefinite"/>
+        <rect x="60" y="320" width="560" height="44" rx="8" fill="#22324d"/>
+        <text x="80" y="348" fill="#eef4ff" font-weight="700">C1b, C3 и 4 двойки</text>
+        <text x="600" y="348" fill="#ff8a96" font-weight="700" text-anchor="end">задръстване · никога</text></g>
+      <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.34;0.36;0.97;1" dur="10s" repeatCount="indefinite"/>
+        <rect x="60" y="372" width="560" height="44" rx="8" fill="#22324d"/>
+        <text x="80" y="400" fill="#eef4ff" font-weight="700">трафик 1,2</text>
+        <text x="600" y="400" fill="#9fb1cf" font-weight="700" text-anchor="end">дори B задръства: извън обхвата</text></g>
+    </g>
+
+    <!-- the honest conclusion -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.55;0.97;1" dur="10s" repeatCount="indefinite"/>
+      <rect x="680" y="164" width="540" height="252" rx="16" fill="#0d1526" stroke="#eef4ff" stroke-width="2"/>
+      <text x="710" y="210" fill="#7dd3fc" font-size="15" font-weight="700" letter-spacing="3">ЧЕСТЕН ИЗВОД</text>
+      <text x="710" y="252" fill="#eef4ff" font-size="25" font-weight="800">Нито една мярка не помага</text>
+      <text x="710" y="284" fill="#eef4ff" font-size="25" font-weight="800">повече от самото затваряне.</text>
+      <text x="710" y="330" fill="#9fb1cf" font-size="16">Мярка, която задръства или откъсва</text>
+      <text x="710" y="354" fill="#9fb1cf" font-size="16">част от квартала, никога не се препоръчва.</text>
+      <text x="710" y="390" fill="#9fb1cf" font-size="16">Иначе до 3 финалисти се пускат отново с нови seed-ове.</text>
+    </g>
+  </g>
+</svg>

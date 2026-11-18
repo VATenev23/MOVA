@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Колите минават по улица Петрова нива. Улицата се затваря с бариера и колите тръгват по обходните улици, които стават по-натоварени.">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="barrier" width="28" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#ff4d5e"/><rect x="14" width="14" height="14" fill="#ffffff"/>
+    </pattern>
+    <path id="main" d="M640 250 L1220 250"/>
+    <path id="detour" d="M640 250 L700 250 L760 150 L1000 150 L1080 250 L1220 250"/>
+  </defs>
+
+  <rect width="1280" height="420" rx="24" fill="#17233a"/>
+
+  <!-- blocks and minor streets -->
+  <g fill="#22324d">
+    <rect x="660" y="40" width="80" height="80" rx="6"/><rect x="780" y="40" width="110" height="80" rx="6"/>
+    <rect x="930" y="40" width="70" height="80" rx="6"/><rect x="1040" y="40" width="160" height="80" rx="6"/>
+    <rect x="660" y="290" width="130" height="90" rx="6"/><rect x="830" y="290" width="90" height="90" rx="6"/>
+    <rect x="960" y="290" width="120" height="90" rx="6"/><rect x="1120" y="290" width="90" height="90" rx="6"/>
+    <rect x="790" y="180" width="180" height="40" rx="6"/>
+  </g>
+  <g stroke="#3d5376" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M760 20 L760 400"/><path d="M1000 20 L1000 400"/><path d="M640 150 L1240 150"/><path d="M640 350 L1240 350"/>
+  </g>
+
+  <!-- the detour: lights up amber after the closure -->
+  <use href="#detour" stroke="#50689a" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#detour" stroke="#ffa940" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.45;0.55;0.95;1" dur="8s" repeatCount="indefinite"/>
+  </use>
+
+  <!-- Петрова нива -->
+  <use href="#main" stroke="#dfe6f2" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#glow)">
+    <animate attributeName="stroke" values="#dfe6f2;#dfe6f2;#4d6286;#4d6286;#dfe6f2" keyTimes="0;0.45;0.5;0.95;1" dur="8s" repeatCount="indefinite"/>
+  </use>
+  <text x="1120" y="282" fill="#9fb1cf" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Петрова нива</text>
+
+  <!-- the barrier -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.47;0.95;1" dur="8s" repeatCount="indefinite"/>
+    <rect x="860" y="236" width="140" height="28" rx="4" fill="url(#barrier)" stroke="#ffffff" stroke-width="3"/>
+    <rect x="852" y="196" width="156" height="30" rx="6" fill="#0d1526" stroke="#ff4d5e" stroke-width="2"/>
+    <text x="930" y="217" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Затворено</text>
+  </g>
+
+  <!-- cars on Петрова нива, before the closure -->
+  <g fill="#ffffff">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.44;0.46;0.98;1" dur="8s" repeatCount="indefinite"/>
+    <circle r="7"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#main"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#main"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#main"/></animateMotion></circle>
+  </g>
+  <!-- the same cars on the detour, after the closure -->
+  <g fill="#ffa940" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.53;0.95;1" dur="8s" repeatCount="indefinite"/>
+    <circle r="7"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#detour"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#detour"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#detour"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite"><mpath href="#detour"/></animateMotion></circle>
+  </g>
+
+  <!-- text -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="96" fill="#7dd3fc" font-size="16" font-weight="700" letter-spacing="3">MOVA</text>
+    <text x="64" y="150" fill="#eef4ff" font-size="38" font-weight="800">Затваряш улица?</text>
+    <text x="64" y="196" fill="#eef4ff" font-size="24" font-weight="600">Виж кой губи и кой печели,</text>
+    <text x="64" y="228" fill="#eef4ff" font-size="24" font-weight="600">преди да се е случило.</text>
+    <text x="64" y="292" fill="#9fb1cf" font-size="17">Симулация със SUMO върху истинската карта</text>
+    <text x="64" y="318" fill="#9fb1cf" font-size="17">на ж.к. Меден рудник, Бургас.</text>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.6;0.95;1" dur="8s" repeatCount="indefinite"/>
+      <rect x="64" y="344" width="400" height="40" rx="8" fill="#0d1526" stroke="#ffa940" stroke-width="1.5"/>
+      <text x="84" y="370" fill="#ffc580" font-size="17" font-weight="700">+18,6 сек средно · до +414 коли по обхода</text>
+    </g>
+  </g>
+</svg>
