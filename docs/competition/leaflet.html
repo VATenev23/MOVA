@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>MOVA — диплянка</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<!--
+  Диплянка за турнира (седмица 4): A4 хоризонтално, две страни, сгъва се на три.
+  Печат: Chrome/Edge → Печат → A4, Хоризонтално, Полета: Няма, „Графики на фона“ включено,
+  двустранно с обръщане по късата страна. Числата са от истински пускания (docs/competition/documentation.md).
+-->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --navy: #17233a;
+    --navy-2: #22324d;
+    --ice: #eef4ff;
+    --ink: #142033;
+    --soft: #4a5872;
+    --amber: #d9620b;
+    --cyan: #0e7490;
+    --red: #e23d4f;
+    --line: #d5deeb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #8a94a6; }
+  body { font-family: Manrope, "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  .sheet {
+    width: 297mm; height: 210mm; margin: 10mm auto; background: #fff;
+    display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.25); page-break-after: always; break-after: page;
+  }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+  .panel { padding: 12mm 10mm; position: relative; display: flex; flex-direction: column; gap: 4mm; }
+  .panel + .panel { border-left: 0.3mm dashed var(--line); }
+  .dark { background: var(--navy); color: var(--ice); border-left: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: 15pt; font-weight: 800; letter-spacing: .02em; }
+  h3 { font-size: 10.5pt; font-weight: 800; }
+  p, li { font-size: 9.5pt; line-height: 1.45; }
+  ul, ol { margin: 0; padding-left: 5mm; display: grid; gap: 1.5mm; }
+  .kicker { font-size: 8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+  .dark .kicker { color: #7dd3fc; }
+  .muted { color: var(--soft); }
+  .dark .muted { color: #a9b8d3; }
+
+  /* Front cover */
+  .cover { justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 4mm; }
+  .brand img { width: 16mm; height: 16mm; border-radius: 2mm; }
+  .brand h1 { font-size: 30pt; font-weight: 800; letter-spacing: .18em; }
+  .cover .claim { font-size: 19pt; font-weight: 800; line-height: 1.2; }
+  .cover .claim em { font-style: normal; color: #fbbf77; }
+  .barrier { height: 4mm; background: repeating-linear-gradient(90deg, var(--red) 0 7mm, #fff 7mm 12mm); border-radius: 1mm; }
+  .event { font-size: 8.5pt; line-height: 1.5; }
+
+  /* A, B, C */
+  .abc { display: grid; gap: 2.5mm; }
+  .abc div { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; align-items: start; }
+  .key { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 1.5mm; background: var(--navy); color: var(--ice); font-weight: 800; font-size: 11pt; }
+  .shot { width: 100%; border-radius: 2mm; border: 0.3mm solid var(--line); display: block; }
+  .stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+  .stat div { background: #f2f6fc; border-radius: 2mm; padding: 2.5mm; }
+  .stat b { display: block; font-size: 12pt; font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .stat span { font-size: 7.5pt; color: var(--soft); line-height: 1.3; display: block; }
+  .card { border: 0.4mm solid var(--navy); border-radius: 2mm; padding: 3mm; display: grid; gap: 1.5mm; }
+  .card .row { display: flex; justify-content: space-between; font-size: 9pt; }
+  .card .row b { font-weight: 800; }
+  .good { color: var(--cyan); }
+  .bad { color: var(--amber); }
+  .note { font-size: 8pt; color: var(--soft); line-height: 1.4; border-left: 1mm solid var(--amber); padding-left: 2.5mm; }
+  .arch { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.4pt; line-height: 1.35; white-space: pre; background: var(--navy-2); color: var(--ice); border-radius: 2mm; padding: 3mm; }
+  .qr { width: 30mm; height: 30mm; border: 0.5mm dashed #a9b8d3; border-radius: 2mm; display: grid; place-items: center; font-size: 7.5pt; text-align: center; color: #a9b8d3; }
+  .tech { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .tech span { font-size: 7.5pt; font-weight: 600; padding: .8mm 2mm; border-radius: 5mm; background: rgba(238,244,255,.12); }
+  .foot { margin-top: auto; font-size: 7.5pt; }
+</style>
+</head>
+<body>
+
+<!-- Side 1 (outside): inner flap · back · front cover -->
+<section class="sheet">
+  <div class="panel">
+    <p class="kicker">Разпределено приложение</p>
+    <h2>Много компютри, едно сравнение</h2>
+    <p>Сайтът не смята сам. „Пусни“ записва задачи, а <b>работници</b> на различни компютри ги вземат и пускат SUMO.</p>
+    <div class="arch">браузър ─HTTPS─▶ сайт + API ◀─▶ PostgreSQL
+                    ▲   опашка от задачи
+       ┌────────────┴────────────┐
+   работник 1             работник 2
+   (SUMO)                 (друг компютър)</div>
+    <ul>
+      <li>Задача не може да се вземе два пъти.</li>
+      <li>Ако работник спре, задачата минава към друг след 45 сек. Резултатът се приема <b>точно веднъж</b>.</li>
+      <li>Еднакви входни файлове (SHA-256), seed и версия на SUMO, иначе няма сравнение.</li>
+      <li>Търсенето на варианти дели 45 симулации между работниците.</li>
+    </ul>
+    <p class="note">Честност: всяко очаквано пътуване се отчита. Ако броят не се събира, не показваме числа.</p>
+  </div>
+
+  <div class="panel dark">
+    <p class="kicker">Опитайте</p>
+    <h2>Отворете MOVA</h2>
+    <div class="qr">QR към<br>онлайн версията</div>
+    <p>https://…</p>
+    <p class="muted">Тестов акаунт получавате от отбора. Без вход се отваря само споделен резултат.</p>
+    <h3>Технологии</h3>
+    <div class="tech">
+      <span>Eclipse SUMO</span><span>OpenStreetMap</span><span>Python</span><span>FastAPI</span>
+      <span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>MapLibre</span><span>Docker</span><span>Caddy</span>
+    </div>
+    <div class="foot muted">
+      Отбор: … · … (Валери) · … (Ивета)<br>
+      Ръководител: …<br>
+      Код (GNU GPL v3): github.com/VATenev23/MOVA<br>
+      Данни за картата © OpenStreetMap, ODbL
+    </div>
+  </div>
+
+  <div class="panel dark cover">
+    <div class="brand">
+      <img src="../../apps/web/public/logo.png" alt="">
+      <h1>MOVA</h1>
+    </div>
+    <div>
+      <p class="claim">Затваряте улица?<br><em>Вижте кой губи и кой печели,</em> преди да е станало.</p>
+    </div>
+    <div class="barrier" aria-hidden="true"></div>
+    <p class="event muted">
+      Симулация на трафика върху истинската карта на квартала.<br>
+      Национален есенен турнир по ИТ „Джон Атанасов“ 2026<br>
+      Разпределени приложения
+    </p>
+  </div>
+</section>
+
+<!-- Side 2 (inside): problem · how it works · find variants -->
+<section class="sheet">
+  <div class="panel">
+    <p class="kicker">Задачата</p>
+    <h2>Една затворена улица</h2>
+    <p>Когато улица се затвори за ремонт, пешеходна зона или училище, колите търсят друг път. Едни губят минути, други не усещат нищо, а съседна улица внезапно става натоварена.</p>
+    <p>Обикновено това се разбира <b>след</b> затварянето.</p>
+    <h3>Нашият казус</h3>
+    <p>ж.к. Меден рудник, Бургас: ул. Петрова нива, 346 м, двулентова, еднопосочна към центъра. Сутрешен пик, 901 пътувания с кола.</p>
+    <div class="stat">
+      <div><b>+13,5 сек</b><span>средно губи едно пътуване при затварянето</span></div>
+      <div><b>+414</b><span>коли повече по най-натоварената обходна улица</span></div>
+      <div><b>901/901</b><span>пътувания пристигат</span></div>
+    </div>
+    <p class="note">Работен модел: картата е истинска, трафикът е допуснат, не е измерен. Резултатите са сценарии за обсъждане.</p>
+  </div>
+
+  <div class="panel">
+    <p class="kicker">Как работи</p>
+    <h2>A, B и C</h2>
+    <div class="abc">
+      <div><span class="key">A</span><p><b>Преди:</b> улицата е отворена.</p></div>
+      <div><span class="key">B</span><p><b>Затворено:</b> само затварянето.</p></div>
+      <div><span class="key">C</span><p><b>Вариант:</b> затварянето плюс малка мярка: светофар, предимство, забрана за завой.</p></div>
+    </div>
+    <p>Еднакво търсене на пътувания и в трите, затова разликата идва само от промяната.</p>
+    <img class="shot" src="assets/app-map.jpg" alt="Екран на MOVA с картата на Меден рудник">
+    <p class="muted" style="font-size:8pt">Синьо = по-малко коли, оранжево = повече. Кликнете улица за числата.</p>
+  </div>
+
+  <div class="panel">
+    <p class="kicker">Намери варианти</p>
+    <h2>Кое помага наистина?</h2>
+    <p>MOVA пробва всички мерки от каталога при <b>три нива на трафика</b> (0,8 / 1,0 / 1,2) и повтаря най-добрите с нови seed-ове.</p>
+    <div class="card">
+      <h3>Финалист: C2 · предимство по обхода Дъга – Петко Росен</h3>
+      <div class="row"><span>Средно време спрямо B</span><b class="good">−1,6 сек</b></div>
+      <div class="row"><span>Най-засегната група</span><b class="bad">+14,8 сек</b></div>
+      <div class="row"><span>По-бързо от B</span><b>в 4 от 6 пускания</b></div>
+    </div>
+    <p>Честно: печалбата е малка и е в рамките на случайните колебания. MOVA го казва, вместо да обещава чудо.</p>
+    <ul>
+      <li>Мярка, която откъсва част от квартала или създава задръстване, <b>никога</b> не се препоръчва.</li>
+      <li>За всяка отпаднала мярка пише защо.</li>
+      <li>Резултатът се споделя с линк само за четене.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
