@@ -45,7 +45,7 @@ def engine():
 @pytest.fixture
 def db(engine):
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE jobs, experiments, scenarios, regions, users, workers CASCADE"))
+        conn.execute(text("TRUNCATE job_attempts, jobs, experiments, scenarios, regions, users, workers CASCADE"))
     Session = sessionmaker(bind=engine)
 
     def session():
@@ -404,3 +404,111 @@ def test_an_old_attempt_cannot_upload(client, db, store):
                "Content-Type": "application/octet-stream"}
     response = client.put(f"/internal/jobs/{job_id}/artifacts/x.txt?sha256={'0' * 64}", content=b"x", headers=headers)
     assert response.status_code == 409 and response.json()["detail"] == {"reason": "not_current_attempt"}
+
+
+# --- recovery (brief §12.3, issue #23) -----------------------------------------
+
+def expire_lease(engine) -> None:
+    """What happens when a worker dies: no heartbeat, the lease runs out."""
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE jobs SET lease_expires_at = now() - interval '1 second' WHERE status = 'running'"))
+
+
+def attempts_of(engine, job_id: str) -> list[tuple]:
+    with engine.connect() as conn:
+        return [tuple(r) for r in conn.execute(text("""
+            SELECT a.number, a.outcome, a.error_code, w.name FROM job_attempts a JOIN workers w ON w.id = a.worker_id
+            WHERE a.job_id = :j ORDER BY a.number
+        """), {"j": job_id})]
+
+
+def test_an_expired_lease_goes_back_to_the_queue(client, db):
+    _, dead = add_worker(db, "dead")
+    _, alive = add_worker(db, "alive")
+    _, (job_id,) = add_experiment(db)
+    first = claim(client, dead)
+    expire_lease(db)
+
+    second = claim(client, alive)  # the claim sweeps the expired lease first
+    assert second["job_id"] == job_id and second["attempt"] == 2
+    assert second["attempt_id"] != first["attempt_id"]
+    assert attempts_of(db, job_id) == [(1, "lease_expired", None, "dead"), (2, "running", None, "alive")]
+
+    late = client.post(f"/internal/jobs/{job_id}/complete", json={**attempt(first), "result": {"from": "dead"}},
+                       headers=auth(dead))
+    assert late.status_code == 409 and late.json()["detail"] == {"reason": "not_current_attempt"}
+    done = client.post(f"/internal/jobs/{job_id}/complete", json={**attempt(second), "result": {"from": "alive"}},
+                       headers=auth(alive))
+    assert done.json() == {"status": "succeeded"}
+    assert job_row(db, job_id).result == {"from": "alive"}  # accepted exactly once, from the live attempt
+    assert attempts_of(db, job_id)[-1] == (2, "succeeded", None, "alive")
+
+
+def test_a_live_lease_is_never_taken_away(client, db):
+    _, token = add_worker(db)
+    _, (first_job, second_job) = add_experiment(db, jobs=2)
+    claim(client, token)
+    assert claim(client, token)["job_id"] == second_job
+    row = job_row(db, first_job)
+    assert (row.status, row.attempts) == ("running", 1)
+
+
+def test_after_three_lost_leases_the_job_fails(client, db):
+    _, token = add_worker(db)
+    experiment, (job_id,) = add_experiment(db)
+    for _ in range(3):
+        claim(client, token)
+        expire_lease(db)
+    assert client.post("/internal/worker/claim", json={}, headers=auth(token)).status_code == 204
+    row = job_row(db, job_id)
+    assert (row.status, row.attempts, row.error_code) == ("failed", 3, "lease_expired")
+    assert "3 attempts" in row.error_message
+    assert [a[1] for a in attempts_of(db, job_id)] == ["lease_expired"] * 3
+    assert experiment_row(db, experiment).status == "failed"
+
+
+def test_only_a_temporary_failure_is_tried_again(client, db):
+    _, token = add_worker(db)
+    experiment, (job_id,) = add_experiment(db)
+    first = claim(client, token)
+    temporary = {**attempt(first), "error_code": "worker_io_error", "error_message": "disk full", "retryable": True}
+    assert client.post(f"/internal/jobs/{job_id}/fail", json=temporary, headers=auth(token)).json() == \
+        {"status": "queued"}
+    # Sent again (lost reply): the same answer.
+    assert client.post(f"/internal/jobs/{job_id}/fail", json=temporary, headers=auth(token)).json() == \
+        {"status": "queued"}
+    beat = client.post(f"/internal/jobs/{job_id}/heartbeat", json=attempt(first), headers=auth(token))
+    assert beat.status_code == 409 and beat.json()["detail"] == {"reason": "attempt_ended"}
+    assert experiment_row(db, experiment).status == "running"
+
+    second = claim(client, token)
+    assert second["attempt"] == 2
+    permanent = {**attempt(second), "error_code": "netconvert_exit_1", "error_message": "invalid network"}
+    assert client.post(f"/internal/jobs/{job_id}/fail", json=permanent, headers=auth(token)).json() == \
+        {"status": "failed"}
+    assert attempts_of(db, job_id) == [(1, "failed", "worker_io_error", "w1"), (2, "failed", "netconvert_exit_1", "w1")]
+    assert experiment_row(db, experiment).status == "failed"
+
+
+def test_a_temporary_failure_on_the_last_attempt_fails(client, db):
+    _, token = add_worker(db)
+    _, (job_id,) = add_experiment(db)
+    with db.begin() as conn:
+        conn.execute(text("UPDATE jobs SET max_attempts = 1"))
+    job = claim(client, token)
+    body = {**attempt(job), "error_code": "worker_io_error", "retryable": True}
+    assert client.post(f"/internal/jobs/{job_id}/fail", json=body, headers=auth(token)).json() == {"status": "failed"}
+    assert job_row(db, job_id).status == "failed"
+
+
+def test_success_after_a_retry_clears_the_old_error(client, db):
+    _, token = add_worker(db)
+    experiment, (job_id,) = add_experiment(db)
+    first = claim(client, token)
+    client.post(f"/internal/jobs/{job_id}/fail", json={**attempt(first), "error_code": "worker_io_error",
+                                                       "retryable": True}, headers=auth(token))
+    second = claim(client, token)
+    client.post(f"/internal/jobs/{job_id}/complete", json={**attempt(second), "result": {}}, headers=auth(token))
+    row = job_row(db, job_id)
+    assert (row.status, row.error_code, row.attempts) == ("succeeded", None, 2)
+    assert experiment_row(db, experiment).status == "succeeded"

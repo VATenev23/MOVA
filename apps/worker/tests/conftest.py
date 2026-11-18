@@ -48,6 +48,10 @@ def api(tmp_path_factory):
     storage = tmp_path_factory.mktemp("storage")
     os.environ["DATABASE_URL"] = URL
     os.environ["STORAGE_DIR"] = str(storage)
+    # Short leases so the recovery tests don't wait 45 s for a dead worker's
+    # lease to run out; heartbeats come often enough to keep live jobs.
+    os.environ["LEASE_SECONDS"] = "3"
+    os.environ["HEARTBEAT_SECONDS"] = "1"
     from mova_api.config import get_settings
     from mova_api.db import get_engine
 
@@ -88,7 +92,7 @@ class Api:
         from sqlalchemy import text
 
         with self.engine.begin() as conn:
-            conn.execute(text("TRUNCATE jobs, experiments, scenarios, regions, users, workers CASCADE"))
+            conn.execute(text("TRUNCATE job_attempts, jobs, experiments, scenarios, regions, users, workers CASCADE"))
 
     def worker_token(self, name="test-worker") -> str:
         from mova_api import workers
@@ -128,6 +132,16 @@ class Api:
 
         with self.engine.connect() as conn:
             return conn.execute(text("SELECT * FROM jobs WHERE id = :j"), {"j": job_id}).one()
+
+    def attempts(self, job_id) -> list[tuple]:
+        """(number, outcome, worker name) for every claim of the job."""
+        from sqlalchemy import text
+
+        with self.engine.connect() as conn:
+            return [tuple(r) for r in conn.execute(text("""
+                SELECT a.number, a.outcome, w.name FROM job_attempts a JOIN workers w ON w.id = a.worker_id
+                WHERE a.job_id = :j ORDER BY a.number
+            """), {"j": job_id})]
 
     def experiment_status(self, experiment_id) -> str:
         from sqlalchemy import text

@@ -9,7 +9,20 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, Index, Integer, MetaData, String, Text, func, text
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -159,6 +172,32 @@ class Worker(Base):
     created_at: Mapped[datetime] = _created_at()
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+ATTEMPT_OUTCOMES = ("running", "succeeded", "failed", "lease_expired")
+
+
+class JobAttempt(Base):
+    """One claim of a job by a worker, and how it ended (brief §12.3, §13.1).
+
+    The jobs row only shows the current attempt; this keeps every one, so a
+    lost worker, a retry or a late result can be shown afterwards.
+    """
+
+    __tablename__ = "job_attempts"
+    __table_args__ = (
+        CheckConstraint(_in("outcome", ATTEMPT_OUTCOMES), name="outcome_known"),
+        UniqueConstraint("job_id", "number", name="uq_job_attempts_job_id_number"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)  # = jobs.attempt_id at claim time
+    job_id: Mapped[UUID] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    worker_id: Mapped[UUID] = mapped_column(ForeignKey("workers.id"))
+    number: Mapped[int] = mapped_column(Integer)  # 1, 2, 3
+    outcome: Mapped[str] = mapped_column(String(16), server_default="running")
+    error_code: Mapped[str | None] = mapped_column(Text)
+    claimed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Job(Base):

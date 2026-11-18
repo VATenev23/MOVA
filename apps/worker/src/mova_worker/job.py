@@ -88,7 +88,9 @@ def process(client: ApiClient, job: dict, sumo: Sumo, work_dir: Path, log=print)
     except SumoToolError as error:
         return _fail(client, job, f"{error.tool}_exit_{error.returncode}", error.output)
     except ApiError:
-        raise  # the API is unreachable: the lease will run out and the job goes back (#23)
+        raise  # the API is unreachable: the lease will run out and the job goes back to the queue
+    except OSError as error:  # disk full, a file the OS wouldn't open: may work next time
+        return _fail(client, job, "worker_io_error", f"{type(error).__name__}: {error}", retryable=True)
     except Exception:  # anything else is a bug in the worker; report it, don't hide it
         return _fail(client, job, "worker_error", traceback.format_exc())
     finally:
@@ -194,9 +196,9 @@ class Heartbeat(threading.Thread):
         self._stop.set()
 
 
-def _fail(client: ApiClient, job: dict, code: str, message: str) -> Outcome:
+def _fail(client: ApiClient, job: dict, code: str, message: str, retryable: bool = False) -> Outcome:
     try:
-        return Outcome(client.fail(job, code[:64], message[-MAX_MESSAGE:]), code)
+        return Outcome(client.fail(job, code[:64], message[-MAX_MESSAGE:], retryable), code)
     except ApiConflict as conflict:
         return Outcome("abandoned", conflict.reason)
 
