@@ -14,6 +14,7 @@ from pathlib import Path
 import sumolib
 
 from . import interventions as iv
+from .access import check_access
 from .accounting import (
     ALL_GROUPS,
     GroupMetrics,
@@ -170,6 +171,9 @@ def run_scenario(
         ], cwd=out_dir)))
         patched = _read_net(out_dir / net)
         iv.check_network(closed, patched, patch)
+        # Rule 4 (decision 0002): no intervention may cut anyone off. Checked
+        # before routing, so a rejected candidate costs no simulation time.
+        check_access(closed, patched, source.trips)
         additional += iv.write_lights(patched, patch, out_dir)
         write_json(out_dir / iv.TABLE_FILE, {
             "interventions": [i.code for i in scenario.interventions],

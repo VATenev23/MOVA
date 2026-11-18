@@ -303,6 +303,32 @@ def _round_preserving_total(values: dict) -> dict:
     return {k: n for k, n in floors.items() if n}
 
 
+@dataclass
+class PreparedRegion:
+    """Everything a run needs before the first scenario: network, closure and demand."""
+
+    osm_source: dict
+    fixes: dict
+    base_net: Path  # generated/base.net.xml
+    net: sumolib.net.Net
+    closed: list[str]  # SUMO edges of the closed OSM way
+    demand: dict  # summary in which every home is counted (generated/trips.xml is written)
+
+
+def prepare_region(region_dir: Path, region: dict, sumo: Sumo, refetch: bool = False) -> PreparedRegion:
+    """Steps 1-4 of the module docstring: download once, build the network, find the closure, write the trips."""
+    if refetch or not (region_dir / "raw" / "osm.xml").exists():
+        print(f"Downloading OpenStreetMap data for {region['id']} ...")
+        fetch_osm(region, region_dir / "raw")
+    osm_source = json.loads((region_dir / "raw" / "osm.json").read_text(encoding="utf-8"))
+    fixes = json.loads((region_dir / "network-fixes.json").read_text(encoding="utf-8"))
+    base_net = build_network(sumo, region_dir, region, fixes)
+    net = sumolib.net.readNet(str(base_net))
+    closed = edges_of_way(net, region["closure"]["osm_way"])
+    demand = write_trips(net, region_dir, region, closed)
+    return PreparedRegion(osm_source, fixes, base_net, net, closed, demand)
+
+
 def run_region(
     region_dir: Path,
     out_root: Path,
@@ -323,15 +349,9 @@ def run_region(
     timings = {}
 
     started = time.perf_counter()
-    if refetch or not (region_dir / "raw" / "osm.xml").exists():
-        print(f"Downloading OpenStreetMap data for {region['id']} ...")
-        fetch_osm(region, region_dir / "raw")
-    osm_source = json.loads((region_dir / "raw" / "osm.json").read_text(encoding="utf-8"))
-    fixes = json.loads((region_dir / "network-fixes.json").read_text(encoding="utf-8"))
-    base_net = build_network(sumo, region_dir, region, fixes)
-    net = sumolib.net.readNet(str(base_net))
-    closed = edges_of_way(net, region["closure"]["osm_way"])
-    demand = write_trips(net, region_dir, region, closed)
+    prepared = prepare_region(region_dir, region, sumo, refetch)
+    osm_source, fixes, base_net = prepared.osm_source, prepared.fixes, prepared.base_net
+    net, closed, demand = prepared.net, prepared.closed, prepared.demand
     timings["build_s"] = round(time.perf_counter() - started, 2)
 
     source = NetworkSource(trips=region_dir / "generated" / "trips.xml", net=base_net)

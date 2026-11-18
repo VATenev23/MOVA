@@ -6,7 +6,7 @@ or a URL from them, only file hashes, edge ids and catalog codes:
     {
       "region": "meden-rudnik",
       "scenario": {"key": "C", "label": "...", "closed_edges": ["332219043"], "interventions": ["C1a"]},
-      "settings": {"end_s": 3600, "seed": 42},
+      "settings": {"end_s": 3600, "seed": 42, "demand_level": 1.0},   # demand_level: Find variants (0.8 / 1.0 / 1.2)
       "inputs": [
         {"role": "net", "name": "base.net.xml", "sha256": "..."},
         {"role": "trips", "name": "trips.xml", "sha256": "..."},
@@ -30,6 +30,7 @@ from pathlib import Path
 
 import sumolib
 
+from simulation.access import AccessCutError
 from simulation.contract import read_edgedata, scenario_entry
 from simulation.interventions import InterventionError, load_catalog
 from simulation.pipeline import (
@@ -43,6 +44,7 @@ from simulation.pipeline import (
 )
 from simulation.stage0 import _git_revision
 from simulation.sumo import Sumo, SumoToolError
+from simulation.variants import scale_trips
 
 from .client import ApiClient, ApiConflict, ApiError
 
@@ -81,6 +83,8 @@ def process(client: ApiClient, job: dict, sumo: Sumo, work_dir: Path, log=print)
         return Outcome("abandoned", conflict.reason)
     except InputMismatch as error:
         return _fail(client, job, "input_hash_mismatch", str(error))
+    except AccessCutError as error:  # rule 4: a candidate that cuts someone off is rejected, with the pairs
+        return _fail(client, job, "cuts_access", str(error))
     except InterventionError as error:
         return _fail(client, job, "intervention_error", str(error))
     except ScenarioError as error:
@@ -124,7 +128,14 @@ def run(job: dict, inputs: dict[str, Path], out_dir: Path, sumo: Sumo) -> tuple[
     picked = load_catalog(inputs["catalog"]).pick(codes) if codes else ()
     scenario = Scenario(spec["key"], spec.get("label", spec["key"]), tuple(spec.get("closed_edges", [])), picked)
     simulation = SimulationSettings(end=settings.get("end_s", 3600), seed=settings.get("seed", 42))
-    source = NetworkSource(net=inputs["net"], trips=inputs["trips"])
+    trips = inputs["trips"]
+    level = settings.get("demand_level", 1.0)
+    if level != 1.0:
+        # Find variants runs every scenario at several traffic levels (brief §9).
+        # Scaling is deterministic, so every job at one level gets identical trips.
+        trips = out_dir.parent / "inputs" / f"trips_{round(level * 100):03d}.xml"
+        scale_trips(inputs["trips"], trips, level, settings.get("demand_seed", 42))
+    source = NetworkSource(net=inputs["net"], trips=trips)
     outcome = run_scenario(sumo, source, scenario, simulation, out_dir)
 
     entry = scenario_entry(outcome)
@@ -142,7 +153,8 @@ def run(job: dict, inputs: dict[str, Path], out_dir: Path, sumo: Sumo) -> tuple[
         "scenario": entry,
         "edges": read_edgedata(out_dir / EDGEDATA),
         "intervention_table": outcome.patch.table if outcome.patch else [],
-        "input_hashes": {item.name: sha256(item) for item in inputs.values()},
+        "input_hashes": {item.name: sha256(item) for item in [*inputs.values(), trips]},
+        "demand_level": level,
         "engine_version": sumo.version(),
         "application_revision": _git_revision(),
         "seeds": {"routing": simulation.seed, "simulation": simulation.seed},
