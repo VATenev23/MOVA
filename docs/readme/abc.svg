@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="Три сценария с еднакво търсене: A без промяна, B със затворена улица и C със затваряне плюс малка мярка. Рамка минава последователно през трите.">
+  <defs>
+    <pattern id="barrier" width="16" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ff4d5e"/><rect x="8" width="8" height="8" fill="#ffffff"/>
+    </pattern>
+    <g id="grid">
+      <rect width="320" height="150" rx="10" fill="#17233a"/>
+      <g fill="#22324d"><rect x="20" y="16" width="70" height="40" rx="4"/><rect x="120" y="16" width="80" height="40" rx="4"/><rect x="230" y="16" width="70" height="40" rx="4"/>
+        <rect x="20" y="100" width="90" height="36" rx="4"/><rect x="140" y="100" width="70" height="36" rx="4"/><rect x="240" y="100" width="60" height="36" rx="4"/></g>
+      <g stroke="#3d5376" stroke-width="4" fill="none"><path d="M105 0 V150"/><path d="M215 0 V150"/></g>
+    </g>
+  </defs>
+
+  <rect width="1280" height="380" rx="24" fill="#0f1a2c"/>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- A -->
+    <g transform="translate(70 60)">
+      <use href="#grid"/>
+      <path d="M0 78 H320" stroke="#dfe6f2" stroke-width="8"/>
+      <path d="M0 78 H105 L130 58 H195 L215 78" stroke="#4d6286" stroke-width="6" fill="none"/>
+      <rect x="0" y="176" width="44" height="44" rx="8" fill="#eef4ff"/><text x="22" y="206" fill="#17233a" font-size="22" font-weight="800" text-anchor="middle">A</text>
+      <text x="60" y="196" fill="#eef4ff" font-size="20" font-weight="700">Преди</text>
+      <text x="60" y="220" fill="#9fb1cf" font-size="15">улицата е отворена</text>
+      <text x="0" y="262" fill="#eef4ff" font-size="26" font-weight="800">142,9 сек</text>
+      <text x="0" y="286" fill="#9fb1cf" font-size="14">средно пътуване · 901 от 901 пристигат</text>
+    </g>
+    <!-- B -->
+    <g transform="translate(480 60)">
+      <use href="#grid"/>
+      <path d="M0 78 H320" stroke="#4d6286" stroke-width="8"/>
+      <rect x="130" y="70" width="70" height="16" fill="url(#barrier)"/>
+      <path d="M0 78 H105 L130 50 H195 L215 78 H320" stroke="#ffa940" stroke-width="7" fill="none" stroke-linejoin="round"/>
+      <rect x="0" y="176" width="44" height="44" rx="8" fill="#eef4ff"/><text x="22" y="206" fill="#17233a" font-size="22" font-weight="800" text-anchor="middle">B</text>
+      <text x="60" y="196" fill="#eef4ff" font-size="20" font-weight="700">Затворено</text>
+      <text x="60" y="220" fill="#9fb1cf" font-size="15">само затварянето</text>
+      <text x="0" y="262" fill="#ffc580" font-size="26" font-weight="800">+18,6 сек</text>
+      <text x="0" y="286" fill="#9fb1cf" font-size="14">спрямо A · колите тръгват по обхода</text>
+    </g>
+    <!-- C -->
+    <g transform="translate(890 60)">
+      <use href="#grid"/>
+      <path d="M0 78 H320" stroke="#4d6286" stroke-width="8"/>
+      <rect x="130" y="70" width="70" height="16" fill="url(#barrier)"/>
+      <path d="M0 78 H105 L130 50 H195 L215 78 H320" stroke="#ffa940" stroke-width="7" fill="none" stroke-linejoin="round"/>
+      <circle cx="130" cy="50" r="13" fill="#0d1526" stroke="#7dd3fc" stroke-width="3"/>
+      <text x="130" y="56" fill="#7dd3fc" font-size="15" font-weight="800" text-anchor="middle">+</text>
+      <rect x="0" y="176" width="44" height="44" rx="8" fill="#eef4ff"/><text x="22" y="206" fill="#17233a" font-size="22" font-weight="800" text-anchor="middle">C</text>
+      <text x="60" y="196" fill="#eef4ff" font-size="20" font-weight="700">Вариант</text>
+      <text x="60" y="220" fill="#9fb1cf" font-size="15">затваряне + малка мярка</text>
+      <text x="0" y="262" fill="#eef4ff" font-size="26" font-weight="800">спрямо B</text>
+      <text x="0" y="286" fill="#9fb1cf" font-size="14">светофар, предимство, забрана, 30 км/ч</text>
+    </g>
+
+    <!-- the cursor that moves A -> B -> C -->
+    <rect x="58" y="48" width="344" height="306" rx="16" fill="none" stroke="#7dd3fc" stroke-width="3">
+      <animate attributeName="x" values="58;58;468;468;878;878;58" keyTimes="0;0.28;0.33;0.61;0.66;0.95;1" dur="7.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="640" y="30" fill="#9fb1cf" font-size="15" text-anchor="middle">Еднакво търсене на пътувания и в трите: разликата идва само от промяната</text>
+  </g>
+</svg>
