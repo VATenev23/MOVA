@@ -19,9 +19,9 @@ That's about 3.5 working weeks. Each week ends with a **gate**: a concrete thing
 | # | Decision | Who | By |
 |---|---|---|---|
 | D1 | ✅ **Decided Nov 2:** close Петрова нива between Константин Петканов and Георги Попаянов. See `data/regions/meden-rudnik/` | Both | Wed Nov 4 |
-| D2 | Intervention catalog: the 6–8 changes "Find variants" may use (draft below) | Both | Thu Nov 5 |
+| D2 | ✅ **Agreed Nov 4:** 4 core interventions (C1–C4) and 2 extras (E5, E6) around Петрова нива. See `docs/decisions/0002-intervention-catalog.md` (PR #50) | Both | Thu Nov 5 |
 | D3 | When and where to film the first count (see "Traffic data"). No longer blocking | Both | Week 2 |
-| D4 | Who the supervising teacher (ръководител) is. Needed for the declaration and docs | Both | Fri Nov 6 |
+| D4 | ✅ **Decided Nov 4:** the supervising teacher (ръководител) is **Росица Бъндева** | Both | Fri Nov 6 |
 | D5 | Hosting: which Linux server, and who pays. Check the GitHub Student Developer Pack for free cloud credits first | Both | Wed Nov 18 |
 
 ## The minimum version (if everything goes wrong, this still wins points)
@@ -53,6 +53,8 @@ Everything else in the brief is extra. Build this version first, end to end, the
 **Gate 1 (Sun Nov 8):** the real Meden Rudnik network runs baseline + closure in SUMO with complete trip accounting. The web app shows that result on a map, read from a file.
 
 ### Week 2 — Nov 9–15: the whole path, end to end
+
+**Order (agreed Nov 4):** Iveta starts first with the API skeleton (#18: FastAPI + PostgreSQL + Alembic + compose), because the worker and the job-queue endpoints plug into it. Valeri starts once #18 is merged: the catalog file and interventions (#14), then the job queue (#16) and the worker (#15).
 
 **Valeri**
 - `packages/simulation`: apply interventions through plain XML + `netconvert`, plus traffic-light timing through additional files.
@@ -166,7 +168,7 @@ Constraint for every candidate: **every residential zone stays reachable.** Mede
 
 | Week | Gate result | Notes |
 |---|---|---|
-| 1 | — | Nov 2: tools installed, Stage 0 done (PR #42), CI added, D1 decided (PR #43) |
+| 1 | Code done, merging | Nov 2: tools installed, Stage 0 (PR #42), CI, D1 (PR #43). Nov 3: Meden Rudnik network A/B (PR #48), comparison contract (#47) and fixture (#49), web map and comparison screen (#44, #46). Nov 4: real result on the map (#51), D2 agreed (#50), D4 decided |
 | 2 | — | |
 | 3 | — | |
 | 4 | — | |
