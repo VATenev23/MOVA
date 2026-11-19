@@ -1,0 +1,224 @@
+{
+  "runs": [
+    {
+      "workers": 1,
+      "repeat": 1,
+      "experiment_id": "3afefe85-e5cb-4be2-9c92-a33681858324",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 41.51856,
+      "per_worker": {
+        "measure-2d3f55-w1": {
+          "jobs": 33,
+          "busy_s": 40.71256600000001
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 2,
+      "repeat": 1,
+      "experiment_id": "06178228-f708-42ad-8aa9-3214019b1e57",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 21.783901,
+      "per_worker": {
+        "measure-2d3f55-w2": {
+          "jobs": 16,
+          "busy_s": 20.401465
+        },
+        "measure-2d3f55-w1": {
+          "jobs": 17,
+          "busy_s": 21.366797000000002
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 4,
+      "repeat": 1,
+      "experiment_id": "3bc32c92-ac38-4562-a1e7-847d524e750b",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 12.065442,
+      "per_worker": {
+        "measure-2d3f55-w3": {
+          "jobs": 8,
+          "busy_s": 10.32213
+        },
+        "measure-2d3f55-w4": {
+          "jobs": 9,
+          "busy_s": 11.74566
+        },
+        "measure-2d3f55-w1": {
+          "jobs": 8,
+          "busy_s": 11.096305
+        },
+        "measure-2d3f55-w2": {
+          "jobs": 8,
+          "busy_s": 10.621761
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 1,
+      "repeat": 2,
+      "experiment_id": "71832b0a-9376-4c22-bce9-4d6a79d3faf3",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 41.196929,
+      "per_worker": {
+        "measure-2d3f55-w1": {
+          "jobs": 33,
+          "busy_s": 40.560157000000004
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 2,
+      "repeat": 2,
+      "experiment_id": "0a922979-85ae-4a42-ad15-5f2b7b1fd25c",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 21.812227,
+      "per_worker": {
+        "measure-2d3f55-w2": {
+          "jobs": 16,
+          "busy_s": 20.434883999999997
+        },
+        "measure-2d3f55-w1": {
+          "jobs": 17,
+          "busy_s": 21.397364
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 4,
+      "repeat": 2,
+      "experiment_id": "033d7bbd-4ce0-4cdb-9211-3096875cc2e5",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 11.993762,
+      "per_worker": {
+        "measure-2d3f55-w3": {
+          "jobs": 8,
+          "busy_s": 11.011643
+        },
+        "measure-2d3f55-w2": {
+          "jobs": 9,
+          "busy_s": 11.672405
+        },
+        "measure-2d3f55-w4": {
+          "jobs": 8,
+          "busy_s": 10.318457
+        },
+        "measure-2d3f55-w1": {
+          "jobs": 8,
+          "busy_s": 10.555807
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 1,
+      "repeat": 3,
+      "experiment_id": "ec1feb9c-a1fe-4410-9fa0-cef1fea7bfa5",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 41.285908,
+      "per_worker": {
+        "measure-2d3f55-w1": {
+          "jobs": 33,
+          "busy_s": 40.639906
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 2,
+      "repeat": 3,
+      "experiment_id": "a0bc8ccd-176c-47a3-a956-6a2714bfa44b",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 22.08799,
+      "per_worker": {
+        "measure-2d3f55-w1": {
+          "jobs": 17,
+          "busy_s": 21.690511
+        },
+        "measure-2d3f55-w2": {
+          "jobs": 16,
+          "busy_s": 20.77057
+        }
+      },
+      "acceptance_problems": []
+    },
+    {
+      "workers": 4,
+      "repeat": 3,
+      "experiment_id": "7eb23d39-94be-4a51-ab5c-f071c63c6820",
+      "status": "succeeded",
+      "jobs": 33,
+      "wall_s": 12.428089,
+      "per_worker": {
+        "measure-2d3f55-w3": {
+          "jobs": 8,
+          "busy_s": 10.721779999999999
+        },
+        "measure-2d3f55-w2": {
+          "jobs": 9,
+          "busy_s": 12.097607
+        },
+        "measure-2d3f55-w4": {
+          "jobs": 8,
+          "busy_s": 10.959871999999999
+        },
+        "measure-2d3f55-w1": {
+          "jobs": 8,
+          "busy_s": 11.395346
+        }
+      },
+      "acceptance_problems": []
+    }
+  ],
+  "wall_s": {
+    "1": {
+      "n": 3,
+      "min": 41.196929,
+      "median": 41.285908,
+      "mean": 41.333799,
+      "max": 41.51856
+    },
+    "2": {
+      "n": 3,
+      "min": 21.783901,
+      "median": 21.812227,
+      "mean": 21.894706,
+      "max": 22.08799
+    },
+    "4": {
+      "n": 3,
+      "min": 11.993762,
+      "median": 12.065442,
+      "mean": 12.162431,
+      "max": 12.428089
+    }
+  },
+  "speedup_vs_1": {
+    "2": {
+      "median": 1.8927873802156927,
+      "min": 1.86512801753351,
+      "max": 1.9059286029623437
+    },
+    "4": {
+      "median": 3.421831375924728,
+      "min": 3.3148241052988916,
+      "max": 3.461679496391541
+    }
+  },
+  "same_result_in_every_run": true,
+  "acceptance_problems": []
+}

@@ -1,0 +1,727 @@
+{
+  "experiment_id": "7eb23d39-94be-4a51-ab5c-f071c63c6820",
+  "budget": {
+    "simulations": 33,
+    "wall_time_s": 12.4
+  },
+  "naive_choices_per_level": [
+    {
+      "level": 0.8,
+      "B": {
+        "mean_time_s": 149.18335644937585,
+        "passed": true,
+        "reasons": []
+      },
+      "fastest_any": {
+        "candidate": "C2",
+        "mean_time_s": 148.60638002773925,
+        "passed": true,
+        "reasons": [],
+        "change_vs_B_s": -0.5769764216366013
+      },
+      "fastest_valid": {
+        "candidate": "C2",
+        "mean_time_s": 148.60638002773925,
+        "passed": true,
+        "reasons": [],
+        "change_vs_B_s": -0.5769764216366013
+      }
+    },
+    {
+      "level": 1.0,
+      "B": {
+        "mean_time_s": 161.55405105438402,
+        "passed": true,
+        "reasons": []
+      },
+      "fastest_any": {
+        "candidate": "C1a",
+        "mean_time_s": 174.08901220865707,
+        "passed": true,
+        "reasons": [],
+        "change_vs_B_s": 12.534961154273049
+      },
+      "fastest_valid": {
+        "candidate": "C1a",
+        "mean_time_s": 174.08901220865707,
+        "passed": true,
+        "reasons": [],
+        "change_vs_B_s": 12.534961154273049
+      }
+    },
+    {
+      "level": 1.2,
+      "B": {
+        "mean_time_s": 298.69139685476415,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ]
+      },
+      "fastest_any": {
+        "candidate": "C1a",
+        "mean_time_s": 266.2001850138761,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "change_vs_B_s": -32.49121184088807
+      },
+      "fastest_valid": null
+    }
+  ],
+  "variants_document": {
+    "schema_version": 1,
+    "experiment_id": "7eb23d39-94be-4a51-ab5c-f071c63c6820",
+    "run_id": "7eb23d39-94be-4a51-ab5c-f071c63c6820",
+    "created_at": "2026-11-19T10:04:27.459316+02:00",
+    "region": {
+      "id": "meden-rudnik",
+      "name": "ж.к. Меден рудник, Бургас"
+    },
+    "data_level": "working_model",
+    "application_revision": "47e8c91c85676257e0502c7e021e39038027f3e4-dirty",
+    "engine_version": "Eclipse SUMO sumo 1.28.0",
+    "closure": {
+      "street": "Петрова нива",
+      "sumo_edges": [
+        "332219043"
+      ]
+    },
+    "traffic_levels": [
+      {
+        "level": 0.8,
+        "trips": 721
+      },
+      {
+        "level": 1.0,
+        "trips": 901
+      },
+      {
+        "level": 1.2,
+        "trips": 1081
+      }
+    ],
+    "seeds": {
+      "demand": 42,
+      "stage1": [
+        42
+      ],
+      "stage2": [
+        43,
+        44
+      ]
+    },
+    "candidates": [
+      {
+        "name": "C1a",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1a",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (50 % зелено за Петко Росен)",
+            "variant": "a",
+            "changes_routes": false
+          }
+        ]
+      },
+      {
+        "name": "C1b",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1b",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (35 % зелено за Петко Росен)",
+            "variant": "b",
+            "changes_routes": false
+          }
+        ]
+      },
+      {
+        "name": "C2",
+        "interventions": [
+          {
+            "id": "C2",
+            "code": "C2",
+            "label": "Предимство за обходния маршрут Дъга – Петко Росен",
+            "variant": null,
+            "changes_routes": false
+          }
+        ]
+      },
+      {
+        "name": "C3",
+        "interventions": [
+          {
+            "id": "C3",
+            "code": "C3",
+            "label": "30 км/ч в жилищните улици на обхода",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      },
+      {
+        "name": "C4",
+        "interventions": [
+          {
+            "id": "C4",
+            "code": "C4",
+            "label": "Забрана за ляв завой от Константин Петканов към Дъга",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      },
+      {
+        "name": "C1a+C3",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1a",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (50 % зелено за Петко Росен)",
+            "variant": "a",
+            "changes_routes": false
+          },
+          {
+            "id": "C3",
+            "code": "C3",
+            "label": "30 км/ч в жилищните улици на обхода",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      },
+      {
+        "name": "C1a+C4",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1a",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (50 % зелено за Петко Росен)",
+            "variant": "a",
+            "changes_routes": false
+          },
+          {
+            "id": "C4",
+            "code": "C4",
+            "label": "Забрана за ляв завой от Константин Петканов към Дъга",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      },
+      {
+        "name": "C1b+C3",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1b",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (35 % зелено за Петко Росен)",
+            "variant": "b",
+            "changes_routes": false
+          },
+          {
+            "id": "C3",
+            "code": "C3",
+            "label": "30 км/ч в жилищните улици на обхода",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      },
+      {
+        "name": "C1b+C4",
+        "interventions": [
+          {
+            "id": "C1",
+            "code": "C1b",
+            "label": "Временен светофар на Петко Росен / Георги Попаянов (35 % зелено за Петко Росен)",
+            "variant": "b",
+            "changes_routes": false
+          },
+          {
+            "id": "C4",
+            "code": "C4",
+            "label": "Забрана за ляв завой от Константин Петканов към Дъга",
+            "variant": null,
+            "changes_routes": true
+          }
+        ]
+      }
+    ],
+    "rejected_before_running": [],
+    "runs": [
+      {
+        "candidate": "A",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 137.96837725381414
+      },
+      {
+        "candidate": "B",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 149.18335644937585
+      },
+      {
+        "candidate": "C1a",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 158.3872399445215
+      },
+      {
+        "candidate": "C1b",
+        "level": 0.8,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 243.73814147018032
+      },
+      {
+        "candidate": "C2",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 148.60638002773925
+      },
+      {
+        "candidate": "C3",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 160.0599167822469
+      },
+      {
+        "candidate": "C4",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 163.09736477115118
+      },
+      {
+        "candidate": "C1a+C3",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 171.5384188626907
+      },
+      {
+        "candidate": "C1a+C4",
+        "level": 0.8,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 171.85880721220528
+      },
+      {
+        "candidate": "C1b+C3",
+        "level": 0.8,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 306.2208044382802
+      },
+      {
+        "candidate": "C1b+C4",
+        "level": 0.8,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 341.5439667128988
+      },
+      {
+        "candidate": "A",
+        "level": 1.0,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 142.9103218645949
+      },
+      {
+        "candidate": "B",
+        "level": 1.0,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 161.55405105438402
+      },
+      {
+        "candidate": "C1a",
+        "level": 1.0,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 174.08901220865707
+      },
+      {
+        "candidate": "C1b",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 394.7738068812431
+      },
+      {
+        "candidate": "C2",
+        "level": 1.0,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 174.11453940066593
+      },
+      {
+        "candidate": "C3",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 200.2665926748058
+      },
+      {
+        "candidate": "C4",
+        "level": 1.0,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 186.69722530521645
+      },
+      {
+        "candidate": "C1a+C3",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 210.1123196448391
+      },
+      {
+        "candidate": "C1a+C4",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 292.7704772475028
+      },
+      {
+        "candidate": "C1b+C3",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "unfinished",
+          "teleports"
+        ],
+        "mean_time_s": 470.7238150289017
+      },
+      {
+        "candidate": "C1b+C4",
+        "level": 1.0,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "unfinished",
+          "teleports"
+        ],
+        "mean_time_s": 487.18163507109006
+      },
+      {
+        "candidate": "A",
+        "level": 1.2,
+        "seed": 42,
+        "passed": true,
+        "reasons": [],
+        "mean_time_s": 194.61646623496762
+      },
+      {
+        "candidate": "B",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 298.69139685476415
+      },
+      {
+        "candidate": "C1a",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 266.2001850138761
+      },
+      {
+        "candidate": "C1b",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "unfinished",
+          "teleports"
+        ],
+        "mean_time_s": 466.1569696969697
+      },
+      {
+        "candidate": "C2",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 279.5304347826087
+      },
+      {
+        "candidate": "C3",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 328.1354301572618
+      },
+      {
+        "candidate": "C4",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 343.2889916743756
+      },
+      {
+        "candidate": "C1a+C3",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 326.1030527289547
+      },
+      {
+        "candidate": "C1a+C4",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "teleports"
+        ],
+        "mean_time_s": 413.62664199814986
+      },
+      {
+        "candidate": "C1b+C3",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "unfinished",
+          "teleports"
+        ],
+        "mean_time_s": 521.5193855932204
+      },
+      {
+        "candidate": "C1b+C4",
+        "level": 1.2,
+        "seed": 42,
+        "passed": false,
+        "reasons": [
+          "unfinished",
+          "teleports"
+        ],
+        "mean_time_s": 507.8890692640693
+      }
+    ],
+    "stage1": [
+      {
+        "name": "C1a",
+        "changes": 1,
+        "valid": true,
+        "why_invalid": [],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 2,
+        "faster_in_runs": 0,
+        "mean_change_s": 10.869422324709348,
+        "worst_group_change_s": 18.910931174089058,
+        "worst_group": "inside->Георги Попаянов N",
+        "dominated_by": "B"
+      },
+      {
+        "name": "C1b",
+        "changes": 1,
+        "valid": false,
+        "why_invalid": [
+          "traffic 0.8, seed 42: teleports",
+          "traffic 1, seed 42: teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      },
+      {
+        "name": "C2",
+        "changes": 1,
+        "valid": true,
+        "why_invalid": [],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 2,
+        "faster_in_runs": 1,
+        "mean_change_s": 5.991755962322657,
+        "worst_group_change_s": 22.072916666666686,
+        "worst_group": "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N",
+        "dominated_by": "B"
+      },
+      {
+        "name": "C3",
+        "changes": 1,
+        "valid": false,
+        "why_invalid": [
+          "traffic 1, seed 42: teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      },
+      {
+        "name": "C4",
+        "changes": 1,
+        "valid": true,
+        "why_invalid": [],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 2,
+        "faster_in_runs": 0,
+        "mean_change_s": 19.52859128630388,
+        "worst_group_change_s": 50.26736111111114,
+        "worst_group": "бул. Александър Георгиев Коджакафалията S->Георги Попаянов N",
+        "dominated_by": "B"
+      },
+      {
+        "name": "C1a+C3",
+        "changes": 2,
+        "valid": false,
+        "why_invalid": [
+          "traffic 1, seed 42: teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      },
+      {
+        "name": "C1a+C4",
+        "changes": 2,
+        "valid": false,
+        "why_invalid": [
+          "traffic 1, seed 42: teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      },
+      {
+        "name": "C1b+C3",
+        "changes": 2,
+        "valid": false,
+        "why_invalid": [
+          "traffic 0.8, seed 42: teleports",
+          "traffic 1, seed 42: unfinished, teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      },
+      {
+        "name": "C1b+C4",
+        "changes": 2,
+        "valid": false,
+        "why_invalid": [
+          "traffic 0.8, seed 42: teleports",
+          "traffic 1, seed 42: unfinished, teleports"
+        ],
+        "out_of_range": [
+          "traffic 1.2, seed 42"
+        ],
+        "compared_runs": 0,
+        "faster_in_runs": 0,
+        "mean_change_s": null,
+        "worst_group_change_s": null,
+        "worst_group": null,
+        "dominated_by": null
+      }
+    ],
+    "finalists": [],
+    "objectives": {
+      "mean_change_s": "средна промяна на времето за пътуване спрямо B, осреднена за сравнените пускания (по-малко е по-добре)",
+      "worst_group_change_s": "най-голямото увеличение на средното време за една група пътувания спрямо B",
+      "changes": "брой промени"
+    },
+    "limits": [
+      "Маршрутите се избират преди всяко пускане, при свободно движение. Намеси, които само променят закъсненията (светофар, предимство), може да са подценени: в действителност част от шофьорите биха ги заобиколили.",
+      "Трафикът е допуснат (домове → център), не е измерен. Нивата 0,8 и 1,2 само мащабират това допускане."
+    ],
+    "wall_time_s": 12.4
+  }
+}
