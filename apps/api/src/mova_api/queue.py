@@ -216,7 +216,9 @@ def _finish(session: Session, args: dict, status: str, fields: dict, retryable: 
         UPDATE jobs SET
             status = CASE WHEN :retry AND attempts < max_attempts THEN 'queued' ELSE :status END,
             result = CAST(:result AS jsonb),
-            error_code = :error_code, error_message = :error_message,
+            -- Back in the queue, the job is only waiting: the reason stays in job_attempts.
+            error_code = CASE WHEN :retry AND attempts < max_attempts THEN NULL ELSE :error_code END,
+            error_message = CASE WHEN :retry AND attempts < max_attempts THEN NULL ELSE :error_message END,
             finished_at = CASE WHEN :retry AND attempts < max_attempts THEN NULL ELSE now() END,
             updated_at = now()
         WHERE {_CURRENT_ATTEMPT}
@@ -233,8 +235,9 @@ def _finish(session: Session, args: dict, status: str, fields: dict, retryable: 
     current = _current(session, args)
     session.commit()
     # The same finish sent again (e.g. the reply was lost): same answer, no change.
-    accepted = {status, "queued"} if retryable else {status}
-    if (current.status in accepted and current.attempt_matches
+    if retryable and current.status == "queued" and current.attempt_matches:
+        return current.status  # requeued by this attempt: its error is in job_attempts, not on the job
+    if (current.status == status and current.attempt_matches
             and current.result == values["result"] and current.error_code == values["error_code"]):
         return current.status
     raise QueueConflict(_why_not(current))
