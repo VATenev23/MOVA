@@ -27,7 +27,7 @@ jobs:
       - name: Install SUMO and the simulation package
         run: |
           python -m pip install --upgrade pip
-          python -m pip install eclipse-sumo==1.28.0 -e "packages/simulation[dev]"
+          python -m pip install eclipse-sumo==1.28.0 -e "packages/simulation[dev]" -e "packages/analysis[dev]"
           echo "SUMO_HOME=$(python -c 'import sumo; print(sumo.SUMO_HOME)')" >> "$GITHUB_ENV"
 
       - name: Show versions
@@ -36,6 +36,11 @@ jobs:
           "$SUMO_HOME/bin/sumo" --version | head -1
 
       - name: Run tests
+        run: python -m pytest -v
+
+      # The arithmetic behind the measurements (speed-up, accepted exactly once).
+      - name: Run analysis tests
+        working-directory: packages/analysis
         run: python -m pytest -v
 
       - name: Run Stage 0
