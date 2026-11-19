@@ -1,0 +1,40 @@
+{
+  "experiment_id": "f478982c-9e6d-43ed-958c-b2515befac0f",
+  "status": "succeeded",
+  "jobs": 33,
+  "wall_s": 46.284831,
+  "killed_worker": "measure-2d3f55-w1",
+  "killed_job": "fae7a6f1-723e-44af-89fe-3178bff78810",
+  "killed_at": "2026-11-19T10:04:42.828997+02:00",
+  "killed_job_attempts": [
+    {
+      "number": 1,
+      "worker": "measure-2d3f55-w1",
+      "outcome": "lease_expired",
+      "claimed_at": "2026-11-19T10:04:42.515882+02:00",
+      "finished_at": "2026-11-19T10:05:27.768812+02:00"
+    },
+    {
+      "number": 2,
+      "worker": "measure-2d3f55-w2",
+      "outcome": "succeeded",
+      "claimed_at": "2026-11-19T10:05:27.768812+02:00",
+      "finished_at": "2026-11-19T10:05:28.582376+02:00"
+    }
+  ],
+  "recovery": {
+    "kill_to_requeue_s": 44.939815,
+    "requeue_to_reclaim_s": 0.0,
+    "kill_to_done_s": 45.753379,
+    "last_lease_expiry": "2026-11-19T10:06:12.768812+02:00"
+  },
+  "attempts_total": 34,
+  "attempt_outcomes": {
+    "succeeded": 33,
+    "failed": 0,
+    "lease_expired": 1,
+    "running": 0
+  },
+  "acceptance_problems": [],
+  "same_result_as_without_failure": true
+}

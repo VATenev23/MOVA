@@ -1,0 +1,14 @@
+{
+  "measured_at": "2026-11-19T08:00:18+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine_model": "Mac14,2",
+  "cpu": "Apple M2",
+  "logical_cpus": 8,
+  "performance_cores": "4",
+  "efficiency_cores": "4",
+  "memory_bytes": "17179869184",
+  "python": "3.14.0",
+  "sumo": "Eclipse SUMO sumo 1.28.0",
+  "application_revision": "47e8c91c85676257e0502c7e021e39038027f3e4",
+  "workers_and_api": "all on this one machine (a second machine is #24)"
+}

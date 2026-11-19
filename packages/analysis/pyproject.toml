@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mova-analysis"
+version = "0.0.1"
+description = "MOVA measurements (brief §20): solution quality, speed-up with more workers, recovery from a killed worker"
+requires-python = ">=3.12"
+license = "GPL-3.0-only"
+# Runs on the machine with the API: it starts worker processes, talks to the
+# API over HTTP and reads timestamps from the database. Install next to the
+# API and the worker: pip install -e packages/analysis -e apps/api -e apps/worker
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
