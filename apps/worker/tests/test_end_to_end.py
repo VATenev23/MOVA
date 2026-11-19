@@ -103,6 +103,9 @@ def test_worker_without_a_token_refuses_to_start(api, monkeypatch, tmp_path):
     assert worker_main(["--api", api.url, "--until-empty", "--work-dir", str(tmp_path)]) == 2
 
 
-def test_worker_with_a_wrong_token_stops(api, monkeypatch, tmp_path):
+def test_worker_with_a_wrong_token_stops(api, monkeypatch, tmp_path, capsys):
     api.reset()
-    assert run_worker(api, monkeypatch, tmp_path, "not-a-token") == 1
+    # Not only with --until-empty: a rejected token never starts working by waiting.
+    monkeypatch.setenv("MOVA_WORKER_TOKEN", "not-a-token")
+    assert worker_main(["--api", api.url, "--work-dir", str(tmp_path / "worker")]) == 2
+    assert "refused the worker token" in capsys.readouterr().err

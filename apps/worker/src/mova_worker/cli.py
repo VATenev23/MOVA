@@ -42,6 +42,12 @@ def main(argv: list[str] | None = None) -> int:
         try:
             job = client.claim(engine)
         except ApiError as error:
+            if error.status == 401:
+                # A wrong or revoked token won't start working by waiting: say so and stop.
+                print("The API refused the worker token (401). Check MOVA_WORKER_TOKEN, or create a new one "
+                      "on the API machine: python -m mova_api.workers add <name>", file=sys.stderr)
+                return 2
+            # Anything else (API down, network gone) may pass: keep asking.
             print(f"Can't claim: {error}", file=sys.stderr)
             if args.until_empty:
                 return 1
