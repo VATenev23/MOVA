@@ -1,6 +1,6 @@
 # 0003: How "Find variants" chooses (brief §9)
 
-**Date:** 7 Nov 2026 · **Issue:** #25 · **Owner:** Valeri · **Code:** `packages/simulation/src/simulation/variants.py` (rules), `find_variants.py` (local runner)
+**Date:** 7 Nov 2026, result updated 19 Nov 2026 · **Issue:** #25 · **Owner:** Valeri · **Code:** `packages/simulation/src/simulation/variants.py` (rules), `find_variants.py` (local runner)
 
 ## The rules
 
@@ -22,7 +22,35 @@
 6. **Finalists:** the non-dominated candidates, at most 3 (the best of each score). They are rerun with seeds 43 and 44. A finalist that fails a rerun where B passed is dropped with the reason.
 7. **Noise is shown:** for every finalist, the report gives in how many paired runs it was actually faster than B. A gain that isn't in every pair is labelled as within seed-to-seed variation.
 
-## First result: Meden Rudnik, 7 Nov 2026 (working model, assumed traffic)
+## Current result: Meden Rudnik with the traffic light, 19 Nov 2026 (working model, assumed traffic)
+
+The network now has the light at бул. Коджакафалията × Петрова нива (#66), so every number changed. Run `20261119T075322298771Z` with `python -m simulation.find_variants data/regions/meden-rudnik`: 9 candidates, 39 simulations, 43 s on one Mac (SUMO 1.28.0). The same search through the API and two workers on 18 Nov gave the same table (33 runs in 23 s), and so did Iveta's run with one Windows worker (#76).
+
+| Traffic | A mean | B mean | B check |
+|---|---|---|---|
+| 0.8 (721 trips) | 138.0 s | 149.2 s | passes |
+| 1.0 (901 trips) | 142.9 s | 161.6 s | passes |
+| 1.2 (1081 trips) | 194.6 s | 298.7 s | **fails: teleports** |
+
+**Traffic 1.2 is outside the working range:** B teleports there with every seed (42, 43, 44). Candidates were judged at 0.8 and 1.0, two paired runs each.
+
+| Candidate | Valid | Mean vs B | Worst group vs B | Verdict |
+|---|---|---|---|---|
+| C1a (light, 50 % to Петко Росен) | yes | +10.9 s | +18.9 s (`inside->Георги Попаянов N`) | dominated by B |
+| C1b (light, 35 % to Петко Росен) | **no** | — | — | teleports at 0.8 and 1.0 |
+| C2 (priority along the detour) | yes | +6.0 s | +22.1 s (`бул. Коджакафалията S->Георги Попаянов N`) | dominated by B; faster than B in 1 of 2 paired runs |
+| C3 (30 km/h on the cut-through) | **no** | — | — | teleports at 1.0 |
+| C4 (left-turn ban into Дъга) | yes | +19.5 s | +50.3 s (`бул. Коджакафалията S->Георги Попаянов N`) | dominated by B |
+| C1a + C3, C1a + C4 | **no** | — | — | teleports at 1.0 |
+| C1b + C3, C1b + C4 | **no** | — | — | teleports at 0.8; unfinished trips and teleports at 1.0 |
+
+**No finalists:** no valid candidate beats B on any score, so stage 2 only reran B. Those reruns show the seed noise: at traffic 1.0, B's mean is 161.6 / 174.1 / 159.2 s with seeds 42 / 43 / 44, a spread of about 15 s. C2's +6.0 s is inside it.
+
+**What this honestly says:** in this working model, none of the agreed measures improves the closure, and 6 of 9 candidates don't pass the quality check at the assumed traffic (teleports, and unfinished trips for C1b + C3/C4). Compared with 7 Nov, the light at the start of the detour makes B slower (+18.7 s against A instead of +13.5 s), and C2 goes from roughly neutral to slower than doing nothing.
+
+## Earlier result: Meden Rudnik, 7 Nov 2026 (superseded: network without the light)
+
+Kept as history. These numbers came from the network before #66 and no longer describe the model.
 
 Run `20261107T194849097906Z`: 9 candidates, 45 simulations, 98 s on one PC.
 
@@ -53,4 +81,4 @@ That is a valid result. It is also the kind of thing the tool exists to show bef
 
 - Routes are fixed before each run (`duarouter`, free-flow times). C1 and C2 change delays only, so the model can't show drivers avoiding them.
 - The traffic is assumed. Counts at Петрова нива / Георги Попаянов would change the numbers.
-- The light at бул. Коджакафалията × Петрова нива that OSM suggests is not in the model yet. It is being checked separately.
+- The timings of the light at бул. Коджакафалията × Петрова нива (#66) and of every other light are netconvert's guesses, not measured. They still have to be checked on site with a stopwatch (PLAN.md, Traffic data).
