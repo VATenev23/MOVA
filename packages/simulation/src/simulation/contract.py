@@ -13,6 +13,7 @@ from pathlib import Path
 import sumolib
 
 from .accounting import ALL_GROUPS, GroupMetrics, compare_groups, quality_codes
+from .emissions import EMISSIONS_EDGEDATA, co2_per_edge
 from .pipeline import EDGEDATA, ScenarioResult, write_json
 
 SCHEMA_VERSION = 1
@@ -75,6 +76,8 @@ def scenario_entry(result: ScenarioResult) -> dict:
             "reasons": quality_codes(result.metrics[ALL_GROUPS], result.teleports, result.unexpected_ids),
         },
         "groups": {group: _group_metrics(m) for group, m in result.metrics.items()},
+        **({"emissions": result.emissions} if result.emissions else {}),
+        **({"time_profile": result.time_profile} if result.time_profile else {}),
     }
 
 
@@ -119,7 +122,8 @@ def street_features(net_file: Path, results: dict[str, ScenarioResult], run_dir:
     net = sumolib.net.readNet(str(net_file))
     if not net.hasGeoProj():
         return None
-    per_scenario = {key: read_edgedata(run_dir / key / EDGEDATA) for key in results}
+    per_scenario = {key: read_edgedata(run_dir / key / EDGEDATA, run_dir / key / EMISSIONS_EDGEDATA)
+                    for key in results}
     features = []
     for edge in sorted(net.getEdges(), key=lambda e: e.getID()):
         edge_id = edge.getID()
@@ -144,8 +148,10 @@ def street_features(net_file: Path, results: dict[str, ScenarioResult], run_dir:
     return {"type": "FeatureCollection", "features": features}
 
 
-def read_edgedata(path: Path) -> dict[str, dict]:
-    """Per-edge numbers of one run: vehicles and mean travel time (null when nobody drove there)."""
+def read_edgedata(path: Path, emissions_path: Path | None = None) -> dict[str, dict]:
+    """Per-edge numbers of one run: vehicles, mean travel time (null when nobody drove there)
+    and, when the emissions edgeData exists, SUMO's CO2 estimate in kg."""
+    co2 = co2_per_edge(emissions_path) if emissions_path else {}
     edges = {}
     for el in ET.parse(path).getroot().iter("edge"):
         a = el.attrib
@@ -155,6 +161,8 @@ def read_edgedata(path: Path) -> dict[str, dict]:
             "vehicles": vehicles,
             "mean_travel_time_s": round(travel_time, 2) if travel_time is not None and vehicles else None,
         }
+        if a["id"] in co2:
+            edges[a["id"]]["co2_kg"] = co2[a["id"]]
     return edges
 
 
@@ -168,6 +176,13 @@ def rule_problems(document: dict) -> list[str]:
             counted = m["arrived"] + m["running"] + m["not_departed"] + m["unroutable"] + m["missing"]
             if counted != m["expected"]:
                 problems.append(f"{key}/{group}: {counted} trips counted, {m['expected']} expected")
+        profile = scenario.get("time_profile")
+        if profile:
+            everyone = scenario["groups"][ALL_GROUPS]
+            if sum(b["departing"] for b in profile) != everyone["expected"]:
+                problems.append(f"{key}: time_profile departing doesn't add up to the expected trips")
+            if sum(b["arrived"] for b in profile) != everyone["arrived"]:
+                problems.append(f"{key}: time_profile arrived doesn't add up to the arrived trips")
         quality = scenario["quality"]
         if quality["passed"] != (not quality["reasons"]):
             problems.append(f"{key}: quality.passed doesn't match its reasons")

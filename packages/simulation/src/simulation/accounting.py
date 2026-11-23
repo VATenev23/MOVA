@@ -192,3 +192,31 @@ def _pct(new: float | None, old: float | None) -> float | None:
     if new is None or old is None or old == 0:
         return None
     return (new - old) / old * 100
+
+
+TIME_STEP_S = 600  # 10 minutes
+
+
+def time_profile(expected, outcomes, step_s: float = TIME_STEP_S) -> list[dict]:
+    """The trips by when they wanted to leave, in steps of `step_s` (packages/contracts, "time_profile").
+
+    For each step: how many wanted to leave then, how many of those arrived,
+    and their mean travel time (None when none arrived: null is not 0).
+    Every expected trip is in exactly one step, so the steps add up to the
+    scenario's expected and arrived counts.
+    """
+    by_id = {o.id: o for o in outcomes}
+    last = max((t.desired_depart for t in expected), default=0.0)
+    steps = int(last // step_s) + 1
+    bins = [{"begin_s": i * step_s, "end_s": (i + 1) * step_s, "departing": 0, "times": []} for i in range(steps)]
+    for trip in expected:
+        b = bins[int(trip.desired_depart // step_s)]
+        b["departing"] += 1
+        outcome = by_id.get(trip.id)
+        if outcome is not None and outcome.status == ARRIVED:
+            b["times"].append(outcome.travel_time)
+    return [
+        {"begin_s": b["begin_s"], "end_s": b["end_s"], "departing": b["departing"], "arrived": len(b["times"]),
+         "mean_time_s": sum(b["times"]) / len(b["times"]) if b["times"] else None}
+        for b in bins
+    ]
