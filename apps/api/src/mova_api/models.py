@@ -174,7 +174,7 @@ class Worker(Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
-ATTEMPT_OUTCOMES = ("running", "succeeded", "failed", "lease_expired")
+ATTEMPT_OUTCOMES = ("running", "succeeded", "failed", "lease_expired", "cancelled")
 
 
 class JobAttempt(Base):
