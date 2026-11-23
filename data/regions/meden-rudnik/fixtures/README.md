@@ -9,9 +9,11 @@ A (baseline) vs B (Петрова нива closed), in the shape of [`packages/c
 | | |
 |---|---|
 | Data level | `working_model`: real OSM map, **assumed** traffic (homes → centre, 0.1 cars per home per hour). Not measured. |
-| Run | `20261107T195528619342Z`, commit `1f5ae5c`, SUMO 1.28.0 (with the traffic light at Коджакафалията × Петрова нива) |
+| Run | `20261123T130514856254Z`, commit `6e72485`, SUMO 1.28.0 (with the traffic light at Коджакафалията × Петрова нива). Travel numbers identical to the earlier run `20261107T195528619342Z`; this one adds emissions and the 10-minute profile |
 | Trips | 901, identical in A and B; every one arrives in both |
-| Streets | 180 SUMO edges, WGS84, with `vehicles` and `mean_travel_time_s` per scenario |
+| Streets | 180 SUMO edges, WGS84, with `vehicles`, `mean_travel_time_s` and `co2_kg` per scenario |
+| Emissions | SUMO's estimate (HBEFA4 petrol Euro-4): A 271.4 kg CO₂, B 314.0 kg (+42.6 kg). Not measured; see the contract README |
+| Time profile | trips by desired departure in 10-minute steps: B's mean goes 148 → 162 → 177 → 158 s while A stays at 136–147 s |
 | Closed in B | edge `332219043` (Петрова нива, 329 m) |
 
 How to make it again (see [`../README.md`](../README.md)):
