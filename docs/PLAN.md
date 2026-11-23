@@ -169,6 +169,6 @@ Constraint for every candidate: **every residential zone stays reachable.** Mede
 | Week | Gate result | Notes |
 |---|---|---|
 | 1 | Code done, merging | Nov 2: tools installed, Stage 0 (PR #42), CI, D1 (PR #43). Nov 3: Meden Rudnik network A/B (PR #48), comparison contract (#47) and fixture (#49), web map and comparison screen (#44, #46). Nov 4: real result on the map (#51), D2 agreed (#50), D4 decided |
-| 2 | — | |
-| 3 | — | |
-| 4 | — | |
+| 2 | ✅ Gate 2 passed (checked live Nov 6) | Browser → API → worker runs SUMO → comparison from the database, no fixtures: C2 from the site gave the same numbers as the command line. Login, experiments and the run flow (#59, #62, #63), job queue and worker (#57, #62), interventions C1–C4 (#62) |
+| 3 | ✅ Gate 3 passed (measured Nov 19) | A worker killed with SIGKILL mid-job: the job finished on the other worker 45.75 s later, accepted once, same result (#64, #80). Find variants on the workers (#65, #72). Missing traffic light added (#66): no measure beats the closure alone. 2 workers 1.89×, 4 workers 3.42× |
+| 4 | In progress | Done: measurements (#80), validation report (#83), documentation drafts and leaflet (#75, #81, #76), demo script (#86), server setup written (#74). Left: choose hosting (D5) and deploy, second worker on Iveta's laptop (#24), register by Nov 27 |
