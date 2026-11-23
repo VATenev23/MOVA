@@ -19,6 +19,33 @@ The consumer must still check these, and refuse the data otherwise:
 - `quality.passed` is true exactly when `quality.reasons` is empty.
 - A, B and C use the same trips: every scenario's `groups.all.expected` is equal.
 
+### Emissions and the morning in 10-minute steps (addition to v1)
+
+Proposed on 23 Nov. Both are **optional**, so every existing v1 file stays valid and `schema_version` stays 1.
+
+```json
+{
+  "key": "B",
+  "emissions": {"co2_kg": 210.4, "fuel_l": 89.6, "vehicle_km": 1390.2,
+                "emission_class": "HBEFA4/PC_petrol_Euro-4", "is_lower_bound": false},
+  "time_profile": [
+    {"begin_s": 0, "end_s": 600, "departing": 151, "arrived": 151, "mean_time_s": 148.3},
+    {"begin_s": 600, "end_s": 1200, "departing": 149, "arrived": 149, "mean_time_s": 171.0}
+  ]
+}
+```
+
+- **`emissions`** is SUMO's estimate (HBEFA, its default passenger car), not a measurement.
+  - It covers every vehicle, unfinished ones included.
+  - `is_lower_bound` is true when some trips didn't finish or teleported: their emissions are only partly counted, so a lower number then doesn't mean cleaner.
+  - Fuel is converted from mass with petrol at 0.745 kg/l.
+- **Per street:** `streets.features[].properties.scenarios[key].co2_kg` is the CO₂ estimate on that edge for the whole run.
+- **`time_profile`** groups the expected trips by when they **wanted** to leave, in 10-minute steps. For each step it gives how many arrived and their mean time. `mean_time_s` is `null` when none arrived (null is not 0).
+
+**Rules the schema can't check:**
+- the steps' `departing` add up to `groups.all.expected`;
+- their `arrived` add up to `groups.all.arrived`.
+
 ### Scenario C: interventions (addition to v1)
 
 Agreed in the D2 review (#50). A **C** scenario is B plus catalog interventions from [`docs/decisions/0002-intervention-catalog.md`](../../docs/decisions/0002-intervention-catalog.md). The closure stays in `closed_edges`, and the catalog items go in `interventions`:

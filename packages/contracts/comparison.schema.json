@@ -117,6 +117,12 @@
           "type": "array",
           "items": { "$ref": "#/$defs/intervention" }
         },
+        "emissions": { "$ref": "#/$defs/emissions" },
+        "time_profile": {
+          "description": "Trips by when they wanted to leave, in 10-minute steps from the start of the window: how the morning develops. Optional.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/time_bin" }
+        },
         "quality": { "$ref": "#/$defs/quality" },
         "groups": {
           "description": "Metrics per origin->destination group. The key \"all\" is every trip and must be present.",
@@ -130,6 +136,33 @@
         "description": "C is B plus at least one catalog intervention; otherwise it is just B again.",
         "required": ["interventions"],
         "properties": { "interventions": { "minItems": 1 } }
+      }
+    },
+
+    "emissions": {
+      "description": "SUMO's emission estimate for every vehicle of this scenario (HBEFA, SUMO's default passenger car), not a measurement. Optional.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["co2_kg", "fuel_l", "vehicle_km", "emission_class", "is_lower_bound"],
+      "properties": {
+        "co2_kg": { "type": "number", "minimum": 0 },
+        "fuel_l": { "description": "Fuel, from SUMO's fuel mass with petrol at 0.745 kg/l.", "type": "number", "minimum": 0 },
+        "vehicle_km": { "description": "Distance driven by all vehicles, unfinished ones included.", "type": "number", "minimum": 0 },
+        "emission_class": { "type": "string", "examples": ["HBEFA4/PC_petrol_Euro-4"] },
+        "is_lower_bound": { "description": "True when some trips did not finish or teleported: their emissions are only partly counted.", "type": "boolean" }
+      }
+    },
+
+    "time_bin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["begin_s", "end_s", "departing", "arrived", "mean_time_s"],
+      "properties": {
+        "begin_s": { "type": "number", "minimum": 0 },
+        "end_s": { "type": "number", "minimum": 0 },
+        "departing": { "description": "Trips that wanted to leave in this step.", "type": "integer", "minimum": 0 },
+        "arrived": { "description": "Of those, how many arrived before the end of the simulation.", "type": "integer", "minimum": 0 },
+        "mean_time_s": { "description": "Mean travel time of those that arrived; null when none did (null is not 0).", "type": ["number", "null"], "minimum": 0 }
       }
     },
 
@@ -318,7 +351,8 @@
                       "required": ["vehicles", "mean_travel_time_s"],
                       "properties": {
                         "vehicles": { "type": "integer", "minimum": 0 },
-                        "mean_travel_time_s": { "type": ["number", "null"], "minimum": 0 }
+                        "mean_travel_time_s": { "type": ["number", "null"], "minimum": 0 },
+                        "co2_kg": { "description": "SUMO's CO2 estimate on this edge for the whole run (optional, see emissions).", "type": "number", "minimum": 0 }
                       }
                     }
                   }
