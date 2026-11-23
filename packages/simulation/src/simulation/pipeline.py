@@ -15,12 +15,14 @@ import sumolib
 
 from . import interventions as iv
 from .access import check_access
+from . import emissions as em
 from .accounting import (
     ALL_GROUPS,
     GroupMetrics,
     classify,
     quality_reasons,
     summarize,
+    time_profile,
 )
 from .outputs import read_expected_trips, read_routed_ids, read_teleports, read_tripinfo
 from .sumo import Sumo
@@ -103,6 +105,8 @@ class ScenarioResult:
     files: dict[str, str] = field(default_factory=dict)
     wall_time_s: float | None = None  # real seconds the whole run took (brief §16, 0B)
     patch: iv.Patch | None = None  # what the interventions changed, if there are any
+    emissions: dict | None = None  # SUMO's CO2/fuel estimate (emissions.totals)
+    time_profile: list[dict] = field(default_factory=list)  # trips by desired departure, 10-minute steps
 
     @property
     def quality_passed(self) -> bool:
@@ -122,6 +126,8 @@ class ScenarioResult:
             "quality": {"passed": self.quality_passed, "reasons": self.quality_reasons},
             "teleports": self.teleports,
             "unexpected_trip_ids": self.unexpected_ids,
+            "emissions": self.emissions,
+            "time_profile": self.time_profile,
             "files": self.files,
             "wall_time_s": self.wall_time_s,
         }
@@ -190,9 +196,10 @@ def run_scenario(
         "--seed", str(settings.seed),
     ], cwd=out_dir)))
 
-    # Per-street numbers for the whole run (vehicles, travel time, time loss).
+    # Per-street numbers for the whole run (vehicles, travel time, time loss) and SUMO's CO2 per street.
     (out_dir / "edgedata.add.xml").write_text(
-        f'<additional><edgeData id="whole_run" file="{EDGEDATA}" excludeEmpty="true"/></additional>\n',
+        f'<additional><edgeData id="whole_run" file="{EDGEDATA}" excludeEmpty="true"/>'
+        f'{em.edgedata_definition()}</additional>\n',
         encoding="utf-8",
     )
     log.append(("sumo", sumo.run("sumo", [
@@ -206,6 +213,7 @@ def run_scenario(
         "--tripinfo-output.write-unfinished",
         "--tripinfo-output.write-undeparted",
         "--statistic-output", statistics,
+        *em.SUMO_OPTIONS,  # measures only: it doesn't change how anyone drives
         "--no-step-log",
     ], cwd=out_dir)))
 
@@ -226,15 +234,19 @@ def run_scenario(
     metrics = summarize(outcomes)
     teleports = read_teleports(out_dir / statistics)
 
+    everyone = metrics[ALL_GROUPS]
     result = ScenarioResult(
         scenario=scenario,
         metrics=metrics,
         teleports=teleports,
         unexpected_ids=unexpected,
-        quality_reasons=quality_reasons(metrics[ALL_GROUPS], teleports, unexpected),
-        files={name: sha256(out_dir / name) for name in (net, routes, tripinfo, statistics, EDGEDATA)},
+        quality_reasons=quality_reasons(everyone, teleports, unexpected),
+        files={name: sha256(out_dir / name)
+               for name in (net, routes, tripinfo, statistics, EDGEDATA, em.EMISSIONS_EDGEDATA)},
         wall_time_s=round(time.perf_counter() - started, 2),
         patch=patch,
+        emissions=em.totals(out_dir / tripinfo, everyone.arrived == everyone.expected, teleports),
+        time_profile=time_profile(expected, outcomes),
     )
     write_json(out_dir / "result.json", result.to_dict())
     return result

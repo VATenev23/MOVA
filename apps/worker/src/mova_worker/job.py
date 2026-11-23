@@ -32,6 +32,7 @@ import sumolib
 
 from simulation.access import AccessCutError
 from simulation.contract import read_edgedata, scenario_entry
+from simulation.emissions import EMISSIONS_EDGEDATA
 from simulation.interventions import InterventionError, load_catalog
 from simulation.pipeline import (
     EDGEDATA,
@@ -51,7 +52,7 @@ from .client import ApiClient, ApiConflict, ApiError
 RESULT_SCHEMA_VERSION = 1
 # Result files kept on the API for checking a run later. Missing ones are skipped.
 ARTIFACTS = [
-    "result.json", "trips.csv", "tripinfo.xml", "statistics.xml", EDGEDATA, "tools.log",
+    "result.json", "trips.csv", "tripinfo.xml", "statistics.xml", EDGEDATA, EMISSIONS_EDGEDATA, "tools.log",
     "interventions.json", "interventions.add.xml",
 ]
 MAX_MESSAGE = 4000
@@ -155,7 +156,7 @@ def run(job: dict, inputs: dict[str, Path], out_dir: Path, sumo: Sumo) -> tuple[
         "attempt_id": job["attempt_id"],
         "region": params.get("region"),
         "scenario": entry,
-        "edges": read_edgedata(out_dir / EDGEDATA),
+        "edges": read_edgedata(out_dir / EDGEDATA, out_dir / EMISSIONS_EDGEDATA),
         "intervention_table": outcome.patch.table if outcome.patch else [],
         "input_hashes": {item.name: sha256(item) for item in [*inputs.values(), trips]},
         "demand_level": level,

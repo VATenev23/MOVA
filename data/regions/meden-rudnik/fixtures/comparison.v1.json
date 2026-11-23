@@ -7,15 +7,15 @@
   },
   "data_level": "working_model",
   "source": {
-    "run_id": "20261107T195528619342Z",
+    "run_id": "20261123T130514856254Z",
     "engine_version": "Eclipse SUMO sumo 1.28.0",
-    "application_revision": "1f5ae5cedc3a6a6690c1f2cd0868a6a20a06b778",
-    "created_at": "2026-11-07T19:55:28.619342+00:00",
+    "application_revision": "6e72485ebb71101e9c2352d86e027f0b3639d693",
+    "created_at": "2026-11-23T13:05:14.856254+00:00",
     "input_hashes": {
-      "base.net.xml": "be202181a96bc5f686f12f6986c873c8910904e57ddb3ec282ad79d417441e23",
-      "trips.xml": "fb4e8a00fe09a9e299feba8a4464d3f8cbd707f0966db226502e8c6ebeadaf2c",
+      "base.net.xml": "aca0e8fc10d0575475b722bbddfc3f11a26bb8d6b4818d75c2e0ba072475d37c",
+      "trips.xml": "569c86b26297cd66a3812d1be6cbb1fc831c5cd05ad74ee076ba94fe77e59fe7",
       "bg-urban.typ.xml": "c6ec53dd6eb31bf12ea44e7e4b31135326ace3d89f8ae72e7aa206787939bdcc",
-      "osm.xml": "49b9e032b730058685f4f5b7e796fd8cb60556486670f1bb75caa2d87168046e"
+      "osm.xml": "2e10a9e6996e6d9b21b0c78bdecf2877e380cfee42c763a6860cc57c91d31bed"
     },
     "seeds": {
       "demand": 42,
@@ -194,7 +194,44 @@
           "total_time_s": 823.5,
           "total_time_is_lower_bound": false
         }
-      }
+      },
+      "emissions": {
+        "co2_kg": 271.353,
+        "fuel_l": 118.079,
+        "vehicle_km": 1326.253,
+        "emission_class": "HBEFA4/PC_petrol_Euro-4",
+        "is_lower_bound": false
+      },
+      "time_profile": [
+        {
+          "begin_s": 0,
+          "end_s": 600,
+          "departing": 220,
+          "arrived": 220,
+          "mean_time_s": 135.6640909090909
+        },
+        {
+          "begin_s": 600,
+          "end_s": 1200,
+          "departing": 218,
+          "arrived": 218,
+          "mean_time_s": 144.67201834862385
+        },
+        {
+          "begin_s": 1200,
+          "end_s": 1800,
+          "departing": 235,
+          "arrived": 235,
+          "mean_time_s": 144.16893617021276
+        },
+        {
+          "begin_s": 1800,
+          "end_s": 2400,
+          "departing": 228,
+          "arrived": 228,
+          "mean_time_s": 146.92061403508774
+        }
+      ]
     },
     {
       "key": "B",
@@ -364,7 +401,44 @@
           "total_time_s": 794.5,
           "total_time_is_lower_bound": false
         }
-      }
+      },
+      "emissions": {
+        "co2_kg": 313.954,
+        "fuel_l": 136.617,
+        "vehicle_km": 1358.725,
+        "emission_class": "HBEFA4/PC_petrol_Euro-4",
+        "is_lower_bound": false
+      },
+      "time_profile": [
+        {
+          "begin_s": 0,
+          "end_s": 600,
+          "departing": 220,
+          "arrived": 220,
+          "mean_time_s": 148.31863636363636
+        },
+        {
+          "begin_s": 600,
+          "end_s": 1200,
+          "departing": 218,
+          "arrived": 218,
+          "mean_time_s": 162.21330275229357
+        },
+        {
+          "begin_s": 1200,
+          "end_s": 1800,
+          "departing": 235,
+          "arrived": 235,
+          "mean_time_s": 176.65829787234043
+        },
+        {
+          "begin_s": 1800,
+          "end_s": 2400,
+          "departing": 228,
+          "arrived": 228,
+          "mean_time_s": 158.12675438596492
+        }
+      ]
     }
   ],
   "comparisons": [
@@ -485,11 +559,13 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 9.48
+              "mean_travel_time_s": 9.48,
+              "co2_kg": 0.0598
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 9.36
+              "mean_travel_time_s": 9.36,
+              "co2_kg": 0.0536
             }
           }
         }
@@ -585,11 +661,13 @@
           "scenarios": {
             "A": {
               "vehicles": 22,
-              "mean_travel_time_s": 4.31
+              "mean_travel_time_s": 4.31,
+              "co2_kg": 0.0526
             },
             "B": {
               "vehicles": 22,
-              "mean_travel_time_s": 4.26
+              "mean_travel_time_s": 4.26,
+              "co2_kg": 0.0572
             }
           }
         }
@@ -673,11 +751,13 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 6.68
+              "mean_travel_time_s": 6.68,
+              "co2_kg": 0.295
             },
             "B": {
               "vehicles": 26,
-              "mean_travel_time_s": 6.64
+              "mean_travel_time_s": 6.64,
+              "co2_kg": 0.3084
             }
           }
         }
@@ -705,11 +785,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 9.58
+              "mean_travel_time_s": 9.58,
+              "co2_kg": 0.1316
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 9.57
+              "mean_travel_time_s": 9.57,
+              "co2_kg": 0.1181
             }
           }
         }
@@ -877,11 +959,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 5.15
+              "mean_travel_time_s": 5.15,
+              "co2_kg": 0.0208
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 5.16
+              "mean_travel_time_s": 5.16,
+              "co2_kg": 0.0342
             }
           }
         }
@@ -981,11 +1065,13 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 6.67
+              "mean_travel_time_s": 6.67,
+              "co2_kg": 0.2126
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 6.75
+              "mean_travel_time_s": 6.75,
+              "co2_kg": 0.2228
             }
           }
         }
@@ -1245,11 +1331,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 13.95
+              "mean_travel_time_s": 13.95,
+              "co2_kg": 0.1559
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 14.37
+              "mean_travel_time_s": 14.37,
+              "co2_kg": 0.1494
             }
           }
         }
@@ -1285,11 +1373,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.04
+              "mean_travel_time_s": 8.04,
+              "co2_kg": 0.0622
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 12.08
+              "mean_travel_time_s": 12.08,
+              "co2_kg": 0.1111
             }
           }
         }
@@ -1317,11 +1407,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 1.78
+              "mean_travel_time_s": 1.78,
+              "co2_kg": 0.0241
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 1.73
+              "mean_travel_time_s": 1.73,
+              "co2_kg": 0.0251
             }
           }
         }
@@ -1429,11 +1521,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 17.97
+              "mean_travel_time_s": 17.97,
+              "co2_kg": 0.2321
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 18.17
+              "mean_travel_time_s": 18.17,
+              "co2_kg": 0.2302
             }
           }
         }
@@ -1489,11 +1583,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 33.11
+              "mean_travel_time_s": 33.11,
+              "co2_kg": 0.2134
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 33.21
+              "mean_travel_time_s": 33.21,
+              "co2_kg": 0.2148
             }
           }
         }
@@ -1749,11 +1845,13 @@
           "scenarios": {
             "A": {
               "vehicles": 52,
-              "mean_travel_time_s": 22.94
+              "mean_travel_time_s": 22.94,
+              "co2_kg": 1.7522
             },
             "B": {
               "vehicles": 466,
-              "mean_travel_time_s": 11.26
+              "mean_travel_time_s": 11.26,
+              "co2_kg": 8.6809
             }
           }
         }
@@ -1781,11 +1879,13 @@
           "scenarios": {
             "A": {
               "vehicles": 85,
-              "mean_travel_time_s": 7.23
+              "mean_travel_time_s": 7.23,
+              "co2_kg": 1.0639
             },
             "B": {
               "vehicles": 85,
-              "mean_travel_time_s": 12.39
+              "mean_travel_time_s": 12.39,
+              "co2_kg": 1.7037
             }
           }
         }
@@ -1853,11 +1953,13 @@
           "scenarios": {
             "A": {
               "vehicles": 31,
-              "mean_travel_time_s": 44.1
+              "mean_travel_time_s": 44.1,
+              "co2_kg": 2.4027
             },
             "B": {
               "vehicles": 31,
-              "mean_travel_time_s": 43.29
+              "mean_travel_time_s": 43.29,
+              "co2_kg": 2.3825
             }
           }
         }
@@ -1925,11 +2027,13 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 7.49
+              "mean_travel_time_s": 7.49,
+              "co2_kg": 0.0496
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 7.51
+              "mean_travel_time_s": 7.51,
+              "co2_kg": 0.0452
             }
           }
         }
@@ -1965,11 +2069,13 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 8.39
+              "mean_travel_time_s": 8.39,
+              "co2_kg": 0.0065
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 8.64
+              "mean_travel_time_s": 8.64,
+              "co2_kg": 0.0086
             }
           }
         }
@@ -2041,11 +2147,13 @@
           "scenarios": {
             "A": {
               "vehicles": 34,
-              "mean_travel_time_s": 6.1
+              "mean_travel_time_s": 6.1,
+              "co2_kg": 0.4504
             },
             "B": {
               "vehicles": 34,
-              "mean_travel_time_s": 6.07
+              "mean_travel_time_s": 6.07,
+              "co2_kg": 0.4709
             }
           }
         }
@@ -2101,11 +2209,13 @@
           "scenarios": {
             "A": {
               "vehicles": 18,
-              "mean_travel_time_s": 19.83
+              "mean_travel_time_s": 19.83,
+              "co2_kg": 0.7303
             },
             "B": {
               "vehicles": 18,
-              "mean_travel_time_s": 19.82
+              "mean_travel_time_s": 19.82,
+              "co2_kg": 0.743
             }
           }
         }
@@ -2157,11 +2267,13 @@
           "scenarios": {
             "A": {
               "vehicles": 3,
-              "mean_travel_time_s": 18.09
+              "mean_travel_time_s": 18.09,
+              "co2_kg": 0.0847
             },
             "B": {
               "vehicles": 3,
-              "mean_travel_time_s": 18.18
+              "mean_travel_time_s": 18.18,
+              "co2_kg": 0.0829
             }
           }
         }
@@ -2193,11 +2305,13 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 13.91
+              "mean_travel_time_s": 13.91,
+              "co2_kg": 0.983
             },
             "B": {
               "vehicles": 440,
-              "mean_travel_time_s": 17.66
+              "mean_travel_time_s": 17.66,
+              "co2_kg": 18.3229
             }
           }
         }
@@ -2305,11 +2419,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 10.59
+              "mean_travel_time_s": 10.59,
+              "co2_kg": 0.0953
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 10.48
+              "mean_travel_time_s": 10.48,
+              "co2_kg": 0.097
             }
           }
         }
@@ -2401,11 +2517,13 @@
           "scenarios": {
             "A": {
               "vehicles": 10,
-              "mean_travel_time_s": 27.61
+              "mean_travel_time_s": 27.61,
+              "co2_kg": 0.6071
             },
             "B": {
               "vehicles": 10,
-              "mean_travel_time_s": 27.68
+              "mean_travel_time_s": 27.68,
+              "co2_kg": 0.6221
             }
           }
         }
@@ -2645,11 +2763,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 19.85
+              "mean_travel_time_s": 19.85,
+              "co2_kg": 0.5926
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 19.81
+              "mean_travel_time_s": 19.81,
+              "co2_kg": 0.5875
             }
           }
         }
@@ -2749,11 +2869,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 42.75
+              "mean_travel_time_s": 42.75,
+              "co2_kg": 0.6546
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 42.93
+              "mean_travel_time_s": 42.93,
+              "co2_kg": 0.6491
             }
           }
         }
@@ -2781,11 +2903,13 @@
           "scenarios": {
             "A": {
               "vehicles": 108,
-              "mean_travel_time_s": 4.4
+              "mean_travel_time_s": 4.4,
+              "co2_kg": 0.7832
             },
             "B": {
               "vehicles": 108,
-              "mean_travel_time_s": 4.28
+              "mean_travel_time_s": 4.28,
+              "co2_kg": 0.7617
             }
           }
         }
@@ -2845,11 +2969,13 @@
           "scenarios": {
             "A": {
               "vehicles": 55,
-              "mean_travel_time_s": 18.5
+              "mean_travel_time_s": 18.5,
+              "co2_kg": 2.4222
             },
             "B": {
               "vehicles": 55,
-              "mean_travel_time_s": 18.46
+              "mean_travel_time_s": 18.46,
+              "co2_kg": 2.3567
             }
           }
         }
@@ -2953,11 +3079,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.61
+              "mean_travel_time_s": 13.61,
+              "co2_kg": 0.1711
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.49
+              "mean_travel_time_s": 13.49,
+              "co2_kg": 0.1747
             }
           }
         }
@@ -3073,11 +3201,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 4.08
+              "mean_travel_time_s": 4.08,
+              "co2_kg": 0.0677
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 3.99
+              "mean_travel_time_s": 3.99,
+              "co2_kg": 0.0604
             }
           }
         }
@@ -3113,11 +3243,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 6.59
+              "mean_travel_time_s": 6.59,
+              "co2_kg": 0.475
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 6.54
+              "mean_travel_time_s": 6.54,
+              "co2_kg": 0.4689
             }
           }
         }
@@ -3149,7 +3281,8 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 6.21
+              "mean_travel_time_s": 6.21,
+              "co2_kg": 0.1337
             },
             "B": {
               "vehicles": 0,
@@ -3193,11 +3326,13 @@
           "scenarios": {
             "A": {
               "vehicles": 72,
-              "mean_travel_time_s": 13.26
+              "mean_travel_time_s": 13.26,
+              "co2_kg": 2.8106
             },
             "B": {
               "vehicles": 72,
-              "mean_travel_time_s": 13.2
+              "mean_travel_time_s": 13.2,
+              "co2_kg": 2.7703
             }
           }
         }
@@ -3241,11 +3376,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.77
+              "mean_travel_time_s": 9.77,
+              "co2_kg": 0.0649
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.9
+              "mean_travel_time_s": 9.9,
+              "co2_kg": 0.0677
             }
           }
         }
@@ -3297,11 +3434,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.81
+              "mean_travel_time_s": 13.81,
+              "co2_kg": 0.099
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 13.94
+              "mean_travel_time_s": 13.94,
+              "co2_kg": 0.095
             }
           }
         }
@@ -3361,11 +3500,13 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 3.89
+              "mean_travel_time_s": 3.89,
+              "co2_kg": 0.0021
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 3.82
+              "mean_travel_time_s": 3.82,
+              "co2_kg": 0.0012
             }
           }
         }
@@ -3469,11 +3610,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.84
+              "mean_travel_time_s": 20.84,
+              "co2_kg": 0.4895
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.65
+              "mean_travel_time_s": 20.65,
+              "co2_kg": 0.4876
             }
           }
         }
@@ -3509,11 +3652,13 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.17
+              "mean_travel_time_s": 5.17,
+              "co2_kg": 0.1759
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.19
+              "mean_travel_time_s": 5.19,
+              "co2_kg": 0.1842
             }
           }
         }
@@ -3541,11 +3686,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 1.89
+              "mean_travel_time_s": 1.89,
+              "co2_kg": 0.0298
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 1.9
+              "mean_travel_time_s": 1.9,
+              "co2_kg": 0.0259
             }
           }
         }
@@ -3573,11 +3720,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 4.45
+              "mean_travel_time_s": 4.45,
+              "co2_kg": 0.0911
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 4.6
+              "mean_travel_time_s": 4.6,
+              "co2_kg": 0.0898
             }
           }
         }
@@ -3609,11 +3758,13 @@
           "scenarios": {
             "A": {
               "vehicles": 10,
-              "mean_travel_time_s": 3.97
+              "mean_travel_time_s": 3.97,
+              "co2_kg": 0.0891
             },
             "B": {
               "vehicles": 10,
-              "mean_travel_time_s": 3.97
+              "mean_travel_time_s": 3.97,
+              "co2_kg": 0.0911
             }
           }
         }
@@ -3725,11 +3876,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.54
+              "mean_travel_time_s": 8.54,
+              "co2_kg": 0.0648
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 8.65
+              "mean_travel_time_s": 8.65,
+              "co2_kg": 0.0614
             }
           }
         }
@@ -3793,11 +3946,13 @@
           "scenarios": {
             "A": {
               "vehicles": 30,
-              "mean_travel_time_s": 2.28
+              "mean_travel_time_s": 2.28,
+              "co2_kg": 0.1081
             },
             "B": {
               "vehicles": 30,
-              "mean_travel_time_s": 2.31
+              "mean_travel_time_s": 2.31,
+              "co2_kg": 0.1157
             }
           }
         }
@@ -3829,11 +3984,13 @@
           "scenarios": {
             "A": {
               "vehicles": 54,
-              "mean_travel_time_s": 2.89
+              "mean_travel_time_s": 2.89,
+              "co2_kg": 0.4672
             },
             "B": {
               "vehicles": 54,
-              "mean_travel_time_s": 2.35
+              "mean_travel_time_s": 2.35,
+              "co2_kg": 0.4189
             }
           }
         }
@@ -3865,11 +4022,13 @@
           "scenarios": {
             "A": {
               "vehicles": 80,
-              "mean_travel_time_s": 9.31
+              "mean_travel_time_s": 9.31,
+              "co2_kg": 2.2991
             },
             "B": {
               "vehicles": 80,
-              "mean_travel_time_s": 9.31
+              "mean_travel_time_s": 9.31,
+              "co2_kg": 2.3124
             }
           }
         }
@@ -3897,11 +4056,13 @@
           "scenarios": {
             "A": {
               "vehicles": 30,
-              "mean_travel_time_s": 7.37
+              "mean_travel_time_s": 7.37,
+              "co2_kg": 0.8565
             },
             "B": {
               "vehicles": 30,
-              "mean_travel_time_s": 7.26
+              "mean_travel_time_s": 7.26,
+              "co2_kg": 0.8206
             }
           }
         }
@@ -3929,11 +4090,13 @@
           "scenarios": {
             "A": {
               "vehicles": 35,
-              "mean_travel_time_s": 6.88
+              "mean_travel_time_s": 6.88,
+              "co2_kg": 0.3598
             },
             "B": {
               "vehicles": 35,
-              "mean_travel_time_s": 6.93
+              "mean_travel_time_s": 6.93,
+              "co2_kg": 0.35
             }
           }
         }
@@ -4093,11 +4256,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 29.78
+              "mean_travel_time_s": 29.78,
+              "co2_kg": 0.8859
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 29.81
+              "mean_travel_time_s": 29.81,
+              "co2_kg": 0.8716
             }
           }
         }
@@ -4149,11 +4314,13 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 12.1
+              "mean_travel_time_s": 12.1,
+              "co2_kg": 16.7014
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 11.98
+              "mean_travel_time_s": 11.98,
+              "co2_kg": 5.5938
             }
           }
         }
@@ -4249,11 +4416,13 @@
           "scenarios": {
             "A": {
               "vehicles": 686,
-              "mean_travel_time_s": 46.47
+              "mean_travel_time_s": 46.47,
+              "co2_kg": 65.1057
             },
             "B": {
               "vehicles": 686,
-              "mean_travel_time_s": 46.6
+              "mean_travel_time_s": 46.6,
+              "co2_kg": 70.6603
             }
           }
         }
@@ -4289,11 +4458,13 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 48.96
+              "mean_travel_time_s": 48.96,
+              "co2_kg": 0.0588
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 50.17
+              "mean_travel_time_s": 50.17,
+              "co2_kg": 0.0611
             }
           }
         }
@@ -4329,11 +4500,13 @@
           "scenarios": {
             "A": {
               "vehicles": 300,
-              "mean_travel_time_s": 9.02
+              "mean_travel_time_s": 9.02,
+              "co2_kg": 5.3956
             },
             "B": {
               "vehicles": 300,
-              "mean_travel_time_s": 8.99
+              "mean_travel_time_s": 8.99,
+              "co2_kg": 5.48
             }
           }
         }
@@ -4405,11 +4578,13 @@
           "scenarios": {
             "A": {
               "vehicles": 288,
-              "mean_travel_time_s": 4.63
+              "mean_travel_time_s": 4.63,
+              "co2_kg": 2.6807
             },
             "B": {
               "vehicles": 288,
-              "mean_travel_time_s": 4.63
+              "mean_travel_time_s": 4.63,
+              "co2_kg": 2.6689
             }
           }
         }
@@ -4445,11 +4620,13 @@
           "scenarios": {
             "A": {
               "vehicles": 300,
-              "mean_travel_time_s": 30.59
+              "mean_travel_time_s": 30.59,
+              "co2_kg": 14.5467
             },
             "B": {
               "vehicles": 300,
-              "mean_travel_time_s": 31.42
+              "mean_travel_time_s": 31.42,
+              "co2_kg": 14.9566
             }
           }
         }
@@ -4477,11 +4654,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 3.1
+              "mean_travel_time_s": 3.1,
+              "co2_kg": 0.0128
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 3.13
+              "mean_travel_time_s": 3.13,
+              "co2_kg": 0.0095
             }
           }
         }
@@ -4517,11 +4696,13 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 33.04
+              "mean_travel_time_s": 33.04,
+              "co2_kg": 0.2467
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 43.87
+              "mean_travel_time_s": 43.87,
+              "co2_kg": 0.3215
             }
           }
         }
@@ -4561,11 +4742,13 @@
           "scenarios": {
             "A": {
               "vehicles": 17,
-              "mean_travel_time_s": 28.76
+              "mean_travel_time_s": 28.76,
+              "co2_kg": 0.665
             },
             "B": {
               "vehicles": 17,
-              "mean_travel_time_s": 28.85
+              "mean_travel_time_s": 28.85,
+              "co2_kg": 0.6469
             }
           }
         }
@@ -4597,11 +4780,13 @@
           "scenarios": {
             "A": {
               "vehicles": 26,
-              "mean_travel_time_s": 23.77
+              "mean_travel_time_s": 23.77,
+              "co2_kg": 0.9218
             },
             "B": {
               "vehicles": 26,
-              "mean_travel_time_s": 23.77
+              "mean_travel_time_s": 23.77,
+              "co2_kg": 0.9353
             }
           }
         }
@@ -4665,11 +4850,13 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 7.2
+              "mean_travel_time_s": 7.2,
+              "co2_kg": 0.0334
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 6.66
+              "mean_travel_time_s": 6.66,
+              "co2_kg": 0.0393
             }
           }
         }
@@ -4701,11 +4888,13 @@
           "scenarios": {
             "A": {
               "vehicles": 387,
-              "mean_travel_time_s": 6.85
+              "mean_travel_time_s": 6.85,
+              "co2_kg": 5.1199
             },
             "B": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.8
+              "mean_travel_time_s": 7.8,
+              "co2_kg": 4.6399
             }
           }
         }
@@ -4869,11 +5058,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 3.51
+              "mean_travel_time_s": 3.51,
+              "co2_kg": 0.0376
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 3.45
+              "mean_travel_time_s": 3.45,
+              "co2_kg": 0.0416
             }
           }
         }
@@ -4985,11 +5176,13 @@
           "scenarios": {
             "A": {
               "vehicles": 46,
-              "mean_travel_time_s": 33.63
+              "mean_travel_time_s": 33.63,
+              "co2_kg": 2.4177
             },
             "B": {
               "vehicles": 46,
-              "mean_travel_time_s": 32.9
+              "mean_travel_time_s": 32.9,
+              "co2_kg": 2.43
             }
           }
         }
@@ -5141,11 +5334,13 @@
           "scenarios": {
             "A": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.36
+              "mean_travel_time_s": 5.36,
+              "co2_kg": 0.3015
             },
             "B": {
               "vehicles": 11,
-              "mean_travel_time_s": 5.33
+              "mean_travel_time_s": 5.33,
+              "co2_kg": 0.3019
             }
           }
         }
@@ -5205,11 +5400,13 @@
           "scenarios": {
             "A": {
               "vehicles": 18,
-              "mean_travel_time_s": 15.46
+              "mean_travel_time_s": 15.46,
+              "co2_kg": 0.6752
             },
             "B": {
               "vehicles": 432,
-              "mean_travel_time_s": 17.08
+              "mean_travel_time_s": 17.08,
+              "co2_kg": 19.1716
             }
           }
         }
@@ -5245,11 +5442,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 7.4
+              "mean_travel_time_s": 7.4,
+              "co2_kg": 0.0151
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 7.5
+              "mean_travel_time_s": 7.5,
+              "co2_kg": 0.0142
             }
           }
         }
@@ -5389,11 +5588,13 @@
           "scenarios": {
             "A": {
               "vehicles": 108,
-              "mean_travel_time_s": 17.42
+              "mean_travel_time_s": 17.42,
+              "co2_kg": 3.73
             },
             "B": {
               "vehicles": 108,
-              "mean_travel_time_s": 17.39
+              "mean_travel_time_s": 17.39,
+              "co2_kg": 3.6561
             }
           }
         }
@@ -5449,11 +5650,13 @@
           "scenarios": {
             "A": {
               "vehicles": 220,
-              "mean_travel_time_s": 54.73
+              "mean_travel_time_s": 54.73,
+              "co2_kg": 22.4258
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 29.7
+              "mean_travel_time_s": 29.7,
+              "co2_kg": 14.4742
             }
           }
         }
@@ -5481,11 +5684,13 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 0.04
+              "mean_travel_time_s": 0.04,
+              "co2_kg": 0.0992
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 0.31
+              "mean_travel_time_s": 0.31,
+              "co2_kg": 0.123
             }
           }
         }
@@ -5513,11 +5718,13 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 0.64
+              "mean_travel_time_s": 0.64,
+              "co2_kg": 2.4969
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 0.58
+              "mean_travel_time_s": 0.58,
+              "co2_kg": 0.2465
             }
           }
         }
@@ -5545,11 +5752,13 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 0.14
+              "mean_travel_time_s": 0.14,
+              "co2_kg": 0.5259
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 0.14
+              "mean_travel_time_s": 0.14,
+              "co2_kg": 0.0602
             }
           }
         }
@@ -5577,11 +5786,13 @@
           "scenarios": {
             "A": {
               "vehicles": 634,
-              "mean_travel_time_s": 1.44
+              "mean_travel_time_s": 1.44,
+              "co2_kg": 3.6791
             },
             "B": {
               "vehicles": 220,
-              "mean_travel_time_s": 1.42
+              "mean_travel_time_s": 1.42,
+              "co2_kg": 0.6318
             }
           }
         }
@@ -5745,11 +5956,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 14.29
+              "mean_travel_time_s": 14.29,
+              "co2_kg": 0.1403
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 14.06
+              "mean_travel_time_s": 14.06,
+              "co2_kg": 0.1375
             }
           }
         }
@@ -5817,11 +6030,13 @@
           "scenarios": {
             "A": {
               "vehicles": 115,
-              "mean_travel_time_s": 44.25
+              "mean_travel_time_s": 44.25,
+              "co2_kg": 11.1652
             },
             "B": {
               "vehicles": 115,
-              "mean_travel_time_s": 44.01
+              "mean_travel_time_s": 44.01,
+              "co2_kg": 11.2555
             }
           }
         }
@@ -5953,11 +6168,13 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 11.74
+              "mean_travel_time_s": 11.74,
+              "co2_kg": 0.2228
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 11.55
+              "mean_travel_time_s": 11.55,
+              "co2_kg": 0.2142
             }
           }
         }
@@ -5993,11 +6210,13 @@
           "scenarios": {
             "A": {
               "vehicles": 37,
-              "mean_travel_time_s": 7.4
+              "mean_travel_time_s": 7.4,
+              "co2_kg": 0.8399
             },
             "B": {
               "vehicles": 37,
-              "mean_travel_time_s": 7.37
+              "mean_travel_time_s": 7.37,
+              "co2_kg": 0.8761
             }
           }
         }
@@ -6033,11 +6252,13 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 7.11
+              "mean_travel_time_s": 7.11,
+              "co2_kg": 0.6229
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 7.07
+              "mean_travel_time_s": 7.07,
+              "co2_kg": 0.6322
             }
           }
         }
@@ -6073,11 +6294,13 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 2.13
+              "mean_travel_time_s": 2.13,
+              "co2_kg": 0.1887
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 2.12
+              "mean_travel_time_s": 2.12,
+              "co2_kg": 0.1887
             }
           }
         }
@@ -6169,11 +6392,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 19.52
+              "mean_travel_time_s": 19.52,
+              "co2_kg": 0.2819
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 19.56
+              "mean_travel_time_s": 19.56,
+              "co2_kg": 0.2661
             }
           }
         }
@@ -6265,11 +6490,13 @@
           "scenarios": {
             "A": {
               "vehicles": 15,
-              "mean_travel_time_s": 17.09
+              "mean_travel_time_s": 17.09,
+              "co2_kg": 0.7131
             },
             "B": {
               "vehicles": 15,
-              "mean_travel_time_s": 17.81
+              "mean_travel_time_s": 17.81,
+              "co2_kg": 0.7236
             }
           }
         }
@@ -6301,11 +6528,13 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 11.37
+              "mean_travel_time_s": 11.37,
+              "co2_kg": 1.3581
             },
             "B": {
               "vehicles": 459,
-              "mean_travel_time_s": 33.69
+              "mean_travel_time_s": 33.69,
+              "co2_kg": 32.1204
             }
           }
         }
@@ -6337,11 +6566,13 @@
           "scenarios": {
             "A": {
               "vehicles": 1,
-              "mean_travel_time_s": 11.55
+              "mean_travel_time_s": 11.55,
+              "co2_kg": 0.0141
             },
             "B": {
               "vehicles": 1,
-              "mean_travel_time_s": 11.49
+              "mean_travel_time_s": 11.49,
+              "co2_kg": 0.0189
             }
           }
         }
@@ -6369,11 +6600,13 @@
           "scenarios": {
             "A": {
               "vehicles": 15,
-              "mean_travel_time_s": 11.27
+              "mean_travel_time_s": 11.27,
+              "co2_kg": 0.3679
             },
             "B": {
               "vehicles": 15,
-              "mean_travel_time_s": 16.51
+              "mean_travel_time_s": 16.51,
+              "co2_kg": 0.49
             }
           }
         }
@@ -6413,11 +6646,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 12.43
+              "mean_travel_time_s": 12.43,
+              "co2_kg": 0.558
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 12.4
+              "mean_travel_time_s": 12.4,
+              "co2_kg": 0.5551
             }
           }
         }
@@ -6445,11 +6680,13 @@
           "scenarios": {
             "A": {
               "vehicles": 16,
-              "mean_travel_time_s": 2.64
+              "mean_travel_time_s": 2.64,
+              "co2_kg": 0.0164
             },
             "B": {
               "vehicles": 16,
-              "mean_travel_time_s": 2.61
+              "mean_travel_time_s": 2.61,
+              "co2_kg": 0.0262
             }
           }
         }
@@ -6477,11 +6714,13 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 5.37
+              "mean_travel_time_s": 5.37,
+              "co2_kg": 0.02
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 5.24
+              "mean_travel_time_s": 5.24,
+              "co2_kg": 0.0165
             }
           }
         }
@@ -6641,11 +6880,13 @@
           "scenarios": {
             "A": {
               "vehicles": 19,
-              "mean_travel_time_s": 11.08
+              "mean_travel_time_s": 11.08,
+              "co2_kg": 0.3614
             },
             "B": {
               "vehicles": 19,
-              "mean_travel_time_s": 11.18
+              "mean_travel_time_s": 11.18,
+              "co2_kg": 0.3303
             }
           }
         }
@@ -6745,11 +6986,13 @@
           "scenarios": {
             "A": {
               "vehicles": 53,
-              "mean_travel_time_s": 44.38
+              "mean_travel_time_s": 44.38,
+              "co2_kg": 4.279
             },
             "B": {
               "vehicles": 53,
-              "mean_travel_time_s": 44.47
+              "mean_travel_time_s": 44.47,
+              "co2_kg": 4.3013
             }
           }
         }
@@ -6913,11 +7156,13 @@
           "scenarios": {
             "A": {
               "vehicles": 7,
-              "mean_travel_time_s": 20.6
+              "mean_travel_time_s": 20.6,
+              "co2_kg": 0.2562
             },
             "B": {
               "vehicles": 7,
-              "mean_travel_time_s": 20.63
+              "mean_travel_time_s": 20.63,
+              "co2_kg": 0.254
             }
           }
         }
@@ -6965,11 +7210,13 @@
           "scenarios": {
             "A": {
               "vehicles": 36,
-              "mean_travel_time_s": 38.88
+              "mean_travel_time_s": 38.88,
+              "co2_kg": 2.1028
             },
             "B": {
               "vehicles": 36,
-              "mean_travel_time_s": 38.86
+              "mean_travel_time_s": 38.86,
+              "co2_kg": 2.1149
             }
           }
         }
@@ -7053,11 +7300,13 @@
           "scenarios": {
             "A": {
               "vehicles": 45,
-              "mean_travel_time_s": 5.33
+              "mean_travel_time_s": 5.33,
+              "co2_kg": 0.4142
             },
             "B": {
               "vehicles": 45,
-              "mean_travel_time_s": 5.32
+              "mean_travel_time_s": 5.32,
+              "co2_kg": 0.407
             }
           }
         }
@@ -7165,11 +7414,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.29
+              "mean_travel_time_s": 9.29,
+              "co2_kg": 0.0487
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 9.32
+              "mean_travel_time_s": 9.32,
+              "co2_kg": 0.045
             }
           }
         }
@@ -7209,11 +7460,13 @@
           "scenarios": {
             "A": {
               "vehicles": 13,
-              "mean_travel_time_s": 12.16
+              "mean_travel_time_s": 12.16,
+              "co2_kg": 0.2304
             },
             "B": {
               "vehicles": 13,
-              "mean_travel_time_s": 21.16
+              "mean_travel_time_s": 21.16,
+              "co2_kg": 0.3681
             }
           }
         }
@@ -7289,7 +7542,8 @@
             },
             "B": {
               "vehicles": 407,
-              "mean_travel_time_s": 6.13
+              "mean_travel_time_s": 6.13,
+              "co2_kg": 5.5645
             }
           }
         }
@@ -7351,7 +7605,8 @@
           "scenarios": {
             "A": {
               "vehicles": 414,
-              "mean_travel_time_s": 28.84
+              "mean_travel_time_s": 28.84,
+              "co2_kg": 23.1462
             },
             "B": {
               "vehicles": 0,
@@ -7391,11 +7646,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 10.49
+              "mean_travel_time_s": 10.49,
+              "co2_kg": 0.0393
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 10.63
+              "mean_travel_time_s": 10.63,
+              "co2_kg": 0.0341
             }
           }
         }
@@ -7431,11 +7688,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 5.56
+              "mean_travel_time_s": 5.56,
+              "co2_kg": 0.0188
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 5.87
+              "mean_travel_time_s": 5.87,
+              "co2_kg": 0.0237
             }
           }
         }
@@ -7467,11 +7726,13 @@
           "scenarios": {
             "A": {
               "vehicles": 9,
-              "mean_travel_time_s": 18.07
+              "mean_travel_time_s": 18.07,
+              "co2_kg": 0.2858
             },
             "B": {
               "vehicles": 9,
-              "mean_travel_time_s": 18.17
+              "mean_travel_time_s": 18.17,
+              "co2_kg": 0.2794
             }
           }
         }
@@ -7503,11 +7764,13 @@
           "scenarios": {
             "A": {
               "vehicles": 5,
-              "mean_travel_time_s": 12.5
+              "mean_travel_time_s": 12.5,
+              "co2_kg": 0.1722
             },
             "B": {
               "vehicles": 5,
-              "mean_travel_time_s": 12.58
+              "mean_travel_time_s": 12.58,
+              "co2_kg": 0.1936
             }
           }
         }
@@ -7535,11 +7798,13 @@
           "scenarios": {
             "A": {
               "vehicles": 387,
-              "mean_travel_time_s": 0.44
+              "mean_travel_time_s": 0.44,
+              "co2_kg": 0.5146
             },
             "B": {
               "vehicles": 387,
-              "mean_travel_time_s": 0.44
+              "mean_travel_time_s": 0.44,
+              "co2_kg": 0.5191
             }
           }
         }
@@ -7639,11 +7904,13 @@
           "scenarios": {
             "A": {
               "vehicles": 6,
-              "mean_travel_time_s": 14.47
+              "mean_travel_time_s": 14.47,
+              "co2_kg": 0.1307
             },
             "B": {
               "vehicles": 6,
-              "mean_travel_time_s": 14.47
+              "mean_travel_time_s": 14.47,
+              "co2_kg": 0.1265
             }
           }
         }
@@ -7671,11 +7938,13 @@
           "scenarios": {
             "A": {
               "vehicles": 38,
-              "mean_travel_time_s": 3.34
+              "mean_travel_time_s": 3.34,
+              "co2_kg": 0.738
             },
             "B": {
               "vehicles": 38,
-              "mean_travel_time_s": 3.38
+              "mean_travel_time_s": 3.38,
+              "co2_kg": 0.7283
             }
           }
         }
@@ -7703,11 +7972,13 @@
           "scenarios": {
             "A": {
               "vehicles": 43,
-              "mean_travel_time_s": 2.92
+              "mean_travel_time_s": 2.92,
+              "co2_kg": 0.2973
             },
             "B": {
               "vehicles": 43,
-              "mean_travel_time_s": 2.9
+              "mean_travel_time_s": 2.9,
+              "co2_kg": 0.3087
             }
           }
         }
@@ -7739,11 +8010,13 @@
           "scenarios": {
             "A": {
               "vehicles": 43,
-              "mean_travel_time_s": 31.37
+              "mean_travel_time_s": 31.37,
+              "co2_kg": 1.9734
             },
             "B": {
               "vehicles": 43,
-              "mean_travel_time_s": 26.76
+              "mean_travel_time_s": 26.76,
+              "co2_kg": 1.7006
             }
           }
         }
@@ -7811,11 +8084,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.16
+              "mean_travel_time_s": 20.16,
+              "co2_kg": 0.2556
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 20.24
+              "mean_travel_time_s": 20.24,
+              "co2_kg": 0.2516
             }
           }
         }
@@ -7915,11 +8190,13 @@
           "scenarios": {
             "A": {
               "vehicles": 4,
-              "mean_travel_time_s": 3.72
+              "mean_travel_time_s": 3.72,
+              "co2_kg": 0.0015
             },
             "B": {
               "vehicles": 4,
-              "mean_travel_time_s": 3.75
+              "mean_travel_time_s": 3.75,
+              "co2_kg": 0.0013
             }
           }
         }
@@ -7951,11 +8228,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 3.94
+              "mean_travel_time_s": 3.94,
+              "co2_kg": 0.0137
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 3.91
+              "mean_travel_time_s": 3.91,
+              "co2_kg": 0.0113
             }
           }
         }
@@ -8031,11 +8310,13 @@
           "scenarios": {
             "A": {
               "vehicles": 288,
-              "mean_travel_time_s": 14.8
+              "mean_travel_time_s": 14.8,
+              "co2_kg": 7.9971
             },
             "B": {
               "vehicles": 288,
-              "mean_travel_time_s": 14.8
+              "mean_travel_time_s": 14.8,
+              "co2_kg": 7.9111
             }
           }
         }
@@ -8075,11 +8356,13 @@
           "scenarios": {
             "A": {
               "vehicles": 30,
-              "mean_travel_time_s": 6.68
+              "mean_travel_time_s": 6.68,
+              "co2_kg": 0.497
             },
             "B": {
               "vehicles": 30,
-              "mean_travel_time_s": 6.65
+              "mean_travel_time_s": 6.65,
+              "co2_kg": 0.5198
             }
           }
         }
@@ -8107,11 +8390,13 @@
           "scenarios": {
             "A": {
               "vehicles": 3,
-              "mean_travel_time_s": 8.48
+              "mean_travel_time_s": 8.48,
+              "co2_kg": 0.0391
             },
             "B": {
               "vehicles": 3,
-              "mean_travel_time_s": 8.78
+              "mean_travel_time_s": 8.78,
+              "co2_kg": 0.0308
             }
           }
         }
@@ -8143,11 +8428,13 @@
           "scenarios": {
             "A": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.34
+              "mean_travel_time_s": 7.34,
+              "co2_kg": 9.3951
             },
             "B": {
               "vehicles": 387,
-              "mean_travel_time_s": 7.35
+              "mean_travel_time_s": 7.35,
+              "co2_kg": 9.3456
             }
           }
         }
@@ -8179,11 +8466,13 @@
           "scenarios": {
             "A": {
               "vehicles": 2,
-              "mean_travel_time_s": 6.44
+              "mean_travel_time_s": 6.44,
+              "co2_kg": 0.0093
             },
             "B": {
               "vehicles": 2,
-              "mean_travel_time_s": 6.47
+              "mean_travel_time_s": 6.47,
+              "co2_kg": 0.0112
             }
           }
         }
@@ -8215,11 +8504,13 @@
           "scenarios": {
             "A": {
               "vehicles": 8,
-              "mean_travel_time_s": 15.04
+              "mean_travel_time_s": 15.04,
+              "co2_kg": 0.2092
             },
             "B": {
               "vehicles": 8,
-              "mean_travel_time_s": 15.08
+              "mean_travel_time_s": 15.08,
+              "co2_kg": 0.2129
             }
           }
         }
