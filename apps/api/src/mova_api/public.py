@@ -199,6 +199,8 @@ class JobOut(BaseModel):
     level: float | None = None
     seed: int | None = None
     stage: int | None = None
+    # The worker of the current or last attempt, e.g. "valeri-laptop": which machine ran it.
+    worker: str | None = None
 
 
 class ExperimentOut(BaseModel):
@@ -455,8 +457,10 @@ def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> Experime
     labels = {s["key"]: s["label"] for s in row.plan.get("scenarios", [])}
     jobs = []
     for j in db.execute(text("""
-        SELECT scenario_key, status, attempts, error_code, error_message, params->'search' AS search
-        FROM jobs WHERE experiment_id = :e ORDER BY created_at
+        SELECT j.scenario_key, j.status, j.attempts, j.error_code, j.error_message,
+               j.params->'search' AS search, w.name AS worker
+        FROM jobs j LEFT JOIN workers w ON w.id = j.worker_id
+        WHERE j.experiment_id = :e ORDER BY j.created_at
     """), {"e": experiment_id}):
         found = j.search or {}
         label = (f"{found['candidate']} · трафик {found['level']:g} · seed {found['seed']}" if found
@@ -464,7 +468,7 @@ def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> Experime
         jobs.append(JobOut(key=j.scenario_key, label=label, status=j.status, attempts=j.attempts,
                            error_code=j.error_code, error_message=j.error_message,
                            candidate=found.get("candidate"), level=found.get("level"),
-                           seed=found.get("seed"), stage=found.get("stage")))
+                           seed=found.get("seed"), stage=found.get("stage"), worker=j.worker))
     if row.kind != search.KIND:
         jobs.sort(key=lambda j: j.key)
     db.commit()

@@ -7,6 +7,7 @@ from fastapi import Depends, FastAPI, Response, status
 from .auth import router as auth_router
 from .db import database_ok
 from .internal import router as internal_router
+from .monitor import router as monitor_router
 from .public import router as public_router
 from .public import shared_router
 
@@ -15,6 +16,7 @@ app.include_router(auth_router)
 app.include_router(public_router)
 app.include_router(shared_router)
 app.include_router(internal_router)
+app.include_router(monitor_router)
 
 
 @app.get("/api/health")
