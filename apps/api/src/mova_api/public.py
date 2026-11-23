@@ -6,6 +6,7 @@
     POST /api/scenarios                        -> 201 the closure + the picked interventions
     GET  /api/scenarios/{id}
     POST /api/experiments                      -> 202 {id}: a job per scenario (A, B, and C if picked)
+    POST /api/experiments/{id}/cancel          -> stop a run: queued jobs won't start, running ones stop
     GET  /api/experiments                      -> the user's latest experiments
     GET  /api/experiments/{id}                 -> status and each job's progress (poll this)
     GET  /api/experiments/{id}/comparison      -> the comparison document, once every job succeeded
@@ -386,6 +387,19 @@ class SharedExperiment(BaseModel):
 class SharedOut(BaseModel):
     experiment: SharedExperiment
     comparison: dict[str, Any]
+
+
+@router.post("/experiments/{experiment_id}/cancel", response_model=ExperimentOut,
+             responses={409: {"description": "The run already finished."}})
+def cancel_experiment(experiment_id: UUID, user: ChangingUserDep, db: SessionDep):
+    """Stop a run (brief §12.3): queued jobs won't start, running ones stop at their next heartbeat."""
+    _experiment(db, experiment_id, user)  # 404 for someone else's run, like every other endpoint
+    try:
+        queue.cancel_experiment(db, experiment_id)
+    except queue.QueueConflict as error:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            {"reason": error.reason, "message": "пускането вече е завършило"}) from error
+    return _experiment(db, experiment_id, user)
 
 
 @router.post("/experiments/{experiment_id}/share", response_model=ShareOut,

@@ -140,6 +140,41 @@ def sweep_expired(session: Session) -> int:
     return len(rows)
 
 
+def cancel_experiment(session: Session, experiment_id: UUID) -> str:
+    """Stop an experiment: no new claims, and running jobs are told at their next heartbeat.
+
+    Queued and running jobs become 'cancelled'. A running job's worker gets
+    `cancel: true` from heartbeat and stops SUMO; its late complete or fail
+    is refused (job_cancelled). Cancelling twice is fine. A finished
+    experiment can't be cancelled: QueueConflict.
+
+    Lock order is the same as complete/fail and the sweep (jobs first, then
+    the experiment row), so a cancel racing a worker can't deadlock.
+    """
+    status = session.execute(text("SELECT status FROM experiments WHERE id = :e"),
+                             {"e": experiment_id}).scalar_one()
+    if status in ("succeeded", "failed"):
+        session.commit()
+        raise QueueConflict(f"experiment_{status}")
+    running = session.execute(text("""
+        UPDATE jobs SET status = 'cancelled', finished_at = now(), updated_at = now()
+        WHERE experiment_id = :e AND status = 'running'
+        RETURNING attempt_id
+    """), {"e": experiment_id}).scalars().all()
+    for attempt_id in running:
+        _end_attempt(session, attempt_id, "cancelled", None)
+    session.execute(text("""
+        UPDATE jobs SET status = 'cancelled', finished_at = now(), updated_at = now()
+        WHERE experiment_id = :e AND status = 'queued'
+    """), {"e": experiment_id})
+    session.execute(text("""
+        UPDATE experiments SET status = 'cancelled', finished_at = now()
+        WHERE id = :e AND status NOT IN ('succeeded', 'failed', 'cancelled')
+    """), {"e": experiment_id})
+    session.commit()
+    return "cancelled"
+
+
 def _end_attempt(session: Session, attempt_id: UUID, outcome: str, error_code: str | None) -> None:
     session.execute(text("""
         UPDATE job_attempts SET outcome = :o, error_code = :c, finished_at = now()

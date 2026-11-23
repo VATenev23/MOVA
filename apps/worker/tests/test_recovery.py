@@ -86,3 +86,50 @@ def test_a_long_job_keeps_its_lease_with_heartbeats(api, two_routes, monkeypatch
     row = api.job(job_id)
     assert (row.status, row.attempts) == ("succeeded", 1)
     assert api.attempts(job_id) == [(1, "succeeded", "slow")]
+
+
+@pytest.mark.skipif(__import__("os").name == "nt", reason="the stand-in SUMO tool is a POSIX script")
+def test_cancel_kills_sumo_and_the_worker_reports_nothing(api, two_routes, monkeypatch, tmp_path):
+    """Brief §12.3: cancelling stops new work, and the running worker stops its SUMO at the next heartbeat."""
+    import sys
+    import threading
+
+    from sqlalchemy.orm import Session
+
+    import mova_worker.job as job_module
+    from mova_api import queue
+    from simulation.sumo import Sumo
+
+    # A stand-in SUMO whose run would take 30 s, killed through the real Sumo.run stop path.
+    slow = tmp_path / "slow-sumo"
+    (slow / "bin").mkdir(parents=True)
+    (slow / "bin" / "sumo").write_text(f"#!{sys.executable}\nimport time; time.sleep(30)\n")
+    (slow / "bin" / "sumo").chmod(0o755)
+
+    def slow_run(job, inputs, out_dir, sumo):
+        Sumo(slow, stop=sumo.stop).run("sumo", [])
+        raise AssertionError("the run should have been stopped")
+
+    monkeypatch.setattr(job_module, "run", slow_run)
+    monkeypatch.setenv("MOVA_WORKER_TOKEN", api.worker_token("gets-cancelled"))
+    experiment, (job_id,) = api.enqueue([{"key": "A", "label": "baseline"}], two_routes, {"end_s": 1800})
+
+    exit_code = []
+    worker = threading.Thread(target=lambda: exit_code.append(
+        worker_main(["--api", api.url, "--until-empty", "--work-dir", str(tmp_path / "w")])))
+    worker.start()
+    for _ in range(100):
+        if api.job(job_id).status == "running":
+            break
+        time.sleep(0.1)
+    started = time.monotonic()
+    with Session(api.engine) as s:
+        queue.cancel_experiment(s, experiment)
+    worker.join(timeout=15)
+
+    assert not worker.is_alive() and exit_code == [0]
+    assert time.monotonic() - started < 6  # heartbeat (1 s here) + stop check, not the 30 s run
+    row = api.job(job_id)
+    assert (row.status, row.result) == ("cancelled", None)
+    assert api.attempts(job_id) == [(1, "cancelled", "gets-cancelled")]
+    assert api.experiment_status(experiment) == "cancelled"

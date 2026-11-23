@@ -43,7 +43,7 @@ from simulation.pipeline import (
     write_json,
 )
 from simulation.stage0 import _git_revision
-from simulation.sumo import Sumo, SumoToolError
+from simulation.sumo import Sumo, SumoStopped, SumoToolError
 from simulation.variants import scale_trips
 
 from .client import ApiClient, ApiConflict, ApiError
@@ -72,6 +72,8 @@ def process(client: ApiClient, job: dict, sumo: Sumo, work_dir: Path, log=print)
     job_dir = work_dir / "jobs" / job["job_id"] / job["attempt_id"]
     heartbeat = Heartbeat(client, job, log)
     heartbeat.start()
+    # Cancelled or lease lost: the heartbeat sets `lost`, and SUMO is killed at once.
+    sumo = sumo.stopping(heartbeat.lost)
     try:
         inputs = fetch_inputs(client, job, job_dir / "inputs", work_dir / "cache")
         result, out_dir = run(job, inputs, job_dir / "run", sumo)
@@ -81,6 +83,8 @@ def process(client: ApiClient, job: dict, sumo: Sumo, work_dir: Path, log=print)
         return Outcome(client.complete(job, result))
     except ApiConflict as conflict:
         return Outcome("abandoned", conflict.reason)
+    except SumoStopped:
+        return Outcome("abandoned", heartbeat.reason or "stopped")
     except InputMismatch as error:
         return _fail(client, job, "input_hash_mismatch", str(error))
     except AccessCutError as error:  # rule 4: a candidate that cuts someone off is rejected, with the pairs
