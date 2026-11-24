@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Намери варианти: 9 мерки и двойки при три нива на трафика, 33 пускания. Всяка мярка получава присъда. C2, C1a и C4 са по-бавни от само затварянето, а другите шест създават задръствания. Извод: нито една мярка не е по-добра от само затварянето.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Намери варианти: 9 мерки и двойки при три нива на трафика, 33 пускания. Всяка мярка получава присъда. C2, C1a и C4 са по-бавни от само затварянето, а другите шест имат телепортирания или незавършени пътувания. Извод: нито една мярка не е по-добра от само затварянето.">
   <rect width="1280" height="460" rx="24" fill="#17233a"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="60" y="64" fill="#7dd3fc" font-size="15" font-weight="700" letter-spacing="3">НАМЕРИ ВАРИАНТИ</text>
@@ -33,11 +33,11 @@
       <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.28;0.3;0.97;1" dur="10s" repeatCount="indefinite"/>
         <rect x="60" y="320" width="560" height="44" rx="8" fill="#22324d"/>
         <text x="80" y="348" fill="#eef4ff" font-weight="700">C1b, C3 и 4 двойки</text>
-        <text x="600" y="348" fill="#ff8a96" font-weight="700" text-anchor="end">задръстване · никога</text></g>
+        <text x="600" y="348" fill="#ff8a96" font-weight="700" text-anchor="end">телепортирания · никога</text></g>
       <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.34;0.36;0.97;1" dur="10s" repeatCount="indefinite"/>
         <rect x="60" y="372" width="560" height="44" rx="8" fill="#22324d"/>
         <text x="80" y="400" fill="#eef4ff" font-weight="700">трафик 1,2</text>
-        <text x="600" y="400" fill="#9fb1cf" font-weight="700" text-anchor="end">дори B задръства: извън обхвата</text></g>
+        <text x="600" y="400" fill="#9fb1cf" font-weight="700" text-anchor="end">дори B не минава: извън обхвата</text></g>
     </g>
 
     <!-- the honest conclusion -->
@@ -47,8 +47,8 @@
       <text x="710" y="210" fill="#7dd3fc" font-size="15" font-weight="700" letter-spacing="3">ЧЕСТЕН ИЗВОД</text>
       <text x="710" y="252" fill="#eef4ff" font-size="25" font-weight="800">Нито една мярка не помага</text>
       <text x="710" y="284" fill="#eef4ff" font-size="25" font-weight="800">повече от самото затваряне.</text>
-      <text x="710" y="330" fill="#9fb1cf" font-size="16">Мярка, която задръства или откъсва</text>
-      <text x="710" y="354" fill="#9fb1cf" font-size="16">част от квартала, никога не се препоръчва.</text>
+      <text x="710" y="330" fill="#9fb1cf" font-size="16">Мярка с телепортирания или откъснат</text>
+      <text x="710" y="354" fill="#9fb1cf" font-size="16">квартал никога не се препоръчва.</text>
       <text x="710" y="390" fill="#9fb1cf" font-size="16">Иначе до 3 финалисти се пускат отново с нови seed-ове.</text>
     </g>
   </g>
