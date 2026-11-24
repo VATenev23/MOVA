@@ -114,6 +114,13 @@ def rule_problems(scenarios: list[dict]) -> list[str]:
             counted = m["arrived"] + m["running"] + m["not_departed"] + m["unroutable"] + m["missing"]
             if counted != m["expected"]:
                 problems.append(f"{key}/{group}: {counted} trips counted, {m['expected']} expected")
+        profile = scenario.get("time_profile")
+        if profile:  # optional (packages/contracts): its 10-minute steps must add up like the groups
+            everyone = scenario["groups"]["all"]
+            if sum(b["departing"] for b in profile) != everyone["expected"]:
+                problems.append(f"{key}: time_profile departing doesn't add up to the expected trips")
+            if sum(b["arrived"] for b in profile) != everyone["arrived"]:
+                problems.append(f"{key}: time_profile arrived doesn't add up to the arrived trips")
         quality = scenario["quality"]
         if quality["passed"] != (not quality["reasons"]):
             problems.append(f"{key}: quality.passed doesn't match its reasons")
