@@ -1099,3 +1099,46 @@ a.account-out { text-decoration: none; }
 .worker-count { grid-column: 2; color: var(--ink-soft); }
 .worker-count { color: var(--ink-faint); }
 .worker-offline .worker-name { color: var(--ink-soft); }
+
+/* CO₂ and fuel (EmissionsPanel) */
+.emissions-main { display: flex; align-items: baseline; gap: 6px; }
+.emissions-value { color: var(--ink); font-size: 30px; font-weight: 800; line-height: 1; }
+.emissions-unit { color: var(--ink-soft); font-size: 12px; }
+
+.emissions-list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.emissions-list dt { color: var(--ink-soft); }
+.emissions-list dd { margin: 0; color: var(--ink); font-weight: 800; text-align: right; }
+.emissions-list dd.worse { color: var(--slower); }
+.emissions-list dd.better { color: var(--faster); }
+.panel-body .emissions-source { margin: 8px 0 0; color: var(--ink-faint); font-size: 11px; line-height: 1.4; }
+
+/* The morning in 10-minute steps (TimeProfilePanel) */
+.time-profile svg { display: block; overflow: visible; }
+.tp-base { fill: #8fa3c4; }
+.tp-mine { fill: var(--slower); }
+.tp-value { fill: var(--ink-soft); font-size: 9px; font-family: var(--font); }
+.tp-value-mine { fill: var(--ink); font-weight: 700; }
+.tp-axis { fill: var(--ink-soft); font-size: 10px; font-family: var(--font); }
+.tp-count { fill: var(--ink-faint); font-size: 9px; font-family: var(--font); }
+.tp-axis-line { stroke: var(--line); stroke-width: 1; }
+
+.panel-body .tp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.tp-key { display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; }
+.tp-key.tp-base { background: #8fa3c4; }
+.tp-key.tp-mine { background: var(--slower); }
+.tp-note { flex-basis: 100%; color: var(--ink-faint); }
