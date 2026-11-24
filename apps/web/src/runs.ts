@@ -41,6 +41,7 @@ export type Experiment = {
     attempts: number
     error_code: string | null
     error_message: string | null
+    worker?: string | null // the machine of its current or last attempt (GET /api/experiments/{id})
   }[]
   created_at: string
   finished_at: string | null
@@ -118,6 +119,22 @@ export const fetchCatalog = (region: string) =>
 export const listExperiments = () => call<Experiment[]>('/api/experiments')
 
 export const fetchExperiment = (id: string) => call<Experiment>(`/api/experiments/${id}`)
+
+// Stop a run or a search: queued jobs won't start, running ones stop SUMO at their next heartbeat.
+export const cancelRun = (id: string) => call<Experiment>(`/api/experiments/${id}/cancel`, { method: 'POST' })
+
+// --- workers (GET /api/workers): who is online and what each one runs ---
+
+export type WorkerInfo = {
+  name: string
+  online: boolean
+  last_seen_s: number | null
+  engine_version: string | null
+  jobs_last_hour: number
+  current: { scenario_key: string; label: string; running_s: number; experiment_id: string | null } | null
+}
+
+export const listWorkers = () => call<WorkerInfo[]>('/api/workers')
 
 export async function startRun(region: string, codes: string[]): Promise<Experiment> {
   const scenario = await call<{ id: string }>('/api/scenarios', {

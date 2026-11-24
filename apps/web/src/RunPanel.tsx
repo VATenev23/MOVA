@@ -3,6 +3,7 @@ import Panel from './Panel'
 import {
   choicesOf,
   fetchCatalog,
+  cancelRun,
   fetchExperiment,
   FINISHED,
   JOB_STATUS_LABELS,
@@ -53,6 +54,16 @@ export default function RunPanel({ region, onSucceeded }: Props) {
     return () => window.clearTimeout(timer)
   }, [run, onSucceeded])
 
+  async function cancel() {
+    if (!run) return
+    setError('')
+    try {
+      setRun(await cancelRun(run.id))
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
+
   async function start() {
     setError('')
     setStarting(true)
@@ -96,6 +107,9 @@ export default function RunPanel({ region, onSucceeded }: Props) {
       >
         {running || starting ? 'Изчислява се…' : 'Пусни'}
       </button>
+      {running && (
+        <button type="button" className="run-cancel" onClick={cancel}>Отмени</button>
+      )}
 
       {run && (
         <ul className="run-jobs" aria-live="polite">
@@ -103,7 +117,10 @@ export default function RunPanel({ region, onSucceeded }: Props) {
             <li key={job.key} className={`run-job run-${job.status}`}>
               <span className="tab-key">{job.key}</span>
               <span className="run-job-label">{job.label}</span>
-              <span className="run-job-status">{JOB_STATUS_LABELS[job.status]}</span>
+              <span className="run-job-status">
+                {JOB_STATUS_LABELS[job.status]}
+                {job.worker && <span className="run-job-worker"> · {job.worker}</span>}
+              </span>
               {job.status === 'failed' && (
                 <span className="run-job-error">
                   {job.error_code}{job.error_message ? `: ${job.error_message.slice(0, 200)}` : ''}
@@ -116,6 +133,7 @@ export default function RunPanel({ region, onSucceeded }: Props) {
       {run?.status === 'queued' && run.done === 0 && (
         <p className="run-note">Чака свободен работник. Ако нищо не става, провери дали работникът е пуснат.</p>
       )}
+      {run?.status === 'cancelled' && <p className="run-note">Пускането е отменено. Няма сравнение.</p>}
       {run?.status === 'failed' && (
         <p className="run-error">Някое пускане не завърши, затова няма сравнение. Причината е до него.</p>
       )}

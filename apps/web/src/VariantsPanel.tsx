@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ComparisonData } from './comparison'
 import Panel from './Panel'
 import { groupLabel } from './groups'
-import { fetchCatalog, fetchExperiment, FINISHED, listExperiments, type Catalog, type Experiment } from './runs'
+import { cancelRun, fetchCatalog, fetchExperiment, FINISHED, listExperiments, type Catalog, type Experiment } from './runs'
 import {
   fetchFinalistComparison,
   fetchVariants,
@@ -73,6 +73,16 @@ export default function VariantsPanel({ region, onShowFinalist }: Props) {
 
   const planned = useMemo(() => (catalog ? plannedRuns(catalog) : null), [catalog])
 
+  async function cancel() {
+    if (!search) return
+    setError('')
+    try {
+      setSearch(await cancelRun(search.id))
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
+
   async function start() {
     setBusy(true)
     setError('')
@@ -113,6 +123,9 @@ export default function VariantsPanel({ region, onShowFinalist }: Props) {
         {running || busy ? 'Търси…' : 'Намери варианти'}
       </button>
 
+      {search && running && (
+        <button type="button" className="run-cancel" onClick={cancel}>Отмени търсенето</button>
+      )}
       {search && running && <Progress search={search} />}
       {search?.status === 'failed' && <p className="run-error">Търсенето не завърши.</p>}
       {search?.status === 'cancelled' && <p className="run-error">Търсенето е отменено.</p>}

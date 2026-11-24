@@ -16,6 +16,7 @@ import { fetchComparison, fetchShared, listExperiments, type Experiment, type Sh
 import type { ScenarioKey } from './scenarios'
 import SharePanel from './SharePanel'
 import VariantsPanel from './VariantsPanel'
+import WorkersPanel from './WorkersPanel'
 import './App.css'
 
 // A real Meden Rudnik run in the agreed contract, shown until the user has a
@@ -167,6 +168,7 @@ export default function App({ viewer }: Props) {
       <aside className="column column-right" aria-label={`Показатели за сценарий ${scenario}`}>
         {viewer.kind === 'user' && <RunPanel region={REGION} onSucceeded={showRun} />}
         {viewer.kind === 'user' && <VariantsPanel region={REGION} onShowFinalist={showFinalist} />}
+        {viewer.kind === 'user' && <WorkersPanel />}
         {source && <SourceNote source={source} variant={result?.interventions} />}
         {load.status === 'loading' && <Panel title="Резултати"><p>Зареждам резултатите…</p></Panel>}
         {load.status === 'error' && (
