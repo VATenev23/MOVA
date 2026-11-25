@@ -51,7 +51,13 @@ export type ScenarioResult = {
   interventions?: AppliedIntervention[] // only C: what was added on top of the closure
   quality: { passed: boolean; teleports: number; reasons: { code: QualityCode; count: number }[] }
   groups: Record<string, GroupMetrics>
+  // SUMO's estimate (HBEFA), not a measurement. is_lower_bound: some trips didn't finish, so it's partly counted.
+  emissions?: { co2_kg: number; fuel_l: number; vehicle_km: number; emission_class: string; is_lower_bound: boolean }
+  // Expected trips by when they wanted to leave, in 10-minute steps. mean_time_s null: none arrived (null ≠ 0).
+  time_profile?: TimeStep[]
 }
+
+export type TimeStep = { begin_s: number; end_s: number; departing: number; arrived: number; mean_time_s: number | null }
 
 export type GroupChange =
   | {
@@ -69,7 +75,7 @@ export type Comparison = {
   groups: Record<string, GroupChange>
 }
 
-export type StreetScenario = { vehicles: number; mean_travel_time_s: number | null }
+export type StreetScenario = { vehicles: number; mean_travel_time_s: number | null; co2_kg?: number }
 
 export type StreetFeature = {
   type: 'Feature'
@@ -136,6 +142,15 @@ function checkRules(data: ComparisonData) {
     }
     if (scenario.quality.passed !== (scenario.quality.reasons.length === 0)) {
       throw new Error(`Сценарий ${scenario.key}: проверката за качество си противоречи.`)
+    }
+    const profile = scenario.time_profile
+    if (profile?.length) {
+      // Same rule as the API (comparison.rule_problems): the steps add up to the whole hour.
+      const all = scenario.groups[ALL_GROUPS]
+      if (profile.reduce((n, s) => n + s.departing, 0) !== all.expected ||
+          profile.reduce((n, s) => n + s.arrived, 0) !== all.arrived) {
+        throw new Error(`Сценарий ${scenario.key}: 10-минутните интервали не се събират до всички пътувания.`)
+      }
     }
     expected.add(scenario.groups[ALL_GROUPS].expected)
   }

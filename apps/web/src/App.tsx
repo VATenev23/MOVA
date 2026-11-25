@@ -3,12 +3,14 @@ import { ROLE_LABELS, type User } from './auth'
 import Clock from './Clock'
 import { ALL_GROUPS, changeOf, DATA_LEVEL_LABELS, DATA_LEVEL_NOTES, loadComparison, type ComparisonData } from './comparison'
 import DataPanel from './DataPanel'
+import EmissionsPanel from './EmissionsPanel'
 import Legend from './Legend'
 import MapView from './MapView'
 import Panel from './Panel'
 import { CompletionPanel, GroupsPanel, QualityPanel, TimePanel } from './ResultPanels'
 import ScenarioSwitch from './ScenarioSwitch'
 import { maxChange } from './streetColors'
+import TimeProfilePanel from './TimeProfilePanel'
 import TripAccounting from './TripAccounting'
 import { MEDEN_RUDNIK } from './region'
 import RunPanel from './RunPanel'
@@ -157,6 +159,7 @@ export default function App({ viewer }: Props) {
         )}
         {result && <TripAccounting metrics={result.groups[ALL_GROUPS]} />}
         {result && <GroupsPanel result={result} changes={changes} baseKey={base?.key} />}
+        {result && <TimeProfilePanel result={result} base={base} />}
         <Legend
           scenario={scenario}
           maxChange={streets ? maxChange(streets, scenario) : 0}
@@ -189,6 +192,7 @@ export default function App({ viewer }: Props) {
               base={base}
               change={changes?.[ALL_GROUPS]}
             />
+            <EmissionsPanel result={result} base={base} />
             <QualityPanel result={result} />
             {!sameTrips && base && (
               <Panel title="Внимание">
