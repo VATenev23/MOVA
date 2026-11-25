@@ -128,6 +128,11 @@
    docker compose exec api python -m mova_api.regions add /data/regions/meden-rudnik
    ```
 
+   > [!WARNING]
+   > Първото пускане сваля **днешните** данни от OpenStreetMap в `data/regions/meden-rudnik/raw/`. На 11.11.2026 някой в OSM промени ул. Георги Попаянов при кръстовището с Петрова нива. Затова с данни от днес командата спира с `OSM way 1564647821 is not in the network` ([#97](https://github.com/VATenev23/MOVA/issues/97)).
+   >
+   > Докато това се оправи, вземи папката `raw/` (данните от 4.11) от член на екипа и пусни командата наново. С нея всичко се получава до края, със същите числа като в документацията.
+
 3. Работник (може и на друг компютър):
 
    ```powershell
@@ -202,4 +207,4 @@ cd apps/api; ..\..\.venv\Scripts\python -m pytest   # API-то
 
 ## Лиценз
 
-[GNU GPL v3.0](LICENSE). Картографски данни © участниците в [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. Подложката на картата е от [OpenFreeMap](https://openfreemap.org/) и OpenMapTiles.
+[GNU GPL v3.0](LICENSE). Използваните библиотеки и данни и лицензите им са в [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Картографски данни © участниците в [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. Подложката на картата е от [OpenFreeMap](https://openfreemap.org/) и OpenMapTiles.
