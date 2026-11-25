@@ -101,3 +101,12 @@ def test_region_matches_the_command_line(tmp_path, monkeypatch):
         assert {i["role"] for i in config["inputs"]} == {"net", "trips", "catalog"}
     finally:
         get_settings.cache_clear()
+
+
+def test_a_time_profile_that_doesnt_add_up_is_a_problem():
+    scenarios = copy.deepcopy(FIXTURE["scenarios"])
+    assert comparison.rule_problems(scenarios) == []  # the fixture's own profile adds up
+    scenarios[1]["time_profile"][0]["arrived"] -= 1
+    assert comparison.rule_problems(scenarios) == ["B: time_profile arrived doesn't add up to the arrived trips"]
+    scenarios[1]["time_profile"][0]["departing"] += 1
+    assert "B: time_profile departing doesn't add up to the expected trips" in comparison.rule_problems(scenarios)
