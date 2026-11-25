@@ -1061,3 +1061,41 @@ a.account-out { text-decoration: none; }
 .variants-limits { display: grid; gap: 6px; margin: 8px 0 0; padding-left: 16px; color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
 .variants-others strong { color: var(--ink); }
 .variants-limits { color: var(--ink-faint); }
+
+/* Cancel buttons (RunPanel, VariantsPanel) */
+.run-cancel {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--warn-ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--warn-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.run-cancel:hover { background: var(--warn-bg); }
+.run-cancel:focus-visible { outline: 2px solid var(--warn-ink); outline-offset: 2px; }
+.run-job-worker { color: var(--ink-faint); font-weight: 500; }
+
+/* Workers (WorkersPanel) */
+.workers-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.worker {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.worker-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-faint); }
+.worker-online .worker-dot { background: #5eead4; box-shadow: 0 0 8px rgba(94, 234, 212, 0.7); }
+.worker-name { color: var(--ink); font-weight: 800; }
+.worker-state,
+.worker-count { grid-column: 2; color: var(--ink-soft); }
+.worker-count { color: var(--ink-faint); }
+.worker-offline .worker-name { color: var(--ink-soft); }
