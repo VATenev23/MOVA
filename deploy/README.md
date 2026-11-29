@@ -42,6 +42,37 @@ bash deploy/push.sh ubuntu@<IP на сървъра>
 
 1. **Регистрация** на https://cloud.oracle.com/free: телефон и банкова карта само за проверка. Безплатният план (Always Free) не взима пари, освен ако някой изрично надгради акаунта.
    - **Home region: Germany Central (Frankfurt).** Не може да се сменя по-късно.
+
+### По-краткият път: от лаптопа с `oracle-up.sh`
+
+Така е създадена мрежата на 29 ноември. Не трябва да се цъка в конзолата, а при „Out of host capacity“ скриптът опитва сам.
+
+1. **CLI и ключ за API** (веднъж, на лаптопа):
+
+   ```bash
+   python3 -m venv ~/.oci/cli-venv && ~/.oci/cli-venv/bin/pip install oci-cli
+   mkdir -p ~/.oci && (umask 077; openssl genrsa -out ~/.oci/oci_api_key.pem 2048)
+   openssl rsa -pubout -in ~/.oci/oci_api_key.pem      # публичният ключ
+   ```
+
+   - В конзолата: профилът → **API keys** → **Add API key** → „Paste a public key“.
+   - Показаният „Configuration file preview“ отива в `~/.oci/config`, като `key_file=~/.oci/oci_api_key.pem`.
+   - Частният ключ остава само на лаптопа. Махни го от API keys след турнира.
+2. **Мрежа, защитна стена и сървър:**
+
+   ```bash
+   bash deploy/oracle-up.sh                    # един опит във всяка от 3-те зони
+   RETRY_HOURS=8 bash deploy/oracle-up.sh      # опитва отново, докато се освободи място
+   ```
+
+   - Скриптът създава VCN, интернет шлюз, публична подмрежа и правила за TCP 22, 80 и 443.
+   - После пуска Ubuntu 24.04 на A1.Flex: 2 OCPU / 12 GB, а ако няма място, 1 OCPU / 6 GB. Ключът е `~/.ssh/mova_server.pub`.
+   - Може да се пуска отново: намира вече създаденото по име и никога не пуска втори сървър.
+   - Накрая показва IP адреса и следващата команда, `push.sh`.
+3. **Ако акаунтът е надграден до Pay As You Go** (сървърите там почти винаги има място): `bash deploy/oracle-up.sh budget <имейл>` създава бюджет от 1 € на месец, който пише имейл при всеки разход. MOVA трябва да струва 0.
+
+### Ръчно, в конзолата
+
 2. **Сървър:** Compute → Instances → Create instance:
    - **Image:** Canonical Ubuntu **24.04**;
    - **Shape:** Ampere → **VM.Standard.A1.Flex**, **2 OCPU, 12 GB** памет (това е безплатният лимит). Ако пише „Out of capacity“, опитай пак след малко или с 1 OCPU / 6 GB;
