@@ -26,6 +26,43 @@
   - Ако има домейн, насочете го към IP-то на сървъра (A запис).
   - Ако няма, използвайте `<IP>.sslip.io`, например `203.0.113.7.sslip.io`. Този адрес сочи към IP-то и Let's Encrypt му дава сертификат.
 
+### Ако е Oracle Cloud (решение 0004)
+
+Oracle има **две** защитни стени. Портовете трябва да се отворят и в двете, иначе сайтът не се отваря отвън, макар че на сървъра всичко работи.
+
+1. **В конзолата на Oracle:**
+   - отворете Networking → Virtual Cloud Networks → вашата мрежа → Security Lists → Default;
+   - добавете Ingress правила за TCP **80** и **443** от `0.0.0.0/0`;
+   - порт 22 обикновено е отворен по подразбиране.
+2. **На самия сървър:** образите на Ubuntu при Oracle имат свои правила в `iptables`, които спират всичко освен SSH.
+
+   ```bash
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT
+   sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
+   sudo netfilter-persistent save     # правилата да останат и след рестарт
+   ```
+
+Проверка от вашия компютър, след като Caddy е пуснат (стъпка 2): `curl -I http://<IP>` трябва да върне `308` към `https://`. Ако `curl` чака и спира по време, някоя от двете стени още е затворена.
+
+Машината е ARM (Ampere A1). Образите, които използваме (`python`, `postgres`, `node`, `caddy`), имат ARM версии, а SUMO 1.28 има ARM пакет. Първото `up --build` е истинската проверка.
+
+### Достъп до кода
+
+Хранилището в GitHub е **частно**, затова `git clone` на сървъра иска достъп. Най-безопасно е с **deploy key**, само за четене и само за този проект:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/mova_deploy -N ""       # на сървъра
+cat ~/.ssh/mova_deploy.pub
+```
+
+Публичния ключ (`.pub`) го добавя Валери в GitHub: Settings → Deploy keys → Add deploy key. Не отмятайте „Allow write access“. После на сървъра:
+
+```bash
+GIT_SSH_COMMAND="ssh -i ~/.ssh/mova_deploy" git clone git@github.com:VATenev23/MOVA.git mova
+```
+
+Ако решите проектът да стане публичен (журито и бездруго трябва да види кода), това не е нужно и `git clone https://github.com/VATenev23/MOVA.git mova` работи направо.
+
 ## 2. Първо пускане
 
 На сървъра:
