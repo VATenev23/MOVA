@@ -15,6 +15,7 @@ Nobody on the team buys anything without agreeing first (AGENTS.md). Every optio
 | **C. A small paid VPS**, e.g. Hetzner 2 vCPU / 4 GB | about **€5–7 / month** (third-party listings, Apr–Sep 2026; check the live price, VAT and IPv4 extra) | Yes | Someone pays; needs a card. The cheapest reliable choice |
 | **D. A server from the school** | €0 | If it has a public IP and ports 80/443 | Depends on the school's IT and timing: ask Росица Бъндева today |
 | ~~DigitalOcean via the GitHub Student Pack~~ | — | — | **Gone:** DigitalOcean left the pack, and its credits expired on 1 Aug 2026 |
+| **E. Vercel** (Valeri has an account; checked 29 Nov) | Hobby: free | **Only the website.** Hosting the static site (`npm run build`) is easy | Vercel runs short serverless functions (Hobby: up to 300 s each, request bodies around 4.5 MB). It has **no permanent disk and no long-running processes**. The API keeps job inputs and results on disk, and the database would have to be Neon via the Marketplace (Vercel Postgres no longer exists). Moving the API there means rewriting storage and the deploy, about a day of risky change in shared code before the tournament. A Vercel-hosted site would **still need a server** for the API and the database |
 
 **Our software runs on ARM (A):**
 - SUMO 1.28.0 has `manylinux aarch64` wheels on PyPI (checked).
@@ -29,6 +30,7 @@ Nobody on the team buys anything without agreeing first (AGENTS.md). Every optio
    - **Against the idle reclaim:** deploy as late as is safe (26–27 Nov), check the server every day until 6 Dec, and keep the nightly backups (`deploy/backup.sh`) copied off the server so a reclaimed server can be rebuilt in an hour.
 3. **Fallback C** (about €5–7) if A fails, e.g. the card is refused or there's no capacity. It's a family/supervisor decision, since it costs money.
 4. **Whatever we choose**, the local fallback in `docs/competition/demo.md` stays ready on both laptops.
+5. **Vercel doesn't replace the server.** It could serve the website in front of the server's API, but that adds a second place that can break, for no gain at the tournament. One server with `deploy/` is simpler.
 
 ## What happens after the decision (same day)
 
@@ -45,3 +47,4 @@ Nobody on the team buys anything without agreeing first (AGENTS.md). Every optio
 - DigitalOcean leaving the Student Pack: https://github.com/orgs/community/discussions/201240
 - Hetzner prices (third-party, check live): https://betterstack.com/community/guides/web-servers/hetzner-cloud-review/, https://kuberns.com/blogs/hetzner-cloud-pricing/
 - SUMO wheels: https://pypi.org/project/eclipse-sumo/1.28.0/#files
+- Vercel limits: https://vercel.com/docs/functions/limitations, https://vercel.com/docs/plans/hobby; Postgres on Vercel: https://vercel.com/docs/storage/vercel-postgres, https://neon.com/faqs/free-plan-limits-and-quotas
