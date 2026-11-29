@@ -26,6 +26,8 @@ import platform
 import random
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -47,7 +49,10 @@ from .sumo import Sumo
 SCHEMA_VERSION = 1
 DATA_LEVEL = "working model"
 OSM_MAP_API = "https://api.openstreetmap.org/api/0.6/map?bbox={west},{south},{east},{north}"
-USER_AGENT = "MOVA student project (github.com/VATenev23/try-the-city)"
+OVERPASS_API = "https://overpass-api.de/api/interpreter"
+USER_AGENT = "MOVA student project (github.com/VATenev23/MOVA)"
+# Overpass is a free shared service and answers 429/502/503/504 when busy: wait and ask again.
+OVERPASS_RETRY_WAIT_S = (20, 60, 120)
 
 # Roads cars use to get through the area. Service roads and parking aisles are
 # left out: they add many short dead ends that the first model doesn't need.
@@ -86,22 +91,86 @@ class BoundaryNode:
 
 
 def fetch_osm(region: dict, raw_dir: Path) -> Path:
-    """Download the OSM extract (one request) and record where it came from."""
+    """Download the OSM extract and record where it came from.
+
+    With `osm_extract.snapshot` in region.json (an ISO time), the map is
+    fetched **as it was at that moment** through Overpass, so every machine
+    gets the same input and the same results (#97: an OSM edit on 11 Nov
+    broke network-fixes.json for fresh downloads). Without it, today's map
+    comes from the OSM API.
+    """
     box = region["osm_extract"]["bbox_wgs84"]
-    url = OSM_MAP_API.format(**box)
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data = response.read()
+    snapshot = region["osm_extract"].get("snapshot")
+    if snapshot:
+        source = f"{OVERPASS_API} as of {snapshot}"
+        data = _with_bounds(_overpass(overpass_query(box, snapshot)), box)
+    else:
+        source = OSM_MAP_API.format(**box)
+        request = urllib.request.Request(source, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=120) as response:
+            data = response.read()
     raw_dir.mkdir(parents=True, exist_ok=True)
     osm = raw_dir / "osm.xml"
     osm.write_bytes(data)
     write_json(raw_dir / "osm.json", {
-        "source": url,
+        "source": source,
+        "snapshot": snapshot,
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sha256": sha256(osm),
         "license": "© OpenStreetMap contributors, ODbL 1.0",
     })
     return osm
+
+
+def overpass_query(box: dict, snapshot: str) -> str:
+    """The OSM API "map" call, as Overpass QL at a past moment.
+
+    Nodes in the box, the ways that use them with all their nodes, and the
+    relations that use any of those. Checked on 29 Nov against the 5 Nov API
+    download: the same nodes and ways (ids and versions), the same network,
+    trips and results. The API also returns some parent relations (route
+    networks, boundaries, a few turn restrictions outside the study area);
+    they change nothing in the network.
+    """
+    bbox = f"{box['south']},{box['west']},{box['north']},{box['east']}"
+    return (
+        f'[out:xml][timeout:180][date:"{snapshot}"];\n'
+        f"(node({bbox}););\n"
+        "(._; way(bn););\n"
+        "(._; node(w););\n"
+        "(._; rel(bn); rel(bw););\n"
+        "out meta;"
+    )
+
+
+def _overpass(query: str) -> bytes:
+    body = urllib.parse.urlencode({"data": query}).encode()
+    for wait in (*OVERPASS_RETRY_WAIT_S, None):
+        request = urllib.request.Request(OVERPASS_API, data=body, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 502, 503, 504) or wait is None:
+                raise
+            print(f"Overpass is busy (HTTP {error.code}); trying again in {wait} s ...")
+        except TimeoutError:
+            if wait is None:
+                raise
+            print(f"Overpass timed out; trying again in {wait} s ...")
+        time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
+def _with_bounds(data: bytes, box: dict) -> bytes:
+    """Add the <bounds> element that the OSM API includes and Overpass doesn't (osm_demand reads it)."""
+    bounds = (f'<bounds minlat="{box["south"]:.7f}" minlon="{box["west"]:.7f}" '
+              f'maxlat="{box["north"]:.7f}" maxlon="{box["east"]:.7f}"/>').encode()
+    if b"<bounds" in data:
+        return data
+    start = data.index(b"<osm ")  # right after the root element's opening tag
+    end = data.index(b">", start) + 1
+    return data[:end] + b"\n  " + bounds + data[end:]
 
 
 def build_network(sumo: Sumo, region_dir: Path, region: dict, fixes: dict) -> Path:
