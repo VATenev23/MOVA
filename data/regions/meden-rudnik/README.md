@@ -39,7 +39,7 @@ Plan: use this as the first demand assumption, then check it with counts. The si
 .venv\Scripts\python -m simulation.region data/regions/meden-rudnik
 ```
 
-The first run downloads the OSM extract (`osm_extract` in `region.json`, ~4 MB, one request to the OSM API) into `raw/`. Every run then:
+The first run downloads the OSM extract (`osm_extract` in `region.json`, ~4 MB) into `raw/`. It is **pinned to `snapshot` = 5 Nov 2026 07:42 UTC** and fetched through Overpass as the map was at that moment, so every machine gets the same input. On 11 Nov someone in OSM edited Георги Попаянов at the Петрова нива junction, and a download of today's map no longer fits `network-fixes.json` (#97). The Overpass snapshot gives the same nodes and ways (ids and versions) as the 5 Nov download, and the same network, trips and results, checked on 29 Nov. Remove `snapshot` to use today's map; the fixes and every number would then need checking again. Every run then:
 
 1. converts the study area with `netconvert`, using [`data/sumo/bg-urban.typ.xml`](../../sumo/bg-urban.typ.xml) (urban speeds of 50 km/h instead of SUMO's rural defaults), and writes `generated/osm.net.xml`;
 2. applies [`network-fixes.json`](network-fixes.json) with `netconvert` and writes `generated/base.net.xml`;

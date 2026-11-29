@@ -10,7 +10,9 @@
   },
   "osm_extract": {
     "why": "the demand routes every home in the wider area to the centre, so through traffic that crosses the study area is included",
-    "bbox_wgs84": {"south": 42.437, "west": 27.396, "north": 42.477, "east": 27.436}
+    "bbox_wgs84": {"south": 42.437, "west": 27.396, "north": 42.477, "east": 27.436},
+    "snapshot": "2026-11-05T07:42:49Z",
+    "snapshot_why": "the moment of the first download, which every result in the docs comes from; OSM changed Георги Попаянов on 11 Nov (#97), so a download of today's map no longer fits network-fixes.json"
   },
   "closure": {
     "street": "Петрова нива",
