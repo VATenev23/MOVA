@@ -34,6 +34,15 @@ A bus can't take another route, and it carries many people. "Closing this street
 - **C4 doesn't block the buses.** It bans Константин Петканов → Дъга, which isn't the turn the buses make.
 - **Where it would matter:** a closure of Апостол Войвода or Дъга, or a light on that path. Buses become most valuable **together with choosing another street to close**, which is also post-tournament work.
 
+## Contact log
+
+| Date | Who | What | Result |
+|---|---|---|---|
+| 29 Nov 2026 | Valeri | Emailed danni@burgasbus.info (the address in their terms, чл. 5, ал. 2). Asked whether static GTFS (Level 1/2) is already published and where, or whether the Заявление and Декларация can be filed on paper (no qualified e-signature). Lines 9, 91, 92, Б12 or the whole network; static data only; non-commercial school project; CC BY 4.0 attribution "Източник: „Бургасбус“ ЕООД / Община Бургас" | waiting |
+| 30 Nov 2026 (plan) | Valeri | If there's no answer by lunch: call 0888 872 325 (open-data contact; customer service 0879 060 056) | — |
+
+Under their terms a formal request is answered **within 14 days** (once extendable by 14). Unless the data is already public, it arrives after the tournament, which fits this plan.
+
 ## Design
 
 1. **Line data:** `data/regions/meden-rudnik/transit.json`.
