@@ -16,6 +16,7 @@ const NOT_ARRIVED = [
   { field: 'running', label: 'още в движение' },
   { field: 'not_departed', label: 'не тръгнали' },
   { field: 'unroutable', label: 'без маршрут' },
+  { field: 'missing', label: 'без запис' },
 ] as const
 
 // „Градски транспорт“ (docs/plans/buses.md §5): per line and direction, how many
