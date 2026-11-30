@@ -125,7 +125,11 @@ export default function App({ viewer }: Props) {
             </span>
           </div>
         </div>
-        <ScenarioSwitch selected={scenario} onSelect={setScenario} />
+        <ScenarioSwitch
+          selected={scenario}
+          onSelect={setScenario}
+          available={data ? data.scenarios.map((r) => r.key) : ['A', 'B', 'C']}
+        />
         <div className="topbar-end">
           <span className={`data-level ${unverified ? 'data-level-warn' : ''}`}>
             {data ? DATA_LEVEL_LABELS[data.data_level] : 'Още няма резултати'}
