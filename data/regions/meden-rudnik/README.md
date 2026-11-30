@@ -121,6 +121,51 @@ The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes th
 - **C2 + C4 are not combined** (decided Nov 5): C2 gives right of way along a path that starts with the left turn C4 bans. That leaves 4 pairs, so 9 candidates with the core items.
 - E5 and E6 aren't built yet (extras, only if the core works by Gate 3).
 
+## Bus lines (decision 0005)
+
+`transit.json` holds lines **9** and **Б12** through the study area, in both directions ([decision 0005](../../../docs/decisions/0005-public-transport.md), [plan](../../../docs/plans/buses.md) §4.1). Buses are a switch that is off by default: without it, nothing here is used, and every number above stays as it is.
+
+**Where each part comes from:**
+
+| Part | Source |
+|---|---|
+| Weekday departures from both terminals | burgasbus.info timetables ([9](https://burgasbus.info/burgasbus/?page_id=6799), [Б12](https://burgasbus.info/burgasbus/?page_id=6800)), read 30 Nov 2026 |
+| Stops, their order and codes (3А/3Б, М11А/Б, М12А/Б) | the official stop lists on the same pages (published as images, read by the team on 30 Nov) |
+| Stop positions | OpenStreetMap platform nodes with the same names, one per side of the street, matched to the direction by hand |
+| Streets the buses take | the official street lists. On the network they become Петрова нива → Константин Петканов → Дъга → Апостол Войвода toward the centre, and back the same way. The closed section of Петрова нива is on none of them. |
+
+**Stops inside the study area:**
+
+| Line, direction | Enters from | Stops | Leaves toward |
+|---|---|---|---|
+| 9 към центъра | Коджакафалията, from Захари Стоянов (north-west) | Резвая 3Б → бл. 446 М11А → Петко Росен М12А | Апостол Войвода (north) |
+| Б12 към центъра | Коджакафалията, from the terminal (south) | бл. 446 М11А → Петко Росен М12А | Апостол Войвода (north) |
+| 9 към Меден рудник | Апостол Войвода (north) | Петко Росен М12Б → бл. 446 М11Б → Резвая 3А | Коджакафалията (north-west) |
+| Б12 към Меден рудник | Апостол Войвода (north) | Петко Росен М12Б → бл. 446 М11Б | Коджакафалията (south) |
+
+Б12 doesn't stop at Бадемите (it isn't on its official list). Its next stop south, бл. 457, is just outside the study area.
+
+**Assumptions** (shown with every bus result):
+- **Model second 0 = 07:30**, so the window is 07:30–08:30.
+- **Time from the terminal to the study area:** the pages give no times between stops. So each bus enters the area `segments × 90 s` after leaving the terminal, where a segment is one stop-to-stop step in the official list:
+
+  | Line, direction | Segments | Offset |
+  |---|---|---|
+  | 9 към центъра | 10.5 | 945 s |
+  | Б12 към центъра | 1.5 | 135 s |
+  | 9 към Меден рудник | 14.5 | 1305 s |
+  | Б12 към Меден рудник | 21.5 | 1935 s |
+
+  GTFS `stop_times` will replace this.
+- **20 s at each stop.**
+- The departures are copied in full (06:00–09:30). The simulation keeps those that enter the area inside the window: **18 buses** (9 към центъра 5, Б12 към центъра 4, 9 към Меден рудник 5, Б12 към Меден рудник 4).
+
+**Notes from the official pages:**
+- Line 9's runs from Славейков marked * run as **line 91** on school days. Inside the study area, 91 uses the same streets and stops, so they are counted as line 9.
+- Runs marked * or ** skip ул. Босна, which is outside the study area.
+- Lines 91 and 92 have no timetable of their own.
+- The pages give no validity date.
+
 ## Still to verify on site
 
 - [ ] Петрова нива really fills up in the morning toward Георги Попаянов.
