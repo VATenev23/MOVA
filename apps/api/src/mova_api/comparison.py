@@ -20,6 +20,9 @@ import json
 from datetime import datetime
 from typing import Any
 
+from simulation.contract import transit_problems
+from simulation.transit import compare as compare_transit
+
 from . import storage
 
 SCHEMA_VERSION = 1
@@ -51,7 +54,7 @@ def build(*, experiment_id: str, finished_at: datetime | None, region: Any, resu
 
     first = results[min(results)]
     groups = {s["key"]: s["groups"] for s in scenarios}
-    return {
+    document = {
         "schema_version": SCHEMA_VERSION,
         "experiment_id": experiment_id,
         "region": {"id": region.slug, "name": region.name},
@@ -73,6 +76,17 @@ def build(*, experiment_id: str, finished_at: datetime | None, region: Any, resu
         ],
         "streets": streets(region.config["streets_sha256"], results),
     }
+    # Buses (decision 0005): per-line changes when both sides ran with buses, and the
+    # same bus rules the simulation checks (one implementation, simulation/contract.py).
+    by_key = {s["key"]: s for s in scenarios}
+    for comparison in document["comparisons"]:
+        old, new = by_key[comparison["base"]].get("transit"), by_key[comparison["variant"]].get("transit")
+        if old is not None and new is not None:
+            comparison["transit"] = compare_transit(old, new)
+    problems = transit_problems(document)
+    if problems:
+        raise ComparisonProblem(problems)
+    return document
 
 
 def compare_groups(base: dict, variant: dict, base_key: str, variant_key: str) -> dict:

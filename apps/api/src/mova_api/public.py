@@ -56,6 +56,9 @@ class RegionOut(BaseModel):
     bbox: dict[str, float]
     data_level: str
     closure: dict[str, Any]  # street, osm_way, closed_edges
+    # Bus lines are available (decision 0005): the site shows „С автобуси“ only then.
+    has_transit: bool = False
+    transit_lines: list[dict[str, str]] = []  # id, line, direction
 
 
 @router.get("/regions", response_model=list[RegionOut])
@@ -63,7 +66,8 @@ def list_regions(user: UserDep, db: SessionDep):
     rows = db.execute(text("SELECT slug, name, bbox, data_level, config FROM regions "
                            "WHERE config ? 'inputs' ORDER BY name")).all()
     return [RegionOut(slug=r.slug, name=r.name, bbox=r.bbox, data_level=r.data_level,
-                      closure=r.config["closure"]) for r in rows]
+                      closure=r.config["closure"], has_transit="transit" in r.config,
+                      transit_lines=r.config.get("transit", {}).get("lines", [])) for r in rows]
 
 
 @router.get("/regions/{slug}/network", response_class=FileResponse)
@@ -186,6 +190,9 @@ class ExperimentIn(BaseModel):
     scenario_id: UUID
     # compare: A, B and the scenario's C. find_variants: search the catalog around the closure (search.py).
     kind: Literal["compare", "find_variants"] = "compare"
+    # Run the region's bus lines with the cars (decision 0005). Off by default: then
+    # the jobs are exactly what they were before buses existed.
+    with_buses: bool = False
 
 
 class JobOut(BaseModel):
@@ -215,6 +222,7 @@ class ExperimentOut(BaseModel):
     total: int
     jobs: list[JobOut]
     stage: int | None = None  # Find variants: 1 while the candidates run, 2 while the finalists are rerun
+    with_buses: bool = False  # ran with the region's bus lines (decision 0005)
     created_at: datetime
     finished_at: datetime | None
 
@@ -224,11 +232,11 @@ def create_experiment(body: ExperimentIn, user: ChangingUserDep, db: SessionDep)
     """Plan the runs and queue them. Returns at once; poll GET /api/experiments/{id}."""
     scenario = _scenario(db, body.scenario_id, user)
     region = _region(db, scenario.slug)
-    config = region.config
+    config = _with_buses(region.config) if body.with_buses else region.config
     closure = config["closure"]
     codes = _codes(scenario.interventions)
     if body.kind == search.KIND:
-        return _start_search(db, scenario, region, codes, user)
+        return _start_search(db, scenario, region, codes, user, config)
     specs = [
         {"key": "A", "label": "без промяна"},
         {"key": "B", "label": f"{closure['street']} затворена", "closed_edges": closure["closed_edges"]},
@@ -255,12 +263,20 @@ def create_experiment(body: ExperimentIn, user: ChangingUserDep, db: SessionDep)
     return _experiment(db, experiment_id, user)
 
 
-def _start_search(db: Session, scenario, region, codes: list[str], user: CurrentUser) -> ExperimentOut:
+def _with_buses(config: dict) -> dict:
+    """The region's config with the bus lines added to every job's inputs and settings."""
+    if "transit" not in config:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "районът няма данни за автобусите")
+    return {**config, "inputs": [*config["inputs"], config["transit"]["input"]],
+            "simulation": {**config["simulation"], "transit": True}}
+
+
+def _start_search(db: Session, scenario, region, codes: list[str], user: CurrentUser,
+                  config: dict) -> ExperimentOut:
     """Stage 1 of „Намери варианти“: A, B and every candidate at each traffic level (search.py)."""
     if codes:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                             "търсенето започва само от затварянето: изберете „Само затварянето“")
-    config = region.config
     # Frozen now, like a comparison: re-registering the region later doesn't change this search.
     plan = {"region": region.slug, "simulation": config["simulation"], "inputs": config["inputs"],
             "closure": config["closure"], "search": search.plan(config)}
@@ -491,5 +507,7 @@ def _experiment(db: Session, experiment_id: UUID, user: CurrentUser) -> Experime
         region=row.slug, status=row.status,
         done=sum(j.status in ("succeeded", "failed", "cancelled") for j in jobs),
         total=len(jobs), jobs=jobs, stage=max((j.stage for j in jobs if j.stage), default=None),
+        # A comparison keeps its settings under "settings", a search under "simulation".
+        with_buses=bool((row.plan.get("settings") or row.plan.get("simulation") or {}).get("transit")),
         created_at=row.created_at, finished_at=row.finished_at,
     )

@@ -121,7 +121,7 @@
             "type": "array",
             "items": {
               "enum": ["unroutable", "missing_record", "unfinished", "teleports", "unexpected_record",
-                       "cuts_access", "invalid_scenario", "run_failed"]
+                       "cuts_access", "invalid_scenario", "run_failed", "bus_missed_stop", "bus_incomplete"]
             }
           },
           "mean_time_s": { "type": ["number", "null"], "minimum": 0 }
