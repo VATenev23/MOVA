@@ -107,7 +107,8 @@ function LineRow({ line, color, base, baseKey, change, showDetour }: LineRowProp
         </dd>
         {showDetour && (
           <>
-            <dt>Заобикаляне</dt>
+            {/* detour_m is measured against the line in A, also when C is compared with B */}
+            <dt>Заобикаляне спрямо A</dt>
             <dd>{line.detour_m > 0 ? metres(line.detour_m) : 'няма'}</dd>
           </>
         )}
