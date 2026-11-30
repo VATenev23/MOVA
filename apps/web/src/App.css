@@ -1173,3 +1173,32 @@ a.account-out { text-decoration: none; }
 .tp-key.tp-base { background: #8fa3c4; }
 .tp-key.tp-mine { background: var(--slower); }
 .tp-note { flex-basis: 100%; color: var(--ink-faint); }
+
+/* Buses per line and direction (TransitPanel) */
+.transit-lines { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.transit-line { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.transit-line:last-child { padding-bottom: 0; border-bottom: 0; }
+.transit-line-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.transit-badge {
+  padding: 0 7px;
+  border: 1.5px solid;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.transit-direction { color: var(--ink); font-weight: 700; }
+.transit-line-head .delta { margin-left: auto; }
+.transit-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 10px;
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+.transit-facts dt { color: var(--ink-faint); }
+.transit-facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.transit-facts dd.worse { color: var(--slower); }
+.transit-facts dd.transit-missed { color: var(--warn-ink); font-weight: 700; }
+.transit-base { color: var(--ink-soft); }
+.panel-body .transit-source { margin: 8px 0 0; color: var(--ink-faint); font-size: 11px; line-height: 1.4; }
