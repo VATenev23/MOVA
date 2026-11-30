@@ -45,6 +45,7 @@ export type Experiment = {
   }[]
   created_at: string
   finished_at: string | null
+  with_buses?: boolean // lines 9 and Б12 ran with the cars; absent from an API without buses
 }
 
 export const JOB_STATUS_LABELS: Record<JobStatus, string> = {

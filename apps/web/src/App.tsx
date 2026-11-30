@@ -253,6 +253,7 @@ function SourceNote({ source, variant }: SourceNoteProps) {
     <p className="source-note">
       Пускане от {when.toLocaleString('bg-BG', { dateStyle: 'short', timeStyle: 'short' })}
       {variant?.length ? ` · C: ${variant.map((i) => i.id + (i.variant ?? '')).join(' + ')}` : ''}
+      {source.experiment.with_buses ? ' · с автобуси' : ''}
     </p>
   )
 }
