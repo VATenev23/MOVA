@@ -1,0 +1,474 @@
+// MOVA pitch: navigation (#slide.step), counters and the animated scenes.
+'use strict'
+
+const deck = document.getElementById('deck')
+const slides = [...deck.querySelectorAll('.slide')]
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+let cur = -1
+let step = 0
+
+// ---------- helpers ----------
+const fmt = (v, dec) => v.toFixed(dec).replace('.', ',')
+const rand = (a, b) => a + Math.random() * (b - a)
+const SVG = 'http://www.w3.org/2000/svg'
+
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900)
+  deck.style.setProperty('--scale', s)
+}
+addEventListener('resize', fit)
+fit()
+
+// ---------- traffic: dots that drive along SVG paths ----------
+class Traffic {
+  constructor(svg) {
+    this.svg = svg
+    this.layer = svg.querySelector('.cars')
+    this.routes = {}
+    this.cars = []
+  }
+  route(id, d, opts = {}) {
+    const p = document.createElementNS(SVG, 'path')
+    p.setAttribute('d', d)
+    p.setAttribute('fill', 'none')
+    p.setAttribute('stroke', 'none')
+    this.svg.insertBefore(p, this.layer)
+    this.routes[id] = { path: p, len: p.getTotalLength(), acc: Math.random(), rate: 0, speed: 120, cls: '', r: 6, ...opts }
+    return this
+  }
+  set(id, opts) { Object.assign(this.routes[id], opts) }
+  clear() { this.cars.forEach((c) => c.el.remove()); this.cars = [] }
+  fade(id) {
+    this.cars.filter((c) => c.route === this.routes[id]).forEach((c) => {
+      c.el.style.transition = 'opacity .5s'
+      c.el.style.opacity = 0
+      c.dead = true
+      setTimeout(() => c.el.remove(), 500)
+    })
+    this.cars = this.cars.filter((c) => !c.dead)
+  }
+  warm(seconds) { for (let t = 0; t < seconds; t += 0.05) this.tick(0.05) }
+  tick(dt) {
+    for (const r of Object.values(this.routes)) {
+      if (!r.rate) continue
+      r.acc += dt * r.rate
+      while (r.acc >= 1) {
+        r.acc -= rand(0.6, 1.2)
+        const el = document.createElementNS(SVG, 'circle')
+        el.setAttribute('r', r.r)
+        if (r.cls) el.setAttribute('class', typeof r.cls === 'function' ? r.cls() : r.cls)
+        this.layer.appendChild(el)
+        this.cars.push({ el, route: r, d: 0, v: r.speed * rand(0.85, 1.15) })
+      }
+    }
+    this.cars = this.cars.filter((c) => {
+      c.d += c.v * dt
+      if (c.d > c.route.len) { c.el.remove(); return false }
+      const p = c.route.path.getPointAtLength(c.d)
+      c.el.setAttribute('cx', p.x)
+      c.el.setAttribute('cy', p.y)
+      return true
+    })
+  }
+}
+
+// ---------- scenes ----------
+const timers = new Set()
+const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn() }, ms); timers.add(id); return id }
+const clearTimers = () => { timers.forEach(clearTimeout); timers.clear() }
+
+const scenes = {
+  // Title and last slide: a grid of streets with cars.
+  city: {
+    init(s) {
+      const g = s.querySelector('.streets')
+      const ys = [110, 290, 470, 640, 810]
+      const xs = [140, 420, 700, 980, 1260, 1500]
+      const lines = []
+      ys.forEach((y, i) => lines.push({ d: `M-20 ${y} H1620`, major: i === 2 }))
+      xs.forEach((x, i) => lines.push({ d: `M${x} -20 V920`, major: i === 2 }))
+      for (const l of lines) {
+        const p = document.createElementNS(SVG, 'path')
+        p.setAttribute('d', l.d)
+        if (l.major) p.setAttribute('class', 'major')
+        g.appendChild(p)
+      }
+      const t = new Traffic(s.querySelector('.city'))
+      const cls = () => (Math.random() < 0.3 ? 'car cool' : 'car')
+      ys.forEach((y, i) => {
+        t.route(`h${i}`, `M-20 ${y - 4} H1620`, { rate: i === 2 ? 1.3 : 0.5, speed: rand(150, 220), cls })
+        t.route(`h${i}r`, `M1620 ${y + 4} H-20`, { rate: i === 2 ? 1.1 : 0.4, speed: rand(150, 220), cls })
+      })
+      xs.forEach((x, i) => {
+        t.route(`v${i}`, `M${x + 4} -20 V920`, { rate: i === 2 ? 0.9 : 0.35, speed: rand(130, 190), cls })
+        t.route(`v${i}r`, `M${x - 4} 920 V-20`, { rate: 0.3, speed: rand(130, 190), cls })
+      })
+      t.route('turn1', 'M-20 286 H700 V-20', { rate: 0.4, speed: 180, cls })
+      t.route('turn2', 'M1620 474 H980 V920', { rate: 0.4, speed: 180, cls })
+      s._t = t
+    },
+    enter(s) { s._t.clear(); s._t.warm(6) },
+    tick(s, dt) { s._t.tick(dt) },
+  },
+
+  // A street closes; traffic moves to the bypasses.
+  problem: {
+    init(s) {
+      const t = new Traffic(s.querySelector('.street-map'))
+      t.route('main', 'M20 300 H780', { speed: 170, r: 7 })
+      t.route('north', 'M20 300 H220 V140 H580 V300 H780', { speed: 170, r: 7 })
+      t.route('south', 'M20 300 H220 V460 H580 V300 H780', { speed: 170, r: 7 })
+      s._t = t
+    },
+    enter(s) { s._t.clear(); this.step(s, step); s._t.warm(5) },
+    step(s, k) {
+      const t = s._t
+      if (k >= 1) {
+        if (t.routes.main.rate) t.fade('main')
+        t.set('main', { rate: 0 })
+        t.set('north', { rate: 2.4, cls: 'detour' })
+        t.set('south', { rate: 2.0, cls: 'detour' })
+      } else {
+        t.set('main', { rate: 2.6, cls: '' })
+        t.set('north', { rate: 0.35, cls: '' })
+        t.set('south', { rate: 0.35, cls: '' })
+      }
+    },
+    tick(s, dt) { s._t.tick(dt) },
+  },
+
+  // Three small maps: A open, B closed, C closed with a measure.
+  abc: {
+    init(s) {
+      s._ts = [...s.querySelectorAll('.mini')].map((svg) => {
+        const t = new Traffic(svg)
+        const kind = svg.dataset.mini
+        if (kind === 'A') t.route('r', 'M10 90 H290', { rate: 1.8, speed: 110, r: 5 })
+        if (kind === 'B') t.route('r', 'M10 90 H70 V20 H230 V90 H290', { rate: 1.8, speed: 80, r: 5, cls: 'detour' })
+        if (kind === 'C') t.route('r', 'M10 90 H70 V20 H230 V90 H290', { rate: 1.8, speed: 100, r: 5, cls: 'detour' })
+        return t
+      })
+    },
+    enter(s) { s._ts.forEach((t) => { t.clear(); t.warm(4) }) },
+    tick(s, dt) { s._ts.forEach((t) => t.tick(dt)) },
+  },
+
+  // Find variants: 33 cells run, 6 rows drop out, 3 bars compare with B.
+  search: {
+    rows: [
+      { name: 'A · преди', base: true },
+      { name: 'B · само затварянето', base: true },
+      { name: 'C2 · предимство', bar: 6.0 },
+      { name: 'C1a · светофар', bar: 10.9 },
+      { name: 'C4 · без ляв завой', bar: 19.5 },
+      ...[4, 5, 6, 7, 8, 9].map((n) => ({ name: `кандидат ${n}`, tele: true })),
+    ],
+    init(s) {
+      const grid = s.querySelector('#search-grid')
+      s._cells = []
+      for (const r of this.rows) {
+        const row = document.createElement('div')
+        row.className = 'grid-row' + (r.tele ? ' tele' : '')
+        row.innerHTML = `<span class="name">${r.name}</span>`
+        for (let i = 0; i < 3; i++) {
+          const c = document.createElement('span')
+          c.className = 'cell' + (r.base ? ' base' : '')
+          row.appendChild(c)
+          s._cells.push(c)
+        }
+        const last = document.createElement('span')
+        if (r.bar) last.innerHTML = `<i class="bar" style="--w:${Math.round((r.bar / 19.5) * 230)}px"><b>+${fmt(r.bar, 1)} сек</b></i>`
+        row.appendChild(last)
+        grid.appendChild(row)
+      }
+    },
+    enter(s) {
+      s._cells.forEach((c) => c.classList.remove('run', 'done'))
+      const order = [...s._cells].sort(() => Math.random() - 0.5)
+      order.forEach((c, i) => {
+        later(() => c.classList.add('run'), 500 + i * 95)
+        later(() => { c.classList.remove('run'); c.classList.add('done') }, 500 + i * 95 + 380)
+      })
+    },
+  },
+
+  // Queue, workers, a worker that stops, a job that comes back exactly once.
+  workers: {
+    N: 12,
+    init(s) {
+      const wk = s.querySelector('#wk')
+      const box = wk.querySelector('.wk-workers')
+      s._workers = [0, 1, 2].map((i) => {
+        const el = document.createElement('div')
+        el.className = 'wk-worker'
+        el.style.top = `${i * 155}px`
+        el.innerHTML = `<b>работник ${i + 1}</b><span class="st">чака</span><div class="pb"><i></i></div><span class="wk-timer"></span>`
+        box.appendChild(el)
+        return { el, i, job: null, dead: false }
+      })
+      const jobs = wk.querySelector('.wk-jobs')
+      s._jobs = Array.from({ length: this.N }, () => {
+        const el = document.createElement('div')
+        el.className = 'wk-job'
+        jobs.appendChild(el)
+        return { el }
+      })
+    },
+    // Positions in .wk coordinates (layout pixels, not scaled).
+    slotQueue(k) { return { x: 400 + 26 + (k % 6) * 54, y: 20 + 110 + Math.floor(k / 6) * 54 } },
+    slotDone(k) { return { x: 400 + 26 + (k % 8) * 42, y: 20 + 292 + Math.floor(k / 8) * 42 } },
+    slotWorker(w) { return { x: 950 + 410 - 22 - 34, y: w.i * 155 + 20 } },
+    place(job, p) { job.el.style.left = `${p.x}px`; job.el.style.top = `${p.y}px` },
+    reset(s) {
+      clearTimers()
+      s._queue = [...s._jobs]
+      s._done = 0
+      s._crashed = false
+      s.querySelector('.wk-count').textContent = '0'
+      s.querySelector('.wk-once').classList.remove('flash')
+      s._jobs.forEach((j, k) => {
+        j.el.className = 'wk-job'
+        j.el.style.transition = 'none'
+        this.place(j, this.slotQueue(k))
+        j.el.offsetWidth
+        j.el.style.transition = ''
+      })
+      s._workers.forEach((w) => {
+        w.job = null
+        w.dead = false
+        w.el.className = 'wk-worker'
+        w.el.querySelector('.st').textContent = 'чака'
+        w.el.querySelector('.wk-timer').textContent = ''
+        this.bar(w, 0, 0)
+      })
+    },
+    bar(w, pct, ms) {
+      const i = w.el.querySelector('.pb i')
+      i.style.transition = ms ? `width ${ms}ms linear` : 'none'
+      i.style.width = `${pct}%`
+    },
+    enter(s) {
+      this.reset(s)
+      s._loop = setInterval(() => this.dispatch(s), 250)
+    },
+    leave(s) { clearInterval(s._loop); clearTimers() },
+    step(s, k) {
+      s._wantCrash = k >= 1
+      if (!s._wantCrash || s._crashed) return
+      // Stop worker 2 now if it is running a job; otherwise when it takes the next one.
+      const w = s._workers[1]
+      if (w.job && w.job.timer) {
+        clearTimeout(w.job.timer)
+        timers.delete(w.job.timer)
+        w.job.timer = null
+        this.crash(s, w, w.job)
+      }
+    },
+    dispatch(s) {
+      for (const w of s._workers) {
+        if (w.dead || w.job || !s._queue.length) continue
+        const job = s._queue.shift()
+        w.job = job
+        this.place(job, this.slotWorker(w))
+        w.el.classList.add('busy')
+        w.el.querySelector('.st').textContent = 'пуска SUMO…'
+        const dur = rand(1500, 2400)
+        later(() => {
+          if (w.job !== job) return
+          if (s._wantCrash && !s._crashed && w.i === 1) { this.crash(s, w, job); return }
+          this.bar(w, 100, dur)
+          job.timer = later(() => { job.timer = null; this.finish(s, w, job) }, dur)
+        }, 700)
+      }
+      if (s._done === this.N) {
+        s._done = -1
+        later(() => this.reset(s), 2200)
+      }
+    },
+    finish(s, w, job) {
+      w.job = null
+      w.el.classList.remove('busy')
+      w.el.querySelector('.st').textContent = 'чака'
+      this.bar(w, 0, 0)
+      job.el.classList.add('done')
+      const k = s._done
+      this.place(job, this.slotDone(k))
+      s._done += 1
+      s.querySelector('.wk-count').textContent = String(s._done)
+      if (job.el.classList.contains('saved')) s.querySelector('.wk-once').classList.add('flash')
+    },
+    crash(s, w, job) {
+      s._crashed = true
+      const pct = parseFloat(getComputedStyle(w.el.querySelector('.pb i')).width) / w.el.querySelector('.pb').clientWidth * 100
+      this.bar(w, pct, 0)
+      later(() => {
+        w.dead = true
+        w.el.classList.remove('busy')
+        w.el.classList.add('dead')
+        w.el.querySelector('.st').textContent = 'спря'
+        job.el.classList.add('lost')
+        const timer = w.el.querySelector('.wk-timer')
+        let left = 45
+        const tick = () => {
+          timer.textContent = `${left} сек`
+          if (left === 0) {
+            timer.textContent = ''
+            w.job = null
+            job.el.classList.remove('lost')
+            job.el.classList.add('saved')
+            this.place(job, this.slotQueue(0))
+            s._queue.unshift(job)
+            return
+          }
+          left -= 3
+          if (left < 0) left = 0
+          later(tick, 200)
+        }
+        tick()
+      }, 900)
+    },
+  },
+
+  // Same search on 1, 2 and 4 workers, played 10× faster.
+  race: {
+    enter(s) {
+      const lanes = [...s.querySelectorAll('.lane')]
+      lanes.forEach((l) => {
+        l.classList.remove('finished')
+        l.querySelector('.lane-bar').style.width = '0'
+        l.querySelector('.lane-time b').textContent = '0,0'
+        l.querySelector('em').textContent = ''
+      })
+      s._lanes = lanes
+      s._t = -0.8
+    },
+    tick(s, dt) {
+      s._t += dt
+      if (s._t < 0) return
+      const sim = s._t * 10
+      for (const l of s._lanes) {
+        const t = +l.dataset.t
+        const f = Math.min(sim / t, 1)
+        l.querySelector('.lane-bar').style.width = `${(Math.min(sim, t) / 41.3) * 100}%`
+        l.querySelector('.lane-time b').textContent = fmt(Math.min(sim, t), 1)
+        if (f === 1 && !l.classList.contains('finished')) {
+          l.classList.add('finished')
+          l.querySelector('em').textContent = l.dataset.x
+        }
+      }
+    },
+  },
+}
+
+slides.forEach((s) => { const sc = scenes[s.dataset.scene]; if (sc && sc.init) sc.init(s) })
+
+// ---------- counters ----------
+function runCounters(s) {
+  s.querySelectorAll('.count').forEach((el) => {
+    const host = el.closest('[data-step]')
+    if (host && !host.classList.contains('on')) return
+    if (el.dataset.ran) return
+    el.dataset.ran = '1'
+    const to = +el.dataset.to
+    const dec = +(el.dataset.dec || 0)
+    const pre = el.dataset.prefix || ''
+    const t0 = performance.now()
+    const dur = reduced ? 1 : 1400
+    const frame = (now) => {
+      const k = Math.min((now - t0) / dur, 1)
+      const e = 1 - Math.pow(1 - k, 3)
+      el.textContent = pre + fmt(to * e, dec)
+      if (k < 1) requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  })
+}
+function resetCounters(s) {
+  s.querySelectorAll('.count').forEach((el) => {
+    delete el.dataset.ran
+    el.textContent = (el.dataset.prefix || '') + fmt(0, +(el.dataset.dec || 0))
+  })
+}
+
+// ---------- navigation ----------
+const steps = (s) => +(s.dataset.steps || 0)
+const notes = document.getElementById('notes')
+
+function go(n, k, replay) {
+  n = Math.max(0, Math.min(slides.length - 1, n))
+  k = Math.max(0, Math.min(steps(slides[n]), k))
+  const changed = n !== cur || replay
+  const old = slides[cur]
+  if (changed && old) {
+    const sc = scenes[old.dataset.scene]
+    if (sc && sc.leave) sc.leave(old)
+    resetCounters(old)
+  }
+  cur = n
+  step = k
+  const s = slides[cur]
+  slides.forEach((x, i) => { x.classList.toggle('active', i === cur); x.classList.toggle('past', i < cur) })
+  for (let j = 1; j <= 6; j++) s.classList.toggle(`st-${j}`, step >= j)
+  s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('on', step >= +e.dataset.step))
+  const sc = scenes[s.dataset.scene]
+  if (changed) {
+    // restart the CSS entrance animations
+    s.querySelectorAll('.rise, .pop, .mova span').forEach((e) => { e.style.animation = 'none'; e.offsetWidth; e.style.animation = '' })
+    if (sc && sc.enter) sc.enter(s)
+  }
+  if (sc && sc.step) sc.step(s, step)
+  runCounters(s)
+  history.replaceState(null, '', `#${cur + 1}.${step + 1}`)
+  const total = slides.reduce((a, x) => a + steps(x) + 1, 0)
+  const done = slides.slice(0, cur).reduce((a, x) => a + steps(x) + 1, 0) + step + 1
+  document.getElementById('progress').style.width = `${(done / total) * 100}%`
+  document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`
+  notes.textContent = s.dataset.notes || ''
+}
+const next = () => (step < steps(slides[cur]) ? go(cur, step + 1) : go(cur + 1, 0))
+const prev = () => (step > 0 ? go(cur, step - 1) : go(cur - 1, steps(slides[Math.max(0, cur - 1)])))
+
+function fromHash() {
+  const m = /^#(\d+)(?:\.(\d+))?/.exec(location.hash)
+  if (!m) return go(0, 0)
+  go(+m[1] - 1, (+m[2] || 1) - 1)
+}
+
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return
+  const k = e.key
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next() }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev() }
+  else if (k === 'Home') go(0, 0)
+  else if (k === 'End') go(slides.length - 1, 0)
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen() }
+  else if (k === 'n' || k === 'N') notes.hidden = !notes.hidden
+  else if (k === 'r' || k === 'R') go(cur, step, true)
+})
+deck.addEventListener('click', (e) => { if (!e.target.closest('a')) next() })
+deck.addEventListener('contextmenu', (e) => { e.preventDefault(); prev() })
+let tx = null
+addEventListener('touchstart', (e) => { tx = e.touches[0].clientX }, { passive: true })
+addEventListener('touchend', (e) => {
+  if (tx === null) return
+  const dx = e.changedTouches[0].clientX - tx
+  if (Math.abs(dx) > 40) (dx < 0 ? next : prev)()
+  tx = null
+})
+addEventListener('hashchange', () => {
+  const m = /^#(\d+)(?:\.(\d+))?/.exec(location.hash)
+  if (m && (+m[1] - 1 !== cur || (+m[2] || 1) - 1 !== step)) fromHash()
+})
+
+// ---------- animation loop: only the shown slide moves ----------
+let last = performance.now()
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.05)
+  last = now
+  const s = slides[cur]
+  const sc = s && scenes[s.dataset.scene]
+  if (sc && sc.tick && !reduced) sc.tick(s, dt)
+  requestAnimationFrame(loop)
+}
+fromHash()
+requestAnimationFrame(loop)

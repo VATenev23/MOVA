@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVA · Презентация</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+<!--
+  MOVA pitch. Open index.html in Chrome or Edge, press F for full screen.
+  → / Space / click: next step · ←: back · Home / End · F: full screen · N: notes
+  Works offline: fonts and pictures are in assets/.
+-->
+<main class="deck" id="deck">
+
+<!-- 1 · Title -->
+<section class="slide dark" data-scene="city" data-notes="Ивета: Здравейте, ние сме отбор MOVA. MOVA идва от move и vision.">
+  <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="streets"></g><g class="cars"></g></svg>
+  <div class="title-wrap">
+    <p class="kicker rise" style="--d:.1s">„Джон Атанасов“ 2026 · Разпределени приложения</p>
+    <div class="brand">
+      <img src="assets/logo.png" alt="" class="brand-logo pop">
+      <h1 class="mova" aria-label="MOVA"><span>M</span><span>O</span><span>V</span><span>A</span></h1>
+    </div>
+    <p class="claim rise" style="--d:1.1s">Затваряте улица?<br><em>Вижте кой губи и кой печели,</em> преди да е станало.</p>
+  </div>
+  <div class="barrier-strip" aria-hidden="true"></div>
+</section>
+
+<!-- 2 · Team -->
+<section class="slide light" data-notes="Представяме се. Ивета прави интерфейса и API-то, Валери симулацията и работниците.">
+  <p class="kicker rise">Отборът</p>
+  <h2 class="rise" style="--d:.1s">Двама ученици, един квартал,<br>истинска карта.</h2>
+  <div class="team">
+    <figure class="person rise" style="--d:.35s">
+      <div class="avatar"><img src="assets/iveta.jpg" alt=""><i></i></div>
+      <figcaption><b>Ивета Нонева</b><span>Продукт, интерфейс и API</span></figcaption>
+    </figure>
+    <figure class="person rise" style="--d:.55s">
+      <div class="avatar"><img src="assets/valeri.jpg" alt=""><i></i></div>
+      <figcaption><b>Валери Тенев</b><span>Симулация, данни и работници</span></figcaption>
+    </figure>
+    <figure class="person mentor rise" style="--d:.75s">
+      <div class="avatar avatar-initials"><span>РБ</span><i></i></div>
+      <figcaption><b>Росица Бъндева</b><span>Ръководител</span></figcaption>
+    </figure>
+  </div>
+  <p class="school rise" style="--d:.95s">ПГКПИ – Бургас</p>
+</section>
+
+<!-- 3 · Problem -->
+<section class="slide dark" data-scene="problem" data-steps="2" data-notes="Една улица се затваря. Колите не изчезват, а търсят друг път. Натоварването се мести.">
+  <div class="split">
+    <div class="split-text">
+      <p class="kicker rise">Задачата</p>
+      <h2 class="rise" style="--d:.1s">Една улица се затваря.</h2>
+      <p class="lead rise" style="--d:.25s">Ремонт, пешеходна зона, училище. Колите не изчезват, а търсят друг път.</p>
+      <p class="lead" data-step="1">Едни губят минути. Друга улица изведнъж поема <b class="amber">стотици коли повече</b>.</p>
+      <p class="big-q" data-step="2">Обикновено това се разбира<br><span class="amber">след</span> затварянето.</p>
+    </div>
+    <svg class="street-map" viewBox="0 0 800 600" aria-hidden="true">
+      <g class="blocks">
+        <rect x="70" y="40" width="130" height="230" rx="10"/><rect x="240" y="40" width="320" height="80" rx="10"/><rect x="600" y="40" width="140" height="230" rx="10"/>
+        <rect x="240" y="160" width="320" height="110" rx="10"/><rect x="240" y="330" width="320" height="110" rx="10"/>
+        <rect x="70" y="330" width="130" height="230" rx="10"/><rect x="240" y="480" width="320" height="80" rx="10"/><rect x="600" y="330" width="140" height="230" rx="10"/>
+      </g>
+      <path class="road bypass" d="M20 300 H220 V140 H580 V300 H780"/>
+      <path class="road bypass" d="M20 300 H220 V460 H580 V300 H780"/>
+      <path class="road main" d="M20 300 H780"/>
+      <path class="road-heat" d="M220 300 V140 H580 V300"/>
+      <path class="road-heat" d="M220 300 V460 H580 V300"/>
+      <text class="road-label" x="400" y="356" text-anchor="middle">ул. Петрова нива</text>
+      <g class="car-layer cars"></g>
+      <g class="barrier-g" transform="translate(400 300)">
+        <rect x="-14" y="-34" width="28" height="68" rx="4" class="barrier-bar"/>
+        <rect x="-14" y="-34" width="28" height="12" fill="#fff"/><rect x="-14" y="-10" width="28" height="12" fill="#fff"/><rect x="-14" y="14" width="28" height="12" fill="#fff"/>
+      </g>
+      <g class="pin-label" transform="translate(400 112)"><rect x="-80" y="-22" width="160" height="40" rx="20"/><text y="5" text-anchor="middle">+414 коли</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 · Idea -->
+<section class="slide light" data-steps="4" data-notes="Идеята: пробвайте затварянето на екрана, преди да е станало на улицата.">
+  <p class="kicker rise">Идеята</p>
+  <h2 class="rise" style="--d:.1s">Пробвайте затварянето <span class="cyan">на екрана</span>,<br>преди да е станало на улицата.</h2>
+  <ol class="flow">
+    <li data-step="1"><span class="flow-ico">
+      <svg viewBox="0 0 64 64"><path d="M8 16 24 10 40 16 56 10V48L40 54 24 48 8 54Z"/><path d="M24 10V48M40 16V54"/></svg></span>
+      <b>Истинската карта</b><span>OpenStreetMap → мрежа за SUMO, с всяка лента и светофар.</span></li>
+    <li data-step="2"><span class="flow-ico">
+      <svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="12" rx="3"/><path d="M16 26 24 38M28 26 36 38M40 26 48 38"/><path d="M14 38V54M50 38V54"/></svg></span>
+      <b>Затваряте улица</b><span>И добавяте малка мярка: светофар, предимство, забрана за завой.</span></li>
+    <li data-step="3"><span class="flow-ico">
+      <svg viewBox="0 0 64 64"><rect x="6" y="12" width="22" height="16" rx="3"/><rect x="36" y="12" width="22" height="16" rx="3"/><rect x="6" y="36" width="22" height="16" rx="3"/><rect x="36" y="36" width="22" height="16" rx="3"/></svg></span>
+      <b>Работниците смятат</b><span>Едни и същи пътувания преди и след, на няколко компютъра.</span></li>
+    <li data-step="4"><span class="flow-ico">
+      <svg viewBox="0 0 64 64"><path d="M8 54V10M8 54H58"/><path d="M14 44 26 30 36 38 54 16"/><circle cx="54" cy="16" r="4"/></svg></span>
+      <b>Кой губи и кой печели</b><span>Време, опашки, CO₂ и сутрешният пик на всеки 10 минути.</span></li>
+  </ol>
+</section>
+
+<!-- 5 · A B C -->
+<section class="slide dark" data-scene="abc" data-steps="3" data-notes="Три сценария с едно и също търсене. Затова разликата идва само от промяната.">
+  <p class="kicker rise">Как сравняваме</p>
+  <h2 class="rise" style="--d:.1s">A, B и C. Едни и същи 901 пътувания.</h2>
+  <div class="abc">
+    <article class="abc-card" data-step="1">
+      <header><span class="key">A</span><b>Преди</b></header>
+      <svg viewBox="0 0 300 150" class="mini" data-mini="A"><path class="road" d="M10 90H290"/><path class="road thin" d="M70 90V20H230V90"/><g class="cars"></g></svg>
+      <p>Улицата е отворена.</p>
+    </article>
+    <article class="abc-card" data-step="2">
+      <header><span class="key">B</span><b>Затворено</b></header>
+      <svg viewBox="0 0 300 150" class="mini" data-mini="B"><path class="road" d="M10 90H290"/><path class="road thin hot" d="M70 90V20H230V90"/><g class="cars"></g>
+        <g transform="translate(150 90)"><rect x="-8" y="-20" width="16" height="40" rx="3" class="barrier-bar"/><rect x="-8" y="-12" width="16" height="7" fill="#fff"/><rect x="-8" y="4" width="16" height="7" fill="#fff"/></g></svg>
+      <p>Само затварянето.</p>
+    </article>
+    <article class="abc-card" data-step="3">
+      <header><span class="key">C</span><b>Вариант</b></header>
+      <svg viewBox="0 0 300 150" class="mini" data-mini="C"><path class="road" d="M10 90H290"/><path class="road thin warm" d="M70 90V20H230V90"/><g class="cars"></g>
+        <g transform="translate(150 90)"><rect x="-8" y="-20" width="16" height="40" rx="3" class="barrier-bar"/><rect x="-8" y="-12" width="16" height="7" fill="#fff"/><rect x="-8" y="4" width="16" height="7" fill="#fff"/></g>
+        <g class="tlight" transform="translate(70 128)"><rect x="-10" y="-26" width="20" height="44" rx="5"/><circle class="tl-r" cy="-14" r="6"/><circle class="tl-g" cy="6" r="6"/></g></svg>
+      <p>Затварянето плюс малка мярка.</p>
+    </article>
+  </div>
+  <p class="foot-note rise" style="--d:.3s">Разликата идва само от промяната, защото търсенето е едно и също.</p>
+</section>
+
+<!-- 6 · Petrova niva -->
+<section class="slide light" data-steps="2" data-notes="Първият казус: Петрова нива в Меден рудник. Сутрешен пик, 901 пътувания.">
+  <div class="case">
+    <div class="case-text">
+      <p class="kicker rise">Първи пример</p>
+      <h2 class="rise" style="--d:.1s">ул. Петрова нива,<br>ж.к. Меден рудник</h2>
+      <p class="lead rise" style="--d:.2s">346 м, две ленти към центъра. Сутрешен пик.</p>
+      <div class="stats" data-step="1">
+        <div><b><span class="count" data-to="18.6" data-dec="1" data-prefix="+"></span> сек</b><span>средно губи едно пътуване</span></div>
+        <div><b><span class="count" data-to="62.8" data-dec="1" data-prefix="+"></span> сек</b><span>за най-бавните 10% (P90)</span></div>
+        <div><b><span class="count" data-to="901"></span>/901</b><span>пътувания пристигат</span></div>
+      </div>
+      <div class="loser" data-step="2">
+        <b>Най-губят 288 пътувания</b>
+        <span>от бул. Коджакафалията към Георги Попаянов: <b class="amber">+51 сек</b> всяко. По обходната улица минават <b class="amber">+414 коли</b>.</span>
+      </div>
+    </div>
+    <figure class="browser rise" style="--d:.3s">
+      <div class="browser-bar"><i></i><i></i><i></i><span>mova-app.tech</span></div>
+      <div class="browser-shot"><img src="assets/app.jpg" alt="Екранът на MOVA с картата на Меден рудник"></div>
+    </figure>
+  </div>
+  <p class="data-level rise" style="--d:.6s">Работен модел: картата е истинска, трафикът е допуснат, не е измерен.</p>
+</section>
+
+<!-- 7 · Find variants -->
+<section class="slide dark" data-scene="search" data-steps="3" data-notes="Намери варианти пробва всички мерки при три нива на трафика. 33 задачи, разделени между работниците.">
+  <div class="search">
+    <div class="search-text">
+      <p class="kicker rise">Намери варианти</p>
+      <h2 class="rise" style="--d:.1s">Кое помага<br><span class="cyan">наистина?</span></h2>
+      <p class="lead rise" style="--d:.2s">9 мерки и двойки × 3 нива на трафика, плюс A и B: <b>33 симулации</b>, разделени между работниците.</p>
+      <p class="lead" data-step="1"><b class="red">6 отпадат:</b> телепортирания в SUMO. При трафик 1,2 дори B не минава проверката, затова това ниво не съди никого.</p>
+      <p class="lead" data-step="2">Останалите 3 са <b class="amber">по-бавни</b> от само затварянето.</p>
+    </div>
+    <div class="grid-wrap">
+      <div class="grid-head"><span></span><span>0,8</span><span>1,0</span><span>1,2</span><span class="bars-head">спрямо B</span></div>
+      <div class="grid" id="search-grid"></div>
+      <div class="out-of-range" data-step="1"><span>извън обхвата</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Verdict -->
+<section class="slide verdict" data-notes="Честният извод. MOVA не измисля победител.">
+  <p class="kicker rise">Честен извод</p>
+  <h2 class="huge rise" style="--d:.15s">Нито една мярка не помага<br>повече от самото затваряне.</h2>
+  <p class="lead rise" style="--d:.5s">MOVA го казва, вместо да измисли победител.</p>
+  <div class="stamp rise" style="--d:.9s">ЧЕСТНО</div>
+</section>
+
+<!-- 9 · Distributed -->
+<section class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
+  <p class="kicker rise">Разпределено приложение</p>
+  <h2 class="rise" style="--d:.1s">Много компютри, <span class="cyan">едно сравнение</span>.</h2>
+  <div class="wk" id="wk">
+    <div class="wk-box wk-browser"><b>Браузър</b><span>„Пусни“ връща веднага</span><div class="wk-btn">Пусни</div></div>
+    <div class="wk-box wk-api"><b>API + PostgreSQL</b><span>опашка от задачи</span>
+      <div class="wk-queue"></div>
+      <div class="wk-done-label">готови: <b class="wk-count">0</b></div>
+    </div>
+    <div class="wk-workers"></div>
+    <svg class="wk-lines" viewBox="0 0 1360 450" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M260 225 H400"/><path d="M800 235 C875 235 875 65 950 65"/><path d="M800 235 C875 235 875 220 950 220"/><path d="M800 235 C875 235 875 375 950 375"/>
+    </svg>
+    <div class="wk-jobs"></div>
+  </div>
+  <div class="wk-rules">
+    <span>SELECT … FOR UPDATE SKIP LOCKED: никога два пъти</span>
+    <span>сигнал на всеки 10 сек</span>
+    <span>мълчи 45 сек → задачата се връща</span>
+    <span class="wk-once">резултатът се приема <b>точно веднъж</b></span>
+  </div>
+</section>
+
+<!-- 10 · Speed -->
+<section class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
+  <p class="kicker rise">Измерено</p>
+  <h2 class="rise" style="--d:.1s">Повече работници, <span class="cyan">по-бързо</span>.</h2>
+  <div class="race">
+    <div class="lane" data-t="41.3" data-x="">
+      <div class="lane-who"><i></i><b>1 работник</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+    <div class="lane" data-t="21.8" data-x="1,89×">
+      <div class="lane-who"><i></i><i></i><b>2 работника</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+    <div class="lane" data-t="12.1" data-x="3,42×">
+      <div class="lane-who"><i></i><i></i><i></i><i></i><b>4 работника</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+  </div>
+  <div class="recovery" data-step="1">
+    <b><span class="count" data-to="45.75" data-dec="2"></span> сек</b>
+    <span>Работник е спрян насред задача. Друг я довършва, приема се точно веднъж и резултатът е <b>същият</b>.</span>
+  </div>
+  <p class="foot-note dark-ink rise" style="--d:.4s">Лентата е времето: по-късата е по-бърза. Едно и също търсене от 33 задачи, медиана от 3 пускания, 19.11.2026.</p>
+</section>
+
+<!-- 11 · Honesty -->
+<section class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
+  <p class="kicker rise">Честност на данните</p>
+  <h2 class="rise" style="--d:.1s">Всяко пътуване се отчита.</h2>
+  <div class="equation">
+    <div class="eq big rise" style="--d:.3s"><b><span class="count" data-to="901"></span></b><span>очаквани</span></div>
+    <div class="eq-op rise" style="--d:.5s">=</div>
+    <div class="eq rise" style="--d:.6s"><b><span class="count" data-to="901"></span></b><span>пристигнали</span></div>
+    <div class="eq-op rise" style="--d:.7s">+</div>
+    <div class="eq rise" style="--d:.8s"><b>0</b><span>в движение</span></div>
+    <div class="eq-op rise" style="--d:.9s">+</div>
+    <div class="eq rise" style="--d:1s"><b>0</b><span>нетръгнали</span></div>
+    <div class="eq-op rise" style="--d:1.1s">+</div>
+    <div class="eq rise" style="--d:1.2s"><b>0</b><span>без маршрут</span></div>
+  </div>
+  <p class="big-q" data-step="1">Ако сметката не се събира, сайтът показва <span class="red">грешка</span>, а не числа.</p>
+  <div class="levels" data-step="2">
+    <span>синтетични данни</span><span class="on">работен модел</span><span>проверено с измервания</span>
+  </div>
+</section>
+
+<!-- 12 · Tech -->
+<section class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
+  <p class="kicker rise">Технологии</p>
+  <h2 class="rise" style="--d:.1s">С какво е направено.</h2>
+  <div class="tech">
+    <div class="tech-group rise" style="--d:.25s"><h3>Симулация</h3><span>Eclipse SUMO 1.28</span><span>OpenStreetMap</span><span>Python 3.12</span></div>
+    <div class="tech-group rise" style="--d:.4s"><h3>Сървър</h3><span>FastAPI</span><span>PostgreSQL 17</span><span>SQLAlchemy</span><span>Alembic</span></div>
+    <div class="tech-group rise" style="--d:.55s"><h3>Сайт</h3><span>React 19</span><span>TypeScript</span><span>MapLibre GL</span><span>Vite</span></div>
+    <div class="tech-group rise" style="--d:.7s"><h3>Онлайн и проверки</h3><span>Docker</span><span>Caddy + HTTPS</span><span>Oracle Cloud</span><span>pytest</span><span>Playwright</span><span>GitHub Actions</span></div>
+  </div>
+</section>
+
+<!-- 13 · Live + next -->
+<section class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
+  <div class="live">
+    <div>
+      <p class="kicker rise">Опитайте</p>
+      <h2 class="rise" style="--d:.1s">Работи онлайн.</h2>
+      <p class="url rise" style="--d:.25s">mova-app.tech</p>
+      <div class="next" data-step="1">
+        <h3>Следва</h3>
+        <ul>
+          <li>Избор на <b>всяка улица</b> от картата, не само подготвения казус.</li>
+          <li>Автобусните линии (9, 91, 92, Б12) и спирките им.</li>
+          <li>Преброяване на място, за да сверим модела.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qr-card rise" style="--d:.4s"><img src="assets/qr.svg" alt="QR код към mova-app.tech"><span>Сканирайте</span></div>
+  </div>
+</section>
+
+<!-- 14 · Thanks -->
+<section class="slide dark" data-scene="city" data-notes="Благодарим. Въпроси.">
+  <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="streets"></g><g class="cars"></g></svg>
+  <div class="title-wrap">
+    <img src="assets/logo.png" alt="" class="brand-logo pop">
+    <h2 class="thanks rise" style="--d:.2s">Благодарим!</h2>
+    <p class="claim rise" style="--d:.5s">Въпроси?</p>
+    <p class="kicker rise" style="--d:.8s">mova-app.tech · github.com/VATenev23/MOVA</p>
+  </div>
+</section>
+
+</main>
+
+<div class="hud">
+  <div class="progress"><i id="progress"></i></div>
+  <span class="counter" id="counter"></span>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+<script src="pitch.js"></script>
+</body>
+</html>

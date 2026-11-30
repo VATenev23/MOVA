@@ -194,6 +194,7 @@ cd apps/api; ..\..\.venv\Scripts\python -m pytest   # API-то
 | [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) | Пълното задание |
 | [`docs/PLAN.md`](docs/PLAN.md) | Седмиците, изходите и кой какво прави |
 | [`docs/decisions/`](docs/decisions/) | Важните решения: реална мрежа и допуснато търсене, каталог на мерките, „Намери варианти“ |
+| [`docs/pitch/`](docs/pitch/index.html) | Презентацията за журито (HTML, работи и без интернет). Отваря се в Chrome или Edge, F е цял екран, стрелките сменят стъпките, N показва бележките |
 | [`docs/competition/`](docs/competition/) | Черновата на документацията, диплянката и сценарият на демото |
 
 ## Екип
