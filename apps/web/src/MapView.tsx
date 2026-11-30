@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ExpressionSpecification, FilterSpecification, GeoJSONSource } from 'maplibre-gl'
+import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl'
 import { MapLibreMap, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-import type { StreetFeature } from './comparison'
+import type { StreetFeature, TransitBlock } from './comparison'
 import { MEDEN_RUDNIK, bboxPolygon } from './region'
 import type { ScenarioKey } from './scenarios'
-import { BASEMAP_COLORS, MAP_COLORS, maxChange } from './streetColors'
+import { BASEMAP_COLORS, BUS_COLORS, MAP_COLORS, busLineColors, maxChange } from './streetColors'
 
 // MapLibre finds its worker file next to its own script, but Vite bundles that
 // script elsewhere. Point it at the worker file explicitly (dev and build).
@@ -223,12 +223,166 @@ function streetPopup(edges: Record<string, unknown>[], scenario: ScenarioKey): H
   return box
 }
 
+// --- Bus lines and stops (docs/plans/buses.md §5) ---
+// Added only while the scenario on screen has `transit`, and removed again, so a
+// run without buses draws exactly what it did before.
+
+const TRANSIT_SOURCES = ['transit-lines', 'transit-stops']
+const TRANSIT_LAYERS = ['transit-lines', 'transit-stops', 'transit-stops-cross', 'transit-stops-hit']
+
+// "Б12 към центъра" for each line and direction that skipped the stop.
+function missedBy(transit: TransitBlock): Map<string, string[]> {
+  const missed = new Map<string, string[]>()
+  for (const line of transit.lines) {
+    for (const stop of line.stops) {
+      if (!stop.served) missed.set(stop.id, [...(missed.get(stop.id) ?? []), `${line.line} ${line.direction}`])
+    }
+  }
+  return missed
+}
+
+// Flat properties, since MapLibre can't read arrays from GeoJSON.
+function transitData(transit: TransitBlock) {
+  const colors = busLineColors(transit.lines.map((l) => l.line))
+  const order = Object.keys(colors)
+  const missed = missedBy(transit)
+  const lines = {
+    type: 'FeatureCollection' as const,
+    features: transit.lines.map((l) => ({
+      type: 'Feature' as const,
+      geometry: l.geometry,
+      // 9 and Б12 share streets: each line gets its own lane outside the car line.
+      properties: { id: l.id, line: l.line, direction: l.direction, color: colors[l.line], offset: 7 + 5 * order.indexOf(l.line) },
+    })),
+  }
+  const stops = {
+    type: 'FeatureCollection' as const,
+    features: transit.stops_geojson.features.map((f) => ({
+      ...f,
+      properties: {
+        id: f.properties.id,
+        name: f.properties.name,
+        lines: f.properties.lines.join(', '),
+        missed: missed.has(f.properties.id),
+        missed_by: (missed.get(f.properties.id) ?? []).join('; '),
+      },
+    })),
+  }
+  return { lines, stops }
+}
+
+function addTransit(map: MapLibreMap, transit: TransitBlock) {
+  const { lines, stops } = transitData(transit)
+  // Same font as the basemap's own labels, so the glyphs exist on its server.
+  const font = map.getStyle().layers.find((l) => l.type === 'symbol' && l.layout?.['text-font'])
+  const textFont = (font?.layout as { 'text-font'?: string[] } | undefined)?.['text-font'] ?? ['Noto Sans Regular']
+  // Above the streets, under the closure barrier, which must stay on top.
+  const before = 'streets-closed-casing'
+
+  map.addSource('transit-lines', { type: 'geojson', data: lines })
+  map.addSource('transit-stops', { type: 'geojson', data: stops })
+  map.addLayer({
+    id: 'transit-lines',
+    type: 'line',
+    source: 'transit-lines',
+    // Each direction on its own side of the street, outside the car line.
+    paint: { 'line-color': ['get', 'color'], 'line-width': 3, 'line-offset': ['get', 'offset'], 'line-dasharray': [2, 1.5] },
+  }, before)
+  map.addLayer({
+    id: 'transit-stops',
+    type: 'circle',
+    source: 'transit-stops',
+    paint: {
+      'circle-radius': ['case', ['get', 'missed'], 7, 5],
+      'circle-color': ['case', ['get', 'missed'], BUS_COLORS.missed, BUS_COLORS.stop],
+      'circle-stroke-color': BUS_COLORS.stopEdge,
+      'circle-stroke-width': 2,
+    },
+  })
+  // A missed stop is crossed out.
+  map.addLayer({
+    id: 'transit-stops-cross',
+    type: 'symbol',
+    source: 'transit-stops',
+    filter: ['get', 'missed'],
+    layout: {
+      'text-field': '×',
+      'text-font': textFont,
+      'text-size': 16,
+      'text-allow-overlap': true,
+      'text-ignore-placement': true,
+    },
+    paint: { 'text-color': BUS_COLORS.stopEdge },
+  })
+  // Invisible bigger circle, so a tap doesn't need to hit the small one.
+  map.addLayer({
+    id: 'transit-stops-hit',
+    type: 'circle',
+    source: 'transit-stops',
+    paint: { 'circle-radius': 14, 'circle-opacity': 0 },
+  })
+}
+
+// The point a share of the way along a line (in degrees, which is close enough
+// at this scale for placing a label).
+function pointAlong(points: [number, number][], share: number): [number, number] {
+  const steps = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]))
+  let left = share * steps.reduce((sum, d) => sum + d, 0)
+  for (let i = 0; i < steps.length; i++) {
+    if (left <= steps[i] && steps[i] > 0) {
+      const t = left / steps[i]
+      return [points[i][0] + t * (points[i + 1][0] - points[i][0]), points[i][1] + t * (points[i + 1][1] - points[i][1])]
+    }
+    left -= steps[i]
+  }
+  return points[points.length - 1]
+}
+
+// One badge per line ("9", "Б12"), on the line itself. Lines that share streets
+// get their badges at different points along the way, so they don't stack.
+function lineBadges(map: MapLibreMap, transit: TransitBlock): Marker[] {
+  const colors = busLineColors(transit.lines.map((l) => l.line))
+  return Object.entries(colors).flatMap(([line, color], i) => {
+    const points = transit.lines.find((l) => l.line === line)?.geometry.coordinates ?? []
+    if (!points.length) return []
+    const badge = document.createElement('div')
+    badge.className = 'bus-badge'
+    badge.style.borderColor = color
+    badge.style.color = color
+    badge.textContent = line
+    return [new Marker({ element: badge }).setLngLat(pointAlong(points, 0.25 + 0.2 * (i % 3))).addTo(map)]
+  })
+}
+
+function removeTransit(map: MapLibreMap) {
+  for (const id of TRANSIT_LAYERS) if (map.getLayer(id)) map.removeLayer(id)
+  for (const id of TRANSIT_SOURCES) if (map.getSource(id)) map.removeSource(id)
+}
+
+function stopPopup(props: Record<string, unknown>): HTMLElement {
+  const box = document.createElement('div')
+  const title = document.createElement('strong')
+  title.textContent = String(props.name)
+  const lines = document.createElement('p')
+  lines.className = 'popup-note'
+  lines.textContent = `Спирка на линии ${props.lines}`
+  box.append(title, lines)
+  if (props.missed) {
+    const missed = document.createElement('p')
+    missed.className = 'popup-warn'
+    missed.textContent = `Пропусната от: ${props.missed_by}`
+    box.append(missed)
+  }
+  return box
+}
+
 type Props = {
   streets: StreetFeature[] | undefined
   scenario: ScenarioKey
+  transit?: TransitBlock // buses of the scenario on screen; absent in runs without buses
 }
 
-export default function MapView({ streets, scenario }: Props) {
+export default function MapView({ streets, scenario, transit }: Props) {
   const container = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const scenarioRef = useRef(scenario)
@@ -254,6 +408,8 @@ export default function MapView({ streets, scenario }: Props) {
     })
     // Click a street to see its numbers (brief §10.3).
     map.on('click', 'streets-hit', (e) => {
+      // A bus stop sits on a street: its own popup wins.
+      if (map.getLayer('transit-stops-hit') && map.queryRenderedFeatures(e.point, { layers: ['transit-stops-hit'] }).length) return
       const seen = new Set<string>()
       const edges = (e.features ?? [])
         .map((f) => f.properties)
@@ -313,6 +469,33 @@ export default function MapView({ streets, scenario }: Props) {
       marker.remove()
     }
   }, [loaded, streets, scenario])
+
+  // Bus lines and stops, only while the scenario on screen has them.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !loaded || !transit) return
+    addTransit(map, transit)
+    const badges = lineBadges(map, transit)
+    const showStop = (e: MapLayerMouseEvent) => {
+      const props = e.features?.[0]?.properties
+      if (!props) return
+      popupRef.current?.remove()
+      popupRef.current = new Popup({ maxWidth: '260px' }).setLngLat(e.lngLat).setDOMContent(stopPopup(props)).addTo(map)
+    }
+    const pointer = () => (map.getCanvas().style.cursor = 'pointer')
+    const plain = () => (map.getCanvas().style.cursor = '')
+    map.on('click', 'transit-stops-hit', showStop)
+    map.on('mouseenter', 'transit-stops-hit', pointer)
+    map.on('mouseleave', 'transit-stops-hit', plain)
+    return () => {
+      map.off('click', 'transit-stops-hit', showStop)
+      map.off('mouseenter', 'transit-stops-hit', pointer)
+      map.off('mouseleave', 'transit-stops-hit', plain)
+      for (const badge of badges) badge.remove()
+      // On unmount the map itself is already gone.
+      if (mapRef.current === map) removeTransit(map)
+    }
+  }, [loaded, transit])
 
   return <div ref={container} className="map" />
 }
