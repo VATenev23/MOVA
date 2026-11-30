@@ -175,8 +175,8 @@ const QUALITY_LABELS: Record<QualityCode, (n: number) => string> = {
   unfinished: (n) => `${n} пътувания не завършиха в симулираното време`,
   teleports: (n) => `${n} телепортирания в SUMO`,
   unexpected_record: (n) => `${n} записа не отговарят на очаквано пътуване`,
-  bus_missed_stop: (n) => `${n} пропуснати автобусни спирки`,
-  bus_incomplete: (n) => `${n} автобуса не стигнаха до края`,
+  bus_missed_stop: (n) => (n === 1 ? '1 пропусната автобусна спирка' : `${n} пропуснати автобусни спирки`),
+  bus_incomplete: (n) => (n === 1 ? '1 автобус не стигна до края' : `${n} автобуса не стигнаха до края`),
 }
 
 // The change in a group, or undefined when the group exists in only one scenario.
