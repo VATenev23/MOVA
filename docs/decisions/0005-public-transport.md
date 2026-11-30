@@ -1,6 +1,6 @@
 # 0005: Bus lines in the simulation (plan)
 
-**Status:** proposal: build it **after the tournament** (from 7 Dec) · **Date:** 29 Nov 2026 · **Drafted by:** Valeri, idea from Valeri and Iveta
+**Status:** accepted 30 Nov: build it **before the tournament**, behind a switch that is off by default, with a Thu 3 Dec 18:00 cut-off ([implementation plan](../plans/buses.md)). Originally planned for after the tournament · **Date:** 29 Nov 2026 · **Drafted by:** Valeri, idea from Valeri and Iveta
 
 ## Why
 
@@ -39,7 +39,7 @@ A bus can't take another route, and it carries many people. "Closing this street
 | Date | Who | What | Result |
 |---|---|---|---|
 | 29 Nov 2026 | Valeri | Emailed danni@burgasbus.info (the address in their terms, чл. 5, ал. 2). Asked whether static GTFS (Level 1/2) is already published and where, or whether the Заявление and Декларация can be filed on paper (no qualified e-signature). Lines 9, 91, 92, Б12 or the whole network; static data only; non-commercial school project; CC BY 4.0 attribution "Източник: „Бургасбус“ ЕООД / Община Бургас" | waiting |
-| 30 Nov 2026 (plan) | Valeri | If there's no answer by lunch: call 0888 872 325 (open-data contact; customer service 0879 060 056) | — |
+| 30 Nov 2026 | Valeri | Called the open-data contact (on holiday). Explained that we need the data before the tournament on Friday | He promised the data by Wed 2 or Thu 3 Dec. Format (static GTFS, real-time, or both) still to confirm |
 
 Under their terms a formal request is answered **within 14 days** (once extendable by 14). Unless the data is already public, it arrives after the tournament, which fits this plan.
 
@@ -82,4 +82,4 @@ Under their terms a formal request is answered **within 14 days** (once extendab
 | Map layer and panel | Iveta | ~1 day |
 | "Choose another street to close" (makes buses matter) | both | ~2 days, separate plan |
 
-**Before the tournament:** nothing in the code. In the defence, if asked about public transport: *"We checked: OSM's bus routes are wrong for Меден рудник, and БургасБус's official timetables show lines 9, 91, 92 and Б12 on the streets next to the closure. For this closure they share only the start of the detour. Buses are our next step, with real stops and timetables, so we can measure the delay per line."*
+**Before the tournament (original plan, replaced on 30 Nov):** nothing in the code. In the defence, if asked about public transport: *"We checked: OSM's bus routes are wrong for Меден рудник, and БургасБус's official timetables show lines 9, 91, 92 and Б12 on the streets next to the closure. For this closure they share only the start of the detour. Buses are our next step, with real stops and timetables, so we can measure the delay per line."*
