@@ -44,6 +44,62 @@ export type AppliedIntervention = {
   changes_routes: boolean
 }
 
+// Public transport. Where the bus times come from: the published timetable or a GTFS feed.
+export type TransitSource = {
+  kind: 'timetable' | 'gtfs'
+  label: string
+  attribution: string
+  clock_at_model_zero: string // wall-clock time at model time 0, "HH:MM"
+  dwell_s: number
+}
+
+// Same accounting as trips: every expected bus ends in exactly one of these.
+export type TransitBuses = {
+  expected: number
+  arrived: number
+  running: number
+  not_departed: number
+  unroutable: number
+}
+
+export type TransitStop = { id: string; name: string; served: boolean }
+
+export type TransitLine = {
+  id: string // line + direction, e.g. "9:centre"; the same in A/B/C
+  line: string
+  direction: string
+  buses: TransitBuses
+  // null means no bus arrived, never zero (null ≠ 0).
+  mean_time_s: number | null
+  p90_time_s: number | null
+  stops: TransitStop[]
+  missed_stops: number
+  detour_m: number
+  geometry: { type: 'LineString'; coordinates: [number, number][] }
+}
+
+export type TransitStopFeature = {
+  type: 'Feature'
+  geometry: { type: 'Point'; coordinates: [number, number] }
+  properties: { id: string; name: string; lines: string[] }
+}
+
+export type TransitBlock = {
+  source: TransitSource
+  lines: TransitLine[]
+  stops_geojson: { type: 'FeatureCollection'; features: TransitStopFeature[] }
+}
+
+// Change of one line between two scenarios. Time changes are null when no bus arrived in one
+// of them (null ≠ 0).
+export type TransitChange = {
+  mean_time_change_s: number | null
+  p90_time_change_s: number | null
+  missed_stops_change: number
+  detour_change_m: number
+  same_buses_completed: boolean
+}
+
 export type ScenarioResult = {
   key: ScenarioKey
   label: string
@@ -55,6 +111,8 @@ export type ScenarioResult = {
   emissions?: { co2_kg: number; fuel_l: number; vehicle_km: number; emission_class: string; is_lower_bound: boolean }
   // Expected trips by when they wanted to leave, in 10-minute steps. mean_time_s null: none arrived (null ≠ 0).
   time_profile?: TimeStep[]
+  // Absent (never null) in runs without buses.
+  transit?: TransitBlock
 }
 
 export type TimeStep = { begin_s: number; end_s: number; departing: number; arrived: number; mean_time_s: number | null }
@@ -73,6 +131,8 @@ export type Comparison = {
   base: ScenarioKey
   variant: ScenarioKey
   groups: Record<string, GroupChange>
+  // Keyed by line id. Absent (never null) unless both scenarios have buses.
+  transit?: Record<string, TransitChange>
 }
 
 export type StreetScenario = { vehicles: number; mean_travel_time_s: number | null; co2_kg?: number }
@@ -156,6 +216,30 @@ function checkRules(data: ComparisonData) {
   }
   if (expected.size > 1) {
     throw new Error('Сценариите нямат еднакъв брой пътувания, затова не са сравними.')
+  }
+  checkTransit(data.scenarios)
+}
+
+// The bus rules from docs/plans/buses.md §3: every bus counted once, the same
+// lines with the same buses in A, B and C, and buses in all scenarios or none.
+function checkTransit(scenarios: ScenarioResult[]) {
+  const withBuses = scenarios.filter((s) => s.transit)
+  if (!withBuses.length) return
+  if (withBuses.length !== scenarios.length) {
+    throw new Error('Автобусите са само в част от сценариите, затова не са сравними.')
+  }
+  const lineKey = (s: ScenarioResult) =>
+    s.transit!.lines.map((l) => `${l.id}=${l.buses.expected}`).sort().join(',')
+  for (const scenario of withBuses) {
+    for (const line of scenario.transit!.lines) {
+      const b = line.buses
+      if (b.arrived + b.running + b.not_departed + b.unroutable !== b.expected) {
+        throw new Error(`Сценарий ${scenario.key}, линия ${line.line} ${line.direction}: автобусите не се събират.`)
+      }
+    }
+    if (lineKey(scenario) !== lineKey(withBuses[0])) {
+      throw new Error('Сценариите нямат едни и същи автобусни линии, затова не са сравними.')
+    }
   }
 }
 
