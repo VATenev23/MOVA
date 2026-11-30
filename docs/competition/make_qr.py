@@ -2,7 +2,6 @@
 
     python docs/competition/make_qr.py https://github.com/VATenev23/MOVA
     python docs/competition/make_qr.py https://mova-app.tech      # the online version -> assets/qr.svg
-    python docs/competition/make_qr.py <OneDrive link> qr-docs.svg  # the documentation
 
 Then re-render leaflet.pdf (print leaflet.html to PDF: A4, landscape, no
 margins, background graphics on). Needs `pip install segno==1.6.6`.
