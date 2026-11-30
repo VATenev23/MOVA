@@ -29,6 +29,7 @@ export type Finalist = Verdict & { labels: string[]; confirmed: boolean; rerun_f
 
 export type RunReason =
   | 'unroutable' | 'missing_record' | 'unfinished' | 'teleports' | 'unexpected_record'
+  | 'bus_missed_stop' | 'bus_incomplete'
   | 'cuts_access' | 'invalid_scenario' | 'run_failed'
 
 export type VariantRun = {
@@ -90,6 +91,8 @@ const REASONS: Record<RunReason, string> = {
   unfinished: 'има незавършени пътувания',
   teleports: 'има телепортирания в SUMO',
   unexpected_record: 'има неочаквани записи',
+  bus_missed_stop: 'кара автобус да пропусне спирка',
+  bus_incomplete: 'има автобус, който не стигна до края',
   cuts_access: 'откъсва част от квартала: някои пътувания остават без път',
   invalid_scenario: 'намесата не може да се приложи към мрежата',
   run_failed: 'пускането се провали',
