@@ -160,6 +160,14 @@ The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes th
 - **20 s at each stop.**
 - The departures are copied in full (06:00–09:30). The simulation keeps those that enter the area inside the window: **18 buses** (9 към центъра 5, Б12 към центъра 4, 9 към Меден рудник 5, Б12 към Меден рудник 4).
 
+**From GTFS.** When БургасБус's GTFS feed arrives, put the raw file in `data/regions/meden-rudnik/raw/` (gitignored, never committed) and run, from the repo root:
+
+```
+python -m simulation.transit_gtfs data/regions/meden-rudnik/raw/<feed>.zip data/regions/meden-rudnik --date 2026-12-02
+```
+
+The current `transit.json` is the template: it keeps the lines, their directions and where each one enters and leaves the area. The feed replaces the stops (codes, names and positions instead of the OpenStreetMap nodes) and the times: each departure becomes the bus's time at the **first stop in the study area** (`stop_times`), so `enter_offset_s` is 0 and the 90 s per segment rule disappears. The model starts each bus at the area's edge at that time, so it reaches its first stop a little **later** than the real bus: by the time it takes from the edge to that stop, up to about a minute for Б12 coming from the south (about 450 m to бл. 446). A line with no trips on the chosen day is an error; routes of the feed that pass the area but aren't in the template, trips that don't pass it, and trips after 24:00:00 are listed on stderr, not added or dropped quietly. Trips whose stops in the area differ from the line's usual ones, or whose direction can't be told, are left out, not given the usual stops. Every left-out trip is also counted in `source.conversion_notes` of the new `transit.json`. Without `--date` the converter uses today's date, and `--out` writes somewhere else than over `transit.json`. The table above and the assumptions below describe the hand-typed version until then.
+
 **Reading the results:** `detour_m` is the route length in the scenario minus the route length in A. When a stop is missed, the buses skip it, so the route can get shorter and `detour_m` negative. Always read it together with the missed stops.
 
 **Notes from the official pages:**

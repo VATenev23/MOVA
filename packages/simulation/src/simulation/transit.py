@@ -46,7 +46,9 @@ HEADING_TOLERANCE_DEG = 70.0
 # Assumed bus (plan §4.2, in the README): a 12 m city bus, slower to accelerate than a car.
 BUS_VTYPE = '<vType id="bus" vClass="bus" length="12" accel="1.2" decel="4.0" maxSpeed="13.89" guiShape="bus"/>'
 
-_CLOCK = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+# "HH:MM" or "HH:MM:SS" (GTFS gives seconds). Times of 24:00 and later are not clock times here.
+_CLOCK = re.compile(r"^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$")
+_MODEL_ZERO = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")  # HH:MM only, as the contract's pattern
 
 
 class TransitError(ValueError):
@@ -77,7 +79,7 @@ class Line:
     leave: Point
     stops: tuple[Stop, ...]
     enter_offset_s: float  # terminal departure -> entering the study area
-    departures: tuple[str, ...]  # clock times at the terminal, "HH:MM"
+    departures: tuple[str, ...]  # clock times, "HH:MM" or "HH:MM:SS" (at the terminal, or at the first stop in the area for GTFS)
 
     @property
     def group(self) -> str:
@@ -120,7 +122,7 @@ def load(path: Path) -> Transit:
         if source["kind"] not in ("timetable", "gtfs"):
             raise TransitError(f"source.kind must be timetable or gtfs, not {source['kind']!r}")
         clock = raw["clock_at_model_zero"]
-        if not _CLOCK.match(clock):
+        if not _MODEL_ZERO.match(clock):
             raise TransitError(f"clock_at_model_zero must be HH:MM, not {clock!r}")
         dwell = float(raw["dwell_s"])
         if dwell < 0:
@@ -146,7 +148,7 @@ def _line(item: dict) -> Line:
     departures = tuple(item["departures"])
     for d in departures:
         if not _CLOCK.match(d):
-            raise TransitError(f"line {item['id']}: departure {d!r} isn't HH:MM")
+            raise TransitError(f"line {item['id']}: departure {d!r} isn't HH:MM or HH:MM:SS")
     if not item["stops"]:
         raise TransitError(f"line {item['id']} has no stops")
     return Line(
@@ -169,8 +171,8 @@ def _offset(item: dict) -> float:
 
 
 def _seconds(clock: str) -> int:
-    hours, minutes = map(int, clock.split(":"))
-    return hours * 3600 + minutes * 60
+    hours, minutes, *rest = map(int, clock.split(":"))
+    return hours * 3600 + minutes * 60 + (rest[0] if rest else 0)
 
 
 # --- placing stops and planning routes ------------------------------------------------

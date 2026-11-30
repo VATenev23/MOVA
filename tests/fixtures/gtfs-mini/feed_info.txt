@@ -1,0 +1,2 @@
+feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version
+Измислен фийд за тестове,http://example.invalid,bg,20261201,20261231,test-2026-12-01
