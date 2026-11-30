@@ -136,14 +136,22 @@ export type WorkerInfo = {
 
 export const listWorkers = () => call<WorkerInfo[]>('/api/workers')
 
-export async function startRun(region: string, codes: string[]): Promise<Experiment> {
+// GET /api/regions. has_transit: the region has bus lines (docs/plans/buses.md §4.4);
+// missing from an API without buses, which means no.
+export type RegionInfo = { slug: string; name: string; has_transit?: boolean }
+
+export const listRegions = () => call<RegionInfo[]>('/api/regions')
+
+// withBuses adds lines 9 and Б12 to A, B and C. Without it the request is exactly
+// what it was before buses, so a run without buses stays the same run.
+export async function startRun(region: string, codes: string[], withBuses = false): Promise<Experiment> {
   const scenario = await call<{ id: string }>('/api/scenarios', {
     method: 'POST',
     body: JSON.stringify({ region, interventions: codes }),
   })
   return call<Experiment>('/api/experiments', {
     method: 'POST',
-    body: JSON.stringify({ scenario_id: scenario.id }),
+    body: JSON.stringify(withBuses ? { scenario_id: scenario.id, with_buses: true } : { scenario_id: scenario.id }),
   })
 }
 
