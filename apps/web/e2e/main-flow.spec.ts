@@ -66,3 +66,46 @@ test('log in → pick an intervention → run → compare → share read-only �
   await expect(guest.locator('.error')).toContainText('линкът не съществува, изтекъл е или е спрян')
   await guestContext.close()
 })
+
+test('with buses: tick С автобуси → run → the Градски транспорт panel shows both lines with every bus arrived', async ({
+  page,
+}) => {
+  await logIn(page)
+  const run = page.locator('.run')
+  await expect(run.getByRole('button', { name: 'Пусни' })).toBeEnabled()
+
+  // The checkbox only exists when the API says the region has bus data.
+  const busBox = run.getByLabel('С автобуси (линии 9 и Б12)')
+  test.skip((await busBox.count()) === 0, 'the stack has no transit data yet (no "С автобуси" option)')
+
+  // Keep the default intervention („Само затварянето“), add the buses and run.
+  await busBox.check()
+  await run.getByRole('button', { name: 'Пусни' }).click()
+
+  // Wait for every job (A, B, C — or A, B only). A failed job must not quietly turn into numbers.
+  await expect(run.locator('.panel-aside')).toHaveText(/^(\d) от \1$/, { timeout: 4 * 60_000 })
+  await expect(run.locator('.run-error')).toHaveCount(0)
+  for (const job of await run.locator('.run-job-status').all()) await expect(job).toHaveText('готово')
+
+  const transit = page
+    .locator('.panel')
+    .filter({ has: page.getByRole('heading', { name: 'Градски транспорт', exact: true }) })
+
+  // Both lines are listed.
+  const lines = transit.locator('.transit-line')
+  expect(await lines.count()).toBeGreaterThanOrEqual(2)
+  const badges = (await transit.locator('.transit-badge').allTextContents()).map((text) => text.trim())
+  expect(badges).toContain('9')
+  expect(badges).toContain('Б12')
+
+  // Every bus arrived: "N от N пристигнаха" on each line (arrived = expected).
+  for (const line of await lines.all()) {
+    const buses = line.locator('dt', { hasText: 'Автобуси' }).locator('xpath=following-sibling::dd[1]')
+    await expect(buses).toHaveText(/^(\d+) от \1 пристигнаха/)
+  }
+
+  await expect(transit).toContainText('Източник: „Бургасбус“ ЕООД / Община Бургас')
+
+  // The map has the bus layer.
+  await expect(page.locator('.bus-badge').first()).toBeVisible()
+})
