@@ -485,7 +485,9 @@ export default function MapView({ streets, scenario, transit }: Props) {
       popupRef.current = new Popup({ maxWidth: '260px' }).setLngLat(e.lngLat).setDOMContent(stopPopup(props)).addTo(map)
     }
     const pointer = () => (map.getCanvas().style.cursor = 'pointer')
-    const plain = () => (map.getCanvas().style.cursor = '')
+    // Leaving a stop onto a street keeps the pointer: the street is clickable too.
+    const plain = (e: MapLayerMouseEvent) =>
+      (map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: ['streets-hit'] }).length ? 'pointer' : '')
     map.on('click', 'transit-stops-hit', showStop)
     map.on('mouseenter', 'transit-stops-hit', pointer)
     map.on('mouseleave', 'transit-stops-hit', plain)
