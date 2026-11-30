@@ -13,6 +13,11 @@
     <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-50689a">
     <a href="LICENSE"><img alt="GNU GPL v3" src="https://img.shields.io/badge/license-GPL--3.0-50689a"></a>
   </p>
+
+  <p>
+    <a href="https://codingburgas-my.sharepoint.com/:w:/r/personal/ihnoneva24_codingburgas_bg/_layouts/15/Doc.aspx?sourcedoc=%7B1A68BADA-7AC3-4BA3-8EA2-617B19C84241%7D&file=MOVA-documentation.docx&action=default&mobileredirect=true"><img alt="Документация на проекта" src="https://img.shields.io/badge/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F-Word-17233a?style=for-the-badge"></a>
+    <a href="https://mova-app.tech"><img alt="Сайтът онлайн" src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-mova--app.tech-d9620b?style=for-the-badge"></a>
+  </p>
 </div>
 
 <div align="center">
@@ -31,6 +36,13 @@
 
 > [!IMPORTANT]
 > **Ниво на данните: работен модел.** Картата е истинска (OpenStreetMap), но трафикът е **допуснат, не е измерен**. Резултатите са условни сценарии за обсъждане, не прогноза. Сайтът го пише на всеки екран.
+
+## Документация
+
+> [!TIP]
+> **[Документацията на MOVA за турнира (Word)](https://codingburgas-my.sharepoint.com/:w:/r/personal/ihnoneva24_codingburgas_bg/_layouts/15/Doc.aspx?sourcedoc=%7B1A68BADA-7AC3-4BA3-8EA2-617B19C84241%7D&file=MOVA-documentation.docx&action=default&mobileredirect=true)**
+>
+> Официалната документация по регламента на турнира „Джон Атанасов“: тема, автори, ръководител, цели, етапи на разработка, сложност, описание на функционалностите и техническа реализация. С картинки от приложението и измерванията на работниците.
 
 ## A, B и C
 
@@ -153,6 +165,8 @@
 
 ## Онлайн версия
 
+Сайтът работи на **https://mova-app.tech**. Тестов акаунт получавате от отбора.
+
 [`deploy/`](deploy/README.md) пуска сайта, API-то и базата на един Linux сървър. Има HTTPS сертификат от Let's Encrypt, тестови акаунти за всяка роля и нощно резервно копие. Инструкцията е от празен сървър до проверката от друг компютър.
 
 ## Проверки
@@ -172,14 +186,15 @@ cd apps/api; ..\..\.venv\Scripts\python -m pytest   # API-то
 
 С `REQUIRE_SUMO` и `REQUIRE_DB` тестовете падат, вместо тихо да се пропуснат, ако липсва SUMO или база.
 
-## Документация
+## Всички документи
 
 | Документ | Какво има |
 | :--- | :--- |
+| **[Документация за турнира (Word)](https://codingburgas-my.sharepoint.com/:w:/r/personal/ihnoneva24_codingburgas_bg/_layouts/15/Doc.aspx?sourcedoc=%7B1A68BADA-7AC3-4BA3-8EA2-617B19C84241%7D&file=MOVA-documentation.docx&action=default&mobileredirect=true)** | Официалната документация на проекта по регламента |
 | [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) | Пълното задание |
 | [`docs/PLAN.md`](docs/PLAN.md) | Седмиците, изходите и кой какво прави |
 | [`docs/decisions/`](docs/decisions/) | Важните решения: реална мрежа и допуснато търсене, каталог на мерките, „Намери варианти“ |
-| [`docs/competition/`](docs/competition/) | Документацията за турнира и диплянката |
+| [`docs/competition/`](docs/competition/) | Черновата на документацията, диплянката и сценарият на демото |
 
 ## Екип
 
