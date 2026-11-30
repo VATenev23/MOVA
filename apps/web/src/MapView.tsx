@@ -246,6 +246,8 @@ function transitData(transit: TransitBlock) {
   const colors = busLineColors(transit.lines.map((l) => l.line))
   const order = Object.keys(colors)
   const missed = missedBy(transit)
+  // Stops list line ids ("9:centre"); people read "9 към центъра".
+  const names = new Map(transit.lines.map((l) => [l.id, `${l.line} ${l.direction}`]))
   const lines = {
     type: 'FeatureCollection' as const,
     features: transit.lines.map((l) => ({
@@ -262,7 +264,7 @@ function transitData(transit: TransitBlock) {
       properties: {
         id: f.properties.id,
         name: f.properties.name,
-        lines: f.properties.lines.join(', '),
+        lines: f.properties.lines.map((id) => names.get(id) ?? id).join(', '),
         missed: missed.has(f.properties.id),
         missed_by: (missed.get(f.properties.id) ?? []).join('; '),
       },
@@ -365,7 +367,7 @@ function stopPopup(props: Record<string, unknown>): HTMLElement {
   title.textContent = String(props.name)
   const lines = document.createElement('p')
   lines.className = 'popup-note'
-  lines.textContent = `Спирка на линии ${props.lines}`
+  lines.textContent = `Спират: ${props.lines}`
   box.append(title, lines)
   if (props.missed) {
     const missed = document.createElement('p')

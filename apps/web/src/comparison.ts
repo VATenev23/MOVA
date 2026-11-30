@@ -35,7 +35,9 @@ export type GroupMetrics = {
   total_time_is_lower_bound: boolean
 }
 
-export type QualityCode = 'unroutable' | 'missing_record' | 'unfinished' | 'teleports' | 'unexpected_record'
+export type QualityCode =
+  | 'unroutable' | 'missing_record' | 'unfinished' | 'teleports' | 'unexpected_record'
+  | 'bus_missed_stop' | 'bus_incomplete' // only in runs with buses
 
 export type AppliedIntervention = {
   id: string
@@ -60,6 +62,7 @@ export type TransitBuses = {
   running: number
   not_departed: number
   unroutable: number
+  missing: number
 }
 
 export type TransitStop = { id: string; name: string; served: boolean }
@@ -81,7 +84,7 @@ export type TransitLine = {
 export type TransitStopFeature = {
   type: 'Feature'
   geometry: { type: 'Point'; coordinates: [number, number] }
-  properties: { id: string; name: string; lines: string[] }
+  properties: { id: string; name: string; lines: string[] } // line ids that stop here, e.g. "9:centre"
 }
 
 export type TransitBlock = {
@@ -172,6 +175,8 @@ const QUALITY_LABELS: Record<QualityCode, (n: number) => string> = {
   unfinished: (n) => `${n} пътувания не завършиха в симулираното време`,
   teleports: (n) => `${n} телепортирания в SUMO`,
   unexpected_record: (n) => `${n} записа не отговарят на очаквано пътуване`,
+  bus_missed_stop: (n) => (n === 1 ? '1 пропусната автобусна спирка' : `${n} пропуснати автобусни спирки`),
+  bus_incomplete: (n) => (n === 1 ? '1 автобус не стигна до края' : `${n} автобуса не стигнаха до края`),
 }
 
 // The change in a group, or undefined when the group exists in only one scenario.
@@ -233,8 +238,11 @@ function checkTransit(scenarios: ScenarioResult[]) {
   for (const scenario of withBuses) {
     for (const line of scenario.transit!.lines) {
       const b = line.buses
-      if (b.arrived + b.running + b.not_departed + b.unroutable !== b.expected) {
+      if (b.arrived + b.running + b.not_departed + b.unroutable + b.missing !== b.expected) {
         throw new Error(`Сценарий ${scenario.key}, линия ${line.line} ${line.direction}: автобусите не се събират.`)
+      }
+      if (line.missed_stops !== line.stops.filter((s) => !s.served).length) {
+        throw new Error(`Сценарий ${scenario.key}, линия ${line.line} ${line.direction}: пропуснатите спирки не се събират.`)
       }
     }
     if (lineKey(scenario) !== lineKey(withBuses[0])) {
