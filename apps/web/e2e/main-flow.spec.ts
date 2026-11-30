@@ -36,7 +36,7 @@ test('log in → pick an intervention → run → compare → share read-only �
   await expect(run.locator('.panel-aside')).toHaveText('3 от 3', { timeout: 4 * 60_000 })
   await expect(run.locator('.run-error')).toHaveCount(0)
   await expect(run.locator('.run-job')).toHaveCount(3)
-  for (const job of await run.locator('.run-job-status').all()) await expect(job).toHaveText('готово')
+  for (const job of await run.locator('.run-job-status').all()) await expect(job).toHaveText(/^готово/) // followed by " · <worker>"
 
   // The comparison from the database: C, judged against the closure B.
   await expect(page.locator('.source-note')).toContainText('C: C4')
@@ -85,7 +85,7 @@ test('with buses: tick С автобуси → run → the Градски тра
   // Wait for every job (A, B, C — or A, B only). A failed job must not quietly turn into numbers.
   await expect(run.locator('.panel-aside')).toHaveText(/^(\d) от \1$/, { timeout: 4 * 60_000 })
   await expect(run.locator('.run-error')).toHaveCount(0)
-  for (const job of await run.locator('.run-job-status').all()) await expect(job).toHaveText('готово')
+  for (const job of await run.locator('.run-job-status').all()) await expect(job).toHaveText(/^готово/) // followed by " · <worker>"
 
   const transit = page
     .locator('.panel')
