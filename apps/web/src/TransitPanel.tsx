@@ -126,7 +126,8 @@ export function MissedStopsWarning({ result }: { result: ScenarioResult }) {
     .map((line) => ({ line, stops: line.stops.filter((s) => !s.served) }))
     .filter((m) => m.stops.length)
   if (!missed.length) return null
-  const who = result.key === 'A' ? 'В сценарий A' : 'Вариантът кара'
+  // B is the closure itself; only C is a variant.
+  const who = result.key === 'A' ? 'В сценарий A' : result.key === 'B' ? 'Затварянето кара' : 'Вариантът кара'
   return (
     <Panel title="Пропуснати спирки" className="notice">
       <ul className="quality-reasons">
