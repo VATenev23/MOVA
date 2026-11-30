@@ -118,3 +118,27 @@ function LineRow({ line, color, base, baseKey, change, showDetour }: LineRowProp
     </li>
   )
 }
+
+// The warning for missed stops (plan §5), next to the quality check: a variant
+// that makes a bus skip a stop is never recommended (decision 0003 style).
+export function MissedStopsWarning({ result }: { result: ScenarioResult }) {
+  const missed = (result.transit?.lines ?? [])
+    .map((line) => ({ line, stops: line.stops.filter((s) => !s.served) }))
+    .filter((m) => m.stops.length)
+  if (!missed.length) return null
+  const who = result.key === 'A' ? 'В сценарий A' : 'Вариантът кара'
+  return (
+    <Panel title="Пропуснати спирки" className="notice">
+      <ul className="quality-reasons">
+        {missed.map(({ line, stops }) => (
+          <li key={line.id}>
+            {result.key === 'A'
+              ? `${who} линия ${line.line} ${line.direction} пропуска `
+              : `${who} линия ${line.line} ${line.direction} да пропусне `}
+            {stops.length === 1 ? 'спирка' : 'спирки'} {stops.map((s) => s.name).join(', ')}.
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  )
+}

@@ -11,7 +11,7 @@ import { CompletionPanel, GroupsPanel, QualityPanel, TimePanel } from './ResultP
 import ScenarioSwitch from './ScenarioSwitch'
 import { maxChange } from './streetColors'
 import TimeProfilePanel from './TimeProfilePanel'
-import TransitPanel from './TransitPanel'
+import TransitPanel, { MissedStopsWarning } from './TransitPanel'
 import TripAccounting from './TripAccounting'
 import { MEDEN_RUDNIK } from './region'
 import RunPanel from './RunPanel'
@@ -169,6 +169,7 @@ export default function App({ viewer }: Props) {
           scenario={scenario}
           maxChange={streets ? maxChange(streets, scenario) : 0}
           hasStreetData={!!streets?.some((f) => f.properties.scenarios[scenario])}
+          transit={result?.transit}
         />
         {data && <DataPanel data={data} />}
       </aside>
@@ -199,6 +200,7 @@ export default function App({ viewer }: Props) {
             />
             <EmissionsPanel result={result} base={base} />
             <QualityPanel result={result} />
+            <MissedStopsWarning result={result} />
             {!sameTrips && base && (
               <Panel title="Внимание">
                 <p>Завършилите пътувания не са едни и същи в {base.key} и {scenario}. Сравнявай времената внимателно.</p>
