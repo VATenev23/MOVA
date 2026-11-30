@@ -1,7 +1,7 @@
 """Make the leaflet's QR code (assets/qr.svg) for a link.
 
     python docs/competition/make_qr.py https://github.com/VATenev23/MOVA
-    python docs/competition/make_qr.py https://<IP>.sslip.io      # once the server is online
+    python docs/competition/make_qr.py https://mova-app.tech      # the online version (current)
 
 Then re-render leaflet.pdf (print leaflet.html to PDF: A4, landscape, no
 margins, background graphics on). Needs `pip install segno==1.6.6`.
