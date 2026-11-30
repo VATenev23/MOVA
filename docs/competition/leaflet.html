@@ -74,6 +74,9 @@
   .note { font-size: 8pt; color: var(--soft); line-height: 1.4; border-left: 1mm solid var(--amber); padding-left: 2.5mm; }
   .arch { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.4pt; line-height: 1.35; white-space: pre; background: var(--navy-2); color: var(--ice); border-radius: 2mm; padding: 3mm; }
   .qr { width: 30mm; height: 30mm; border-radius: 2mm; display: block; background: #fff; }
+  .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .qrs figure { margin: 0; display: grid; gap: 1.5mm; }
+  .qrs figcaption { font-size: 8.5pt; line-height: 1.3; }
   .tech { display: flex; flex-wrap: wrap; gap: 1.5mm; }
   .tech span { font-size: 7.5pt; font-weight: 600; padding: .8mm 2mm; border-radius: 5mm; background: rgba(238,244,255,.12); }
   .foot { margin-top: auto; font-size: 7.5pt; }
@@ -109,8 +112,10 @@
   <div class="panel dark">
     <p class="kicker">Опитайте</p>
     <h2>Отворете MOVA</h2>
-    <img class="qr" src="assets/qr.svg" alt="QR код към mova-app.tech">
-    <p>Онлайн: <b>mova-app.tech</b></p>
+    <div class="qrs">
+      <figure><img class="qr" src="assets/qr.svg" alt="QR код към mova-app.tech"><figcaption><b>Сайтът</b><br>mova-app.tech</figcaption></figure>
+      <figure><img class="qr" src="assets/qr-docs.svg" alt="QR код към документацията"><figcaption><b>Документацията</b><br>Word, онлайн</figcaption></figure>
+    </div>
     <p class="muted">Тестов акаунт получавате от отбора. Без вход се отваря само споделен резултат.</p>
     <h3>Технологии</h3>
     <div class="tech">
