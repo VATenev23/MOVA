@@ -14,6 +14,7 @@ from pathlib import Path
 import sumolib
 
 from . import interventions as iv
+from . import transit as tr
 from .access import check_access
 from . import emissions as em
 from .accounting import (
@@ -48,6 +49,8 @@ class NetworkSource:
     nodes: Path | None = None
     edges: Path | None = None
     net: Path | None = None
+    # Bus lines (decision 0005). None means buses are switched off: nothing changes.
+    transit: Path | None = None
 
     def __post_init__(self):
         if (self.net is None) == (self.nodes is None or self.edges is None):
@@ -62,7 +65,7 @@ class NetworkSource:
         )
 
     def files(self) -> list[Path]:
-        return [p for p in (self.nodes, self.edges, self.net, self.trips) if p is not None]
+        return [p for p in (self.nodes, self.edges, self.net, self.trips, self.transit) if p is not None]
 
     def netconvert_inputs(self) -> list[str]:
         """netconvert options that read this network, with bare file names."""
@@ -107,6 +110,7 @@ class ScenarioResult:
     patch: iv.Patch | None = None  # what the interventions changed, if there are any
     emissions: dict | None = None  # SUMO's CO2/fuel estimate (emissions.totals)
     time_profile: list[dict] = field(default_factory=list)  # trips by desired departure, 10-minute steps
+    transit: dict | None = None  # the contract's bus block; None when buses are off
 
     @property
     def quality_passed(self) -> bool:
@@ -130,6 +134,7 @@ class ScenarioResult:
             "time_profile": self.time_profile,
             "files": self.files,
             "wall_time_s": self.wall_time_s,
+            **({"transit": self.transit} if self.transit is not None else {}),
         }
 
 
@@ -188,18 +193,36 @@ def run_scenario(
 
     # --ignore-errors keeps going when a trip has no route; those trips are
     # absent from the output and are counted as unroutable, not dropped.
+    route_files, router_extra, buses = trips, [], None
+    if source.transit is not None:
+        # Same buses at the same times in every scenario; stops the network can't reach are left out and reported.
+        transit = tr.load(source.transit)
+        scenario_net = _read_net(out_dir / net)
+        # Stops and line ends are found once on the unchanged network, so a closure
+        # can't silently move them to another street (decision 0005).
+        base_net = _read_net(out_dir / _base_net(sumo, source, out_dir))
+        resolved = tr.resolve(base_net, transit)
+        base_plans = {line.id: tr.plan_line(base_net, line, resolved) for line in transit.lines}
+        plans, buses, bus_expected = tr.write_inputs(scenario_net, transit, resolved, settings.end, out_dir)
+        route_files = f"{trips},{tr.TRIPS_FILE}"
+        router_extra = ["--additional-files", tr.STOPS_FILE]
+        additional.append(tr.STOPS_FILE)
     log.append(("duarouter", sumo.run("duarouter", [
         "--net-file", net,
-        "--route-files", trips,
+        "--route-files", route_files,
+        *router_extra,
         "--output-file", routes,
         "--ignore-errors",
         "--seed", str(settings.seed),
     ], cwd=out_dir)))
 
     # Per-street numbers for the whole run (vehicles, travel time, time loss) and SUMO's CO2 per street.
+    # With buses on, the street numbers stay cars only, like every other car number.
+    cars_only = tr.CAR_VTYPE if buses is not None else None
+    only = f' vTypes="{cars_only}"' if cars_only else ""
     (out_dir / "edgedata.add.xml").write_text(
-        f'<additional><edgeData id="whole_run" file="{EDGEDATA}" excludeEmpty="true"/>'
-        f'{em.edgedata_definition()}</additional>\n',
+        f'<additional><edgeData id="whole_run" file="{EDGEDATA}" excludeEmpty="true"{only}/>'
+        f'{em.edgedata_definition(cars_only)}</additional>\n',
         encoding="utf-8",
     )
     log.append(("sumo", sumo.run("sumo", [
@@ -224,12 +247,16 @@ def run_scenario(
         iv.check_lights(patch, out_dir)
 
     expected = read_expected_trips(source.trips)
-    outcomes, unexpected = classify(
-        expected,
-        read_routed_ids(out_dir / routes),
-        read_tripinfo(out_dir / tripinfo),
-        settings.end,
-    )
+    routed_ids = read_routed_ids(out_dir / routes)
+    records = read_tripinfo(out_dir / tripinfo)
+    transit_block = None
+    if buses is not None:
+        # Buses are accounted for separately, so the car numbers stay cars only.
+        bus_ids = {b.id for b in buses}
+        transit_block = tr.results(transit, plans, base_plans, bus_expected, routed_ids, records,
+                                   settings.end, scenario_net)
+        records = [r for r in records if r.id not in bus_ids]
+    outcomes, unexpected = classify(expected, routed_ids, records, settings.end)
     _write_outcomes_csv(out_dir / "trips.csv", outcomes)
     metrics = summarize(outcomes)
     teleports = read_teleports(out_dir / statistics)
@@ -240,16 +267,28 @@ def run_scenario(
         metrics=metrics,
         teleports=teleports,
         unexpected_ids=unexpected,
-        quality_reasons=quality_reasons(everyone, teleports, unexpected),
+        quality_reasons=quality_reasons(everyone, teleports, unexpected) + tr.quality_reasons(transit_block),
         files={name: sha256(out_dir / name)
-               for name in (net, routes, tripinfo, statistics, EDGEDATA, em.EMISSIONS_EDGEDATA)},
+               for name in (net, routes, tripinfo, statistics, EDGEDATA, em.EMISSIONS_EDGEDATA,
+                            *((tr.STOPS_FILE, tr.TRIPS_FILE) if buses is not None else ()))},
         wall_time_s=round(time.perf_counter() - started, 2),
         patch=patch,
-        emissions=em.totals(out_dir / tripinfo, everyone.arrived == everyone.expected, teleports),
+        emissions=em.totals(out_dir / tripinfo, everyone.arrived == everyone.expected, teleports,
+                            exclude=frozenset(b.id for b in buses or ())),
         time_profile=time_profile(expected, outcomes),
+        transit=transit_block,
     )
     write_json(out_dir / "result.json", result.to_dict())
     return result
+
+
+def _base_net(sumo: Sumo, source: NetworkSource, out_dir: Path) -> str:
+    """The network without the scenario's changes: the reference for a bus line's detour."""
+    if source.net is not None:
+        return source.net.name
+    name = "transit-base.net.xml"
+    sumo.run("netconvert", [*source.netconvert_inputs(), "--output-file", name], cwd=out_dir)
+    return name
 
 
 def _write_outcomes_csv(path: Path, outcomes) -> None:
