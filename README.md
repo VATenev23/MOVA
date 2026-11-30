@@ -15,7 +15,7 @@
   </p>
 
   <p>
-    <a href="https://codingburgas-my.sharepoint.com/:w:/r/personal/ihnoneva24_codingburgas_bg/_layouts/15/Doc.aspx?sourcedoc=%7B1A68BADA-7AC3-4BA3-8EA2-617B19C84241%7D&file=MOVA-documentation.docx&action=default&mobileredirect=true"><img alt="Документация на проекта" src="https://img.shields.io/badge/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F-Word-17233a?style=for-the-badge&logo=microsoftword&logoColor=white"></a>
+    <a href="https://codingburgas-my.sharepoint.com/:w:/r/personal/ihnoneva24_codingburgas_bg/_layouts/15/Doc.aspx?sourcedoc=%7B1A68BADA-7AC3-4BA3-8EA2-617B19C84241%7D&file=MOVA-documentation.docx&action=default&mobileredirect=true"><img alt="Документация на проекта" src="https://img.shields.io/badge/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F-Word-17233a?style=for-the-badge"></a>
     <a href="https://mova-app.tech"><img alt="Сайтът онлайн" src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-mova--app.tech-d9620b?style=for-the-badge"></a>
   </p>
 </div>
