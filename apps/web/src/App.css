@@ -215,6 +215,16 @@
   box-shadow: inset 0 -2px 0 var(--accent), var(--glow);
 }
 
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tab:disabled:hover {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
 .tab-key {
   color: var(--accent);
   font-weight: 800;
