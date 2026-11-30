@@ -118,6 +118,36 @@ The UI computes the changes. A change is `null` when either side is `null`.
 
 SUMO's coordinates are metric, so they need the network projection (`net.convertXY2LonLat` in `sumolib`) before they go in here. For Gate 1 (Sun Nov 8), the Meden Rudnik comparison needs this part.
 
+### Buses (addition to v1)
+
+Proposed on 30 Nov ([decision 0005](../../docs/decisions/0005-public-transport.md), [plan](../../docs/plans/buses.md) §3). Buses are a switch that is off by default. A run without buses has **no `transit` key at all**, never `null` and never empty. So every existing v1 file stays valid, and `schema_version` stays 1.
+
+- **`scenarios[i].transit`** has:
+  - `source`: timetable or GTFS, with its label, the attribution the UI must show, and two **assumptions** the UI must also show: `clock_at_model_zero` (e.g. 07:30) and `dwell_s` (time at a stop).
+  - `lines`: one per line **and direction** (`id` such as `9:centre`). Each has bus counts, mean and P90 time through the study area (`null` when no bus arrived), the stops with `served`, `missed_stops`, `detour_m`, and the route's `geometry`.
+  - `stops_geojson`: every stop as a `Point`, with the lines that stop there.
+- **`comparisons[i].transit`** is variant minus base per line, present only when both scenarios have buses. A time change is `null` when either side is `null`.
+- **New quality codes:** `bus_missed_stop` and `bus_incomplete`. A scenario where a bus skips a stop or doesn't arrive fails the quality check, so it is never recommended. The UI needs Bulgarian labels for them.
+
+**Rules the schema can't check** (`transit_problems` in `simulation/contract.py`):
+- for every line, `arrived + running + not_departed + unroutable + missing == expected` (the same categories as for cars);
+- `missed_stops` equals the number of stops with `served: false`;
+- every scenario has the same lines with the same `expected`, because the same buses run in A, B and C;
+- line ids don't repeat within a scenario;
+- every stop in `lines[].stops` is in `stops_geojson`, and `stops_geojson` names only existing lines;
+- `transit` is in every scenario or in none, and a comparison has `transit` exactly when both of its scenarios do, with one entry per line.
+
+**Follow-ups this addition needs:**
+- **Web (Iveta, first step):** add `bus_missed_stop` and `bus_incomplete` to `QualityCode` and `QUALITY_LABELS` in `apps/web/src/comparison.ts`. Until then, showing the example's B crashes, because `QUALITY_LABELS[code]` is undefined.
+- **API (Valeri, worker and API wiring PR, plan §4.4):** `rule_problems` in `apps/api/src/mova_api/comparison.py` copies these rules, so the same `transit_problems` checks must be added there before any worker returns `transit`.
+
+**[`examples/comparison.transit.example.json`](examples/comparison.transit.example.json) is made up, for building the UI.**
+- The A and B car results are the real Меден рудник fixture (`data/regions/meden-rudnik/fixtures/comparison.v1.json`).
+- The bus routes follow the real network along the streets of lines 9 and Б12 (Коджакафалията → Петрова нива → Константин Петканов → Дъга, and back).
+- **Every bus number, stop name and stop position is invented**, chosen so the UI meets every state: a slower line, a detour, a missed stop, and a bus still running at the end.
+- [`make_transit_example.py`](examples/make_transit_example.py) rebuilds it.
+- Its `data_level` is `synthetic_fixture`, and its source label starts with „ПРИМЕР“. Never show it as a result.
+
 ### Open questions for Valeri
 
 1. **Source of the street numbers.** Are `vehicles` and `mean_travel_time_s` from SUMO `edgeData` the right ones for the colours, or do you prefer `meanSpeed` / `timeLoss`?

@@ -57,3 +57,80 @@ def test_passed_with_reasons_is_caught(example):
     broken = copy.deepcopy(example)
     broken["scenarios"][1]["quality"]["passed"] = True
     assert any("quality.passed" in p for p in rule_problems(broken))
+
+
+# Buses (decision 0005): an optional block, so every older file stays valid.
+
+@pytest.fixture
+def with_buses():
+    return load(ROOT / "packages/contracts/examples/comparison.transit.example.json")
+
+
+def test_the_bus_example_is_labelled_as_made_up(with_buses):
+    assert with_buses["data_level"] == "synthetic_fixture"
+    assert all("ПРИМЕР" in s["transit"]["source"]["label"] for s in with_buses["scenarios"])
+
+
+def test_bus_counts_that_dont_add_up_are_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    broken["scenarios"][0]["transit"]["lines"][0]["buses"]["arrived"] -= 1
+    assert any("buses counted" in p for p in rule_problems(broken))
+
+
+def test_a_missed_stop_count_that_doesnt_match_the_stops_is_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    broken["scenarios"][1]["transit"]["lines"][3]["missed_stops"] = 0
+    assert any("missed_stops" in p for p in rule_problems(broken))
+
+
+def test_different_buses_in_a_and_b_are_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    buses = broken["scenarios"][1]["transit"]["lines"][0]["buses"]
+    buses["expected"] += 1
+    buses["missing"] += 1  # keep its own counts consistent
+    assert any("different buses" in p for p in rule_problems(broken))
+
+
+def test_buses_in_only_one_scenario_are_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    del broken["scenarios"][1]["transit"]
+    problems = rule_problems(broken)
+    assert any("every scenario or in none" in p for p in problems)
+    assert any("exactly when both scenarios have buses" in p for p in problems)
+
+
+def test_a_bus_change_without_buses_is_caught(example):
+    broken = copy.deepcopy(example)
+    broken["comparisons"][0]["transit"] = {}
+    assert any("exactly when both scenarios have buses" in p for p in rule_problems(broken))
+
+
+def test_a_line_with_no_arrivals_uses_null_times(with_buses):
+    # No arrivals: null, never 0 (AGENTS.md).
+    doc = copy.deepcopy(with_buses)
+    line = doc["scenarios"][1]["transit"]["lines"][0]
+    line["buses"].update(arrived=0, running=4)
+    line["mean_time_s"] = line["p90_time_s"] = None
+    doc["comparisons"][0]["transit"][line["id"]].update(
+        mean_time_change_s=None, p90_time_change_s=None, same_buses_completed=False)
+    validate(doc)
+    assert rule_problems(doc) == []
+
+
+def test_a_bus_change_missing_a_line_is_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    broken["comparisons"][0]["transit"].pop("9:centre")
+    assert any("one entry per bus line" in p for p in rule_problems(broken))
+
+
+def test_repeated_line_ids_are_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    lines = broken["scenarios"][1]["transit"]["lines"]
+    lines.append(copy.deepcopy(lines[0]))
+    assert any("line ids repeat" in p for p in rule_problems(broken))
+
+
+def test_a_stop_missing_from_the_map_is_caught(with_buses):
+    broken = copy.deepcopy(with_buses)
+    broken["scenarios"][0]["transit"]["stops_geojson"]["features"].pop(0)
+    assert any("missing from stops_geojson" in p for p in rule_problems(broken))
