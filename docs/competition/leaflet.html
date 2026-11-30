@@ -73,10 +73,18 @@
   .bad { color: var(--amber); }
   .note { font-size: 8pt; color: var(--soft); line-height: 1.4; border-left: 1mm solid var(--amber); padding-left: 2.5mm; }
   .arch { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.4pt; line-height: 1.35; white-space: pre; background: var(--navy-2); color: var(--ice); border-radius: 2mm; padding: 3mm; }
-  .qr { width: 30mm; height: 30mm; border: 0.5mm dashed #a9b8d3; border-radius: 2mm; display: grid; place-items: center; font-size: 7.5pt; text-align: center; color: #a9b8d3; }
+  .qr { width: 30mm; height: 30mm; border-radius: 2mm; display: block; background: #fff; }
+  .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .qrs figure { margin: 0; display: grid; gap: 1.5mm; }
+  .qrs figcaption { font-size: 8.5pt; line-height: 1.3; }
   .tech { display: flex; flex-wrap: wrap; gap: 1.5mm; }
   .tech span { font-size: 7.5pt; font-weight: 600; padding: .8mm 2mm; border-radius: 5mm; background: rgba(238,244,255,.12); }
   .foot { margin-top: auto; font-size: 7.5pt; }
+  ol.steps { padding-left: 5mm; }
+  ol.steps li { font-size: 9pt; }
+  .next { background: #f2f6fc; border-radius: 2mm; padding: 3mm; display: grid; gap: 1.5mm; }
+  .next ul { gap: 1mm; }
+  .next li { font-size: 8.5pt; }
 </style>
 </head>
 <body>
@@ -96,7 +104,7 @@
       <li>Задача не може да се вземе два пъти.</li>
       <li>Ако работник спре, задачата минава към друг след 45 сек. Резултатът се приема <b>точно веднъж</b>.</li>
       <li>Еднакви входни файлове (SHA-256), seed и версия на SUMO, иначе няма сравнение.</li>
-      <li>Търсенето на варианти дели 45 симулации между работниците.</li>
+      <li>„Намери варианти“ дели десетките симулации между работниците: 2 компютъра го правят 1,89 пъти по-бързо.</li>
     </ul>
     <p class="note">Честност: всяко очаквано пътуване се отчита. Ако броят не се събира, не показваме числа.</p>
   </div>
@@ -104,8 +112,10 @@
   <div class="panel dark">
     <p class="kicker">Опитайте</p>
     <h2>Отворете MOVA</h2>
-    <div class="qr">QR към<br>онлайн версията</div>
-    <p>https://…</p>
+    <div class="qrs">
+      <figure><img class="qr" src="assets/qr.svg" alt="QR код към mova-app.tech"><figcaption><b>Сайтът</b><br>mova-app.tech</figcaption></figure>
+      <figure><img class="qr" src="assets/qr-docs.svg" alt="QR код към документацията"><figcaption><b>Документацията</b><br>Word, онлайн</figcaption></figure>
+    </div>
     <p class="muted">Тестов акаунт получавате от отбора. Без вход се отваря само споделен резултат.</p>
     <h3>Технологии</h3>
     <div class="tech">
@@ -113,8 +123,8 @@
       <span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>MapLibre</span><span>Docker</span><span>Caddy</span>
     </div>
     <div class="foot muted">
-      Отбор: … · … (Валери) · … (Ивета)<br>
-      Ръководител: …<br>
+      Отбор MOVA: Валери Тенев, Ивета Нонева<br>
+      Ръководител: Росица Бъндева<br>
       Код (GNU GPL v3): github.com/VATenev23/MOVA<br>
       Данни за картата © OpenStreetMap, ODbL
     </div>
@@ -126,11 +136,11 @@
       <h1>MOVA</h1>
     </div>
     <div>
-      <p class="claim">Затваряте улица?<br><em>Вижте кой губи и кой печели,</em> преди да е станало.</p>
+      <p class="claim">Ще затваряте улица?<br><em>Вижте кой губи и кой печели,</em> преди да е станало.</p>
     </div>
     <div class="barrier" aria-hidden="true"></div>
     <p class="event muted">
-      Симулация на трафика върху истинската карта на квартала.<br>
+      Симулация на трафика при затваряне на улица, върху истинската карта на града.<br>
       Национален есенен турнир по ИТ „Джон Атанасов“ 2026<br>
       Разпределени приложения
     </p>
@@ -141,17 +151,22 @@
 <section class="sheet">
   <div class="panel">
     <p class="kicker">Задачата</p>
-    <h2>Една затворена улица</h2>
-    <p>Когато улица се затвори за ремонт, пешеходна зона или училище, колите търсят друг път. Едни губят минути, други не усещат нищо, а съседна улица внезапно става натоварена.</p>
-    <p>Обикновено това се разбира <b>след</b> затварянето.</p>
-    <h3>Нашият казус</h3>
-    <p>ж.к. Меден рудник, Бургас: ул. Петрова нива, 346 м, двулентова, еднопосочна към центъра. Сутрешен пик, 901 пътувания с кола.</p>
+    <h2>Всяка затворена улица</h2>
+    <p>Ремонт, пешеходна зона, улица пред училище: когато една улица се затвори, колите търсят друг път. Едни губят минути, други не усещат нищо, а съседна улица внезапно става натоварена. Обикновено това се разбира <b>след</b> затварянето.</p>
+    <h3>Какво прави MOVA</h3>
+    <ol class="steps">
+      <li>Взема <b>истинската карта</b> от OpenStreetMap и я превръща в мрежа за SUMO.</li>
+      <li>Затваря улицата и добавя малки мерки от проверен каталог.</li>
+      <li>Пуска едни и същи пътувания <b>преди и след</b>, на няколко компютъра.</li>
+      <li>Показва кой губи и кой печели, CO₂ и сутринта по 10 минути.</li>
+    </ol>
+    <h3>Първи пример: ул. Петрова нива</h3>
     <div class="stat">
-      <div><b>+18,6 сек</b><span>средно губи едно пътуване при затварянето</span></div>
-      <div><b>+414</b><span>коли повече по най-натоварената обходна улица</span></div>
+      <div><b>+18,6 сек</b><span>средно губи едно пътуване</span></div>
+      <div><b>+414</b><span>коли по най-натоварения обход</span></div>
       <div><b>901/901</b><span>пътувания пристигат</span></div>
     </div>
-    <p class="note">Работен модел: картата е истинска, трафикът е допуснат, не е измерен. Резултатите са сценарии за обсъждане.</p>
+    <p class="note">ж.к. Меден рудник, Бургас. Работен модел: картата е истинска, трафикът е допуснат, не е измерен.</p>
   </div>
 
   <div class="panel">
@@ -172,18 +187,21 @@
     <h2>Кое помага наистина?</h2>
     <p>MOVA пробва <b>9 мерки и двойки</b> от каталога при <b>три нива на трафика</b> (0,8 / 1,0 / 1,2). Най-добрите повтаря с нови seed-ове.</p>
     <div class="card">
-      <h3>Петрова нива: средно време спрямо само затварянето</h3>
+      <h3>Пример, Петрова нива: спрямо само затварянето</h3>
       <div class="row"><span>C2 · предимство по обхода</span><b class="bad">+6,0 сек</b></div>
       <div class="row"><span>C1a · временен светофар</span><b class="bad">+10,9 сек</b></div>
       <div class="row"><span>C4 · забрана за ляв завой</span><b class="bad">+19,5 сек</b></div>
       <div class="row"><span>Другите 6</span><b>телепортирания: отпадат</b></div>
     </div>
-    <p><b>Честен извод:</b> в този модел нито една мярка не помага повече от самото затваряне. MOVA го казва, вместо да измисли победител.</p>
-    <ul>
-      <li>Мярка, която откъсва част от квартала или води до телепортирания в SUMO, <b>никога</b> не се препоръчва.</li>
-      <li>При трафик 1,2 дори само затварянето не минава проверката. Там моделът е извън обхвата си и не съди никого.</li>
-      <li>Резултатът се споделя с линк само за четене.</li>
-    </ul>
+    <p><b>Честен извод:</b> тук нито една мярка не помага повече от самото затваряне. MOVA го казва, вместо да измисли победител. Мярка, която откъсва част от квартала или създава телепортирания в SUMO, <b>никога</b> не се препоръчва.</p>
+    <div class="next">
+      <h3>Следва</h3>
+      <ul>
+        <li>Избор на <b>всяка улица</b> от картата, не само подготвения казус.</li>
+        <li>Автобусните линии (9, 91, 92, Б12) и спирките им.</li>
+        <li>Преброяване на място, за да сверим модела.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
