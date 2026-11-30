@@ -33,8 +33,8 @@ step() { printf '\n== %s\n' "$1"; }
 
 step "1/6 Packages"
 if ! command -v docker >/dev/null || ! sudo docker compose version >/dev/null 2>&1; then
-  sudo apt-get update -q
-  sudo apt-get install -y -q docker.io docker-compose-v2 python3-venv python3-pip rsync curl openssl
+  sudo apt-get -o DPkg::Lock::Timeout=900 update -q
+  sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q docker.io docker-compose-v2 python3-venv python3-pip rsync curl openssl
   sudo systemctl enable --now docker
 fi
 sudo usermod -aG docker "$USER"  # for later logins; this script uses sudo

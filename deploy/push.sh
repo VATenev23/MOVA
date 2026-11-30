@@ -30,7 +30,7 @@ if [ -z "$domain" ] && [[ "$host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 
 echo "Making sure the server has rsync ..."
-"${ssh_cmd[@]}" "$server" 'command -v rsync >/dev/null || (sudo apt-get update -q && sudo apt-get install -y -q rsync)'
+"${ssh_cmd[@]}" "$server" 'command -v rsync >/dev/null || (sudo apt-get -o DPkg::Lock::Timeout=900 update -q && sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q rsync)'
 
 list="$(mktemp)"
 trap 'rm -f "$list"' EXIT
