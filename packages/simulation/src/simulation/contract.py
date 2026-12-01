@@ -189,6 +189,49 @@ def rule_problems(document: dict) -> list[str]:
         expected.add(scenario["groups"][ALL_GROUPS]["expected"])
     if len(expected) > 1:
         problems.append(f"scenarios have different trip demand: {sorted(expected)} expected trips")
+    return problems + transit_problems(document)
+
+
+def transit_problems(document: dict) -> list[str]:
+    """Bus rules (decision 0005): counts add up, the same buses in every scenario, buses in all or none."""
+    problems = []
+    with_buses = [s for s in document["scenarios"] if "transit" in s]
+    if with_buses and len(with_buses) != len(document["scenarios"]):
+        keys = [s["key"] for s in with_buses]
+        problems.append(f"transit only in {', '.join(keys)}: it must be in every scenario or in none")
+    demand = {}
+    for scenario in with_buses:
+        key = scenario["key"]
+        ids = [line["id"] for line in scenario["transit"]["lines"]]
+        if len(ids) != len(set(ids)):
+            problems.append(f"{key}: bus line ids repeat: {sorted(i for i in set(ids) if ids.count(i) > 1)}")
+        line_ids = set(ids)
+        stop_ids = {stop["id"] for line in scenario["transit"]["lines"] for stop in line["stops"]}
+        mapped = {f["properties"]["id"]: f["properties"]["lines"] for f in scenario["transit"]["stops_geojson"]["features"]}
+        if stop_ids - set(mapped):
+            problems.append(f"{key}: stops missing from stops_geojson: {sorted(stop_ids - set(mapped))}")
+        unknown = sorted({lid for lines in mapped.values() for lid in lines} - line_ids)
+        if unknown:
+            problems.append(f"{key}: stops_geojson names lines that don't exist: {unknown}")
+        for line in scenario["transit"]["lines"]:
+            b = line["buses"]
+            counted = b["arrived"] + b["running"] + b["not_departed"] + b["unroutable"] + b["missing"]
+            if counted != b["expected"]:
+                problems.append(f"{key}/bus {line['id']}: {counted} buses counted, {b['expected']} expected")
+            missed = sum(1 for stop in line["stops"] if not stop["served"])
+            if missed != line["missed_stops"]:
+                problems.append(f"{key}/bus {line['id']}: missed_stops is {line['missed_stops']}, {missed} stops not served")
+        demand[key] = {line["id"]: line["buses"]["expected"] for line in scenario["transit"]["lines"]}
+    if len({tuple(sorted(d.items())) for d in demand.values()}) > 1:
+        problems.append(f"scenarios have different buses: {demand}")
+    keys = {s["key"] for s in with_buses}
+    for comparison in document["comparisons"]:
+        name = f"comparison {comparison['variant']} vs {comparison['base']}"
+        both = comparison["base"] in keys and comparison["variant"] in keys
+        if both != ("transit" in comparison):
+            problems.append(f"{name}: transit must be there exactly when both scenarios have buses")
+        elif both and set(comparison["transit"]) != set(demand[comparison["base"]]) | set(demand[comparison["variant"]]):
+            problems.append(f"{name}: transit must have exactly one entry per bus line")
     return problems
 
 
