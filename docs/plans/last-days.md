@@ -1,6 +1,6 @@
 # Last days before the tournament: what's left
 
-**For:** Iveta first, then Valeri's list so you know what he's doing · **Written:** Tue 1 Dec 2026 · **Tournament:** Fri 4 Dec · **Bus cut-off:** Thu 3 Dec, 18:00
+**For:** Iveta, who from 1 Dec also takes over Valeri's tasks (see the end) · **Written:** Tue 1 Dec 2026 · **Tournament:** Fri 4 Dec · **Bus cut-off:** Thu 3 Dec, 18:00
 
 ## Where we are
 
@@ -122,14 +122,36 @@ Both laptops run a worker against mova-app.tech. Start „Намери вари�
 
 ---
 
-## Valeri (so Iveta knows)
+## Valeri's tasks: Iveta takes them over (decided 1 Dec)
 
-| When | What |
-|---|---|
-| Tue | The bus paragraph of documentation §3 (the model, its assumptions, the C4 result). Close #38. |
-| Tue–Wed | `python deploy/demo-prep.py --api https://mova-app.tech` on the live site (he types the planner password himself). Optional: rerun C4 with buses at more seeds, so the demo can say "in N of M runs". |
-| When the GTFS arrives | `python -m simulation.transit_gtfs …` (decision 0005, `data/regions/meden-rudnik/README.md`). Check the stops and times against the official pages, open a PR for you to review, then deploy. If it hasn't arrived by **Thu 12:00**, we keep the timetable data, which is labelled as such. |
-| Thu | The two-laptop test, the video, the rehearsals and the 18:00 decision, with you. |
+From 1 Dec Iveta carries on with **both** lists from her own Claude Code. Valeri still reviews her PRs, because AGENTS.md says the other person reviews every PR. He also stays reachable for the steps below that need his laptop once.
+
+**Done already:** the bus paragraph of documentation §3 is in #123. Review and merge it together with your sections.
+
+### First: access you need (once, ~10 min, with Valeri)
+
+| What | Why | How |
+|---|---|---|
+| **SSH to the server** | `deploy/push.sh`, accounts, logs | Make your own key: `ssh-keygen -t ed25519 -f ~/.ssh/mova_server`. Send Valeri **only the `.pub` file**. He adds it to the server with `ssh -i ~/.ssh/mova_server ubuntu@130.61.118.196 'cat >> ~/.ssh/authorized_keys' < iveta_mova_server.pub`. Never send or receive a private key. |
+| **Your account on mova-app.tech** | runs and demo-prep | Task 1 above, once SSH works. |
+| **The Меден рудник network** (`data/regions/meden-rudnik/generated/`, not in Git) | the bus tests on Меден рудник, `push.sh` | Build it once: `python -m simulation.region data/regions/meden-rudnik` (README, "Стартиране локално"). It downloads the pinned 5 Nov OSM snapshot, so it's identical to Valeri's. |
+
+### Then Valeri's list
+
+| When | What | How (for your Claude) |
+|---|---|---|
+| Tue–Wed | **demo-prep on the live site** | `python deploy/demo-prep.py --api https://mova-app.tech --email <your account>`. You type the password at the prompt. It prints `OK` only if the search and the C4 comparison both succeed. |
+| Optional, Wed | **C4 with buses at more seeds,** so the demo can say "in N of M runs" | Run C4 with buses at seeds 42–46 with `run_scenario` and `NetworkSource(..., transit=…)` (see `tests/integration/test_transit_sumo.py`). Report only what the runs show. If it isn't done, the demo says "one run". |
+| **When the GTFS arrives** | convert, check, deploy | 1. Put the file in `data/regions/meden-rudnik/raw/` (gitignored). 2. `python -m simulation.transit_gtfs data/regions/meden-rudnik/raw/<file>.zip data/regions/meden-rudnik --date 2026-12-04`. 3. Read the stderr report and `source.conversion_notes`. Compare the stops and a few times with the official stop lists (data README, "Bus lines"). 4. Run the tests with `REQUIRE_SUMO=1`. 5. Open a PR; Valeri reviews. 6. `bash deploy/push.sh ubuntu@130.61.118.196 ~/.ssh/mova_server mova-app.tech`. 7. Check the panel's source line says „GTFS на „Бургасбус“ …“. 8. Update the „90 сек на спирка“ clause and the numbers in documentation §3 and the demo script. If the file isn't in by **Thu 12:00**, keep the timetable data. |
+| Any time | **#38 (README with tested commands)** | #98 followed the README on a clean machine and fixed what it found. Close #38 if nothing in the README changed since, else follow it once more. |
+
+**Rules your Claude must keep (AGENTS.md, decision 0005):**
+- Buses stay a switch that is off by default.
+- Never silently drop or repair a trip, a bus or a stop.
+- null ≠ 0.
+- Numbers only from real runs.
+- Don't type passwords into the live site; you type them.
+- Don't contact БургасБус or anyone else on the team's behalf.
 
 ## If something goes wrong
 
