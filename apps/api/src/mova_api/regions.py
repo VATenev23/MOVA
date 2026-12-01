@@ -27,6 +27,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from simulation.transit import load as load_transit
 from sqlalchemy import text
 
 from . import storage
@@ -158,6 +159,15 @@ def region_config(folder: Path) -> tuple[dict, dict]:
         "streets_sha256": streets_sha256,
         "catalog": catalog,
     }
+    transit_file = folder / "transit.json"
+    if transit_file.exists():
+        # Bus lines (decision 0005). Kept out of `inputs`, so a run without buses
+        # gets exactly the inputs it always had; checked here so a bad file fails now.
+        transit = load_transit(transit_file)
+        config["transit"] = {
+            "input": {"role": "transit", "name": transit_file.name, "sha256": storage.add_input(transit_file)},
+            "lines": [{"id": line.id, "line": line.line, "direction": line.direction} for line in transit.lines],
+        }
     row = {"slug": region["id"], "name": region["name"],
            "bbox": region["study_area"]["bbox_wgs84"], "data_level": level}
     return row, config

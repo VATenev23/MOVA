@@ -45,6 +45,7 @@ from simulation.pipeline import (
 )
 from simulation.stage0 import _git_revision
 from simulation.sumo import Sumo, SumoStopped, SumoToolError
+from simulation.transit import STOPS_FILE as TRANSIT_STOPS, TRIPS_FILE as TRANSIT_TRIPS, TransitError
 from simulation.variants import scale_trips
 
 from .client import ApiClient, ApiConflict, ApiError
@@ -54,6 +55,7 @@ RESULT_SCHEMA_VERSION = 1
 ARTIFACTS = [
     "result.json", "trips.csv", "tripinfo.xml", "statistics.xml", EDGEDATA, EMISSIONS_EDGEDATA, "tools.log",
     "interventions.json", "interventions.add.xml",
+    TRANSIT_STOPS, TRANSIT_TRIPS,  # only with buses
 ]
 MAX_MESSAGE = 4000
 
@@ -92,6 +94,8 @@ def process(client: ApiClient, job: dict, sumo: Sumo, work_dir: Path, log=print)
         return _fail(client, job, "cuts_access", str(error))
     except InterventionError as error:
         return _fail(client, job, "intervention_error", str(error))
+    except TransitError as error:  # a malformed transit.json: the same input fails every time
+        return _fail(client, job, "transit_error", str(error))
     except ScenarioError as error:
         return _fail(client, job, "invalid_scenario", str(error))
     except SumoToolError as error:
@@ -140,7 +144,12 @@ def run(job: dict, inputs: dict[str, Path], out_dir: Path, sumo: Sumo) -> tuple[
         # Scaling is deterministic, so every job at one level gets identical trips.
         trips = out_dir.parent / "inputs" / f"trips_{round(level * 100):03d}.xml"
         scale_trips(inputs["trips"], trips, level, settings.get("demand_seed", 42))
-    source = NetworkSource(net=inputs["net"], trips=trips)
+    # Buses only when the job asks for them (decision 0005); otherwise exactly as before.
+    transit = inputs.get("transit") if settings.get("transit") else None
+    if settings.get("transit") and transit is None:
+        raise ScenarioError("the job asks for buses but has no transit input")
+    used = {role: path for role, path in inputs.items() if role != "transit" or transit is not None}
+    source = NetworkSource(net=inputs["net"], trips=trips, transit=transit)
     outcome = run_scenario(sumo, source, scenario, simulation, out_dir)
 
     entry = scenario_entry(outcome)
@@ -158,7 +167,7 @@ def run(job: dict, inputs: dict[str, Path], out_dir: Path, sumo: Sumo) -> tuple[
         "scenario": entry,
         "edges": read_edgedata(out_dir / EDGEDATA, out_dir / EMISSIONS_EDGEDATA),
         "intervention_table": outcome.patch.table if outcome.patch else [],
-        "input_hashes": {item.name: sha256(item) for item in [*inputs.values(), trips]},
+        "input_hashes": {item.name: sha256(item) for item in [*used.values(), trips]},  # only what the run read
         "demand_level": level,
         "engine_version": sumo.version(),
         "application_revision": _git_revision(),
