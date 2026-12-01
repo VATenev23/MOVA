@@ -31,7 +31,13 @@ A bus can't take another route, and it carries many people. "Closing this street
 - **Toward the centre:** the street list "Петрова нива → Апостол Войвода" maps in our network to **Петрова нива → Константин Петканов → Дъга → Апостол Войвода**. The closed section (way 332219043) is **not** on it. That matches the team's view that no line uses the closed road.
 - **But the start of the detour is shared.** In B, Константин Петканов goes from 0 to **407 cars**: the bus turns right onto Дъга there, and the detouring cars turn left.
 - **Car travel times along the bus path barely change**: 39.8 s in A, 39.2 s in B. So for *this* closure the bus effect is probably small. Real buses also stop and are slower, which only a real bus simulation can show.
-- **C4 doesn't block the buses.** It bans Константин Петканов → Дъга, which isn't the turn the buses make.
+- ~~C4 doesn't block the buses.~~ **Corrected 1 Dec by the bus simulation:** the buses toward the centre do use the Константин Петканов → Дъга turn on our network, so C4 sends them round.
+  - Run: C4 with buses, one seed (#119, #120).
+  - Toward the centre, both lines detour **240 m** compared with A: line 9 is **+60 s** slower than in B, and Б12 is **+47 s**.
+  - Toward Меден рудник, the buses don't use that turn: line 9 is −25 s and Б12 is +2 s.
+  - All 18 buses arrive and no stop is missed.
+  - C4 still fails the quality check, because of car teleports.
+  - These are one run with 4–5 buses per line, so the size of the change is noisy. The detour itself is not: it comes from the network.
 - **Where it would matter:** a closure of Апостол Войвода or Дъга, or a light on that path. Buses become most valuable **together with choosing another street to close**, which is also post-tournament work.
 
 ## Contact log
