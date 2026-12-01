@@ -7,6 +7,7 @@ import {
   fetchExperiment,
   FINISHED,
   JOB_STATUS_LABELS,
+  listRegions,
   startRun,
   type Catalog,
   type Experiment,
@@ -26,6 +27,20 @@ export default function RunPanel({ region, onSucceeded }: Props) {
   const [run, setRun] = useState<Experiment | null>(null)
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
+  const [hasTransit, setHasTransit] = useState(false)
+  const [withBuses, setWithBuses] = useState(false)
+
+  // The bus switch shows only for a region with bus lines. If the API can't
+  // say, it stays hidden and runs are exactly as without buses.
+  useEffect(() => {
+    let cancelled = false
+    listRegions()
+      .then((regions) => !cancelled && setHasTransit(regions.some((r) => r.slug === region && r.has_transit === true)))
+      .catch(() => !cancelled && setHasTransit(false))
+    return () => {
+      cancelled = true
+    }
+  }, [region])
 
   useEffect(() => {
     let cancelled = false
@@ -68,7 +83,7 @@ export default function RunPanel({ region, onSucceeded }: Props) {
     setError('')
     setStarting(true)
     try {
-      setRun(await startRun(region, choices[choice].codes))
+      setRun(await startRun(region, choices[choice].codes, hasTransit && withBuses))
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -97,6 +112,22 @@ export default function RunPanel({ region, onSucceeded }: Props) {
       {picked?.understated && (
         <p className="run-note">
           Маршрутите се избират преди пускането, затова ефектът от светофар или предимство може да е подценен.
+        </p>
+      )}
+      {hasTransit && (
+        <label className="run-check">
+          <input
+            type="checkbox"
+            checked={withBuses}
+            onChange={(e) => setWithBuses(e.target.checked)}
+            disabled={running || starting}
+          />
+          С автобуси (линии 9 и Б12)
+        </label>
+      )}
+      {hasTransit && withBuses && (
+        <p className="run-note">
+          Автобусите заемат място по улиците, затова пускане с автобуси се сравнява само с пускане с автобуси.
         </p>
       )}
       <button
