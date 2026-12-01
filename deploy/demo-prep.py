@@ -10,6 +10,7 @@ site does, as the test planner:
 
     python deploy/demo-prep.py                                  # http://127.0.0.1:8000
     python deploy/demo-prep.py --api https://<IP>.sslip.io
+    python deploy/demo-prep.py --with-buses                     # the C4 run with lines 9 and Б12
 
 Workers must be running: the script only queues and waits, like the site.
 The password is asked for (or MOVA_DEMO_PASSWORD), never taken as an argument.
@@ -89,10 +90,13 @@ def report(experiment: dict) -> bool:
     return experiment["status"] == "succeeded"
 
 
-def run(api: Api, region: str, interventions: list[str], kind: str, timeout_s: float) -> bool:
+def run(api: Api, region: str, interventions: list[str], kind: str, timeout_s: float, with_buses: bool = False) -> bool:
     scenario = api.call("POST", "/api/scenarios", {"region": region, "interventions": interventions})
-    experiment = api.call("POST", "/api/experiments", {"scenario_id": scenario["id"], "kind": kind})
-    print(f"{scenario['name']} ({kind}): experiment {experiment['id']}", flush=True)
+    body = {"scenario_id": scenario["id"], "kind": kind}
+    if with_buses:  # without the flag the request is the same as before buses (decision 0005)
+        body["with_buses"] = True
+    experiment = api.call("POST", "/api/experiments", body)
+    print(f"{scenario['name']} ({kind}{', с автобуси' if with_buses else ''}): experiment {experiment['id']}", flush=True)
     return report(wait(api, experiment, timeout_s))
 
 
@@ -104,6 +108,7 @@ def main() -> int:
     parser.add_argument("--intervention", default="C4", help="the measure for the last comparison")
     parser.add_argument("--timeout-min", type=float, default=60, help="per experiment")
     parser.add_argument("--skip-search", action="store_true", help="only the comparison")
+    parser.add_argument("--with-buses", action="store_true", help="run the comparison with lines 9 and Б12 (the search stays without)")
     args = parser.parse_args()
 
     api = Api(args.api)
@@ -113,14 +118,17 @@ def main() -> int:
     login = api.call("POST", "/api/auth/login", {"email": args.email, "password": password})
     api.csrf = login["csrf_token"]
     print(f"logged in as {login['user']['email']} ({login['user']['role']})")
-    if args.region not in {r["slug"] for r in api.call("GET", "/api/regions")}:
+    regions = {r["slug"]: r for r in api.call("GET", "/api/regions")}
+    if args.region not in regions:
         raise SystemExit(f"region {args.region} isn't registered: python -m mova_api.regions add ...")
+    if args.with_buses and not regions[args.region].get("has_transit"):
+        raise SystemExit(f"region {args.region} has no bus data (transit.json): run without --with-buses")
 
     timeout_s = args.timeout_min * 60
     ok = True
     if not args.skip_search:
         ok &= run(api, args.region, [], "find_variants", timeout_s)
-    ok &= run(api, args.region, [args.intervention], "compare", timeout_s)
+    ok &= run(api, args.region, [args.intervention], "compare", timeout_s, args.with_buses)
     print("demo state ready" if ok else "NOT ready: see the runs above")
     return 0 if ok else 1
 
