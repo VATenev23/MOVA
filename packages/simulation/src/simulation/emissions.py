@@ -17,19 +17,28 @@ PETROL_KG_PER_L = 0.745
 SUMO_OPTIONS = ["--device.emissions.probability", "1"]
 
 
-def edgedata_definition() -> str:
-    """The <edgeData> line that makes SUMO write CO2 per edge for the whole run."""
-    return f'<edgeData id="emissions" type="emissions" file="{EMISSIONS_EDGEDATA}" excludeEmpty="true"/>'
+def edgedata_definition(vtypes: str | None = None) -> str:
+    """The <edgeData> line that makes SUMO write CO2 per edge for the whole run.
+
+    `vtypes` limits it to those vehicle types (cars only when buses are switched on).
+    """
+    only = f' vTypes="{vtypes}"' if vtypes else ""
+    return f'<edgeData id="emissions" type="emissions" file="{EMISSIONS_EDGEDATA}" excludeEmpty="true"{only}/>'
 
 
-def totals(tripinfo_file: Path, all_arrived: bool, teleports: int) -> dict:
+def totals(tripinfo_file: Path, all_arrived: bool, teleports: int, exclude: frozenset[str] = frozenset()) -> dict:
     """CO2, fuel and distance of every vehicle in the tripinfo, unfinished ones included.
+
+    `exclude` leaves out vehicle ids (the buses), so the totals stay those of
+    the passenger car class they are labelled with.
 
     A trip that didn't finish, or a teleport (the car skips part of its route),
     means part of the driving isn't counted: then the totals are a lower bound.
     """
     co2_mg = fuel_mg = distance_m = 0.0
     for trip in ET.parse(tripinfo_file).getroot().iter("tripinfo"):
+        if trip.get("id") in exclude:
+            continue
         distance_m += max(float(trip.get("routeLength", 0)), 0.0)
         emissions = trip.find("emissions")
         if emissions is not None:

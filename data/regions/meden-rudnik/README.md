@@ -160,6 +160,8 @@ The run adds scenario C, compares C with B (`comparison.B-C.json`) and writes th
 - **20 s at each stop.**
 - The departures are copied in full (06:00–09:30). The simulation keeps those that enter the area inside the window: **18 buses** (9 към центъра 5, Б12 към центъра 4, 9 към Меден рудник 5, Б12 към Меден рудник 4).
 
+**Reading the results:** `detour_m` is the route length in the scenario minus the route length in A. When a stop is missed, the buses skip it, so the route can get shorter and `detour_m` negative. Always read it together with the missed stops.
+
 **Notes from the official pages:**
 - Line 9's runs from Славейков marked * run as **line 91** on school days. Inside the study area, 91 uses the same streets and stops, so they are counted as line 9.
 - Runs marked * or ** skip ул. Босна, which is outside the study area.

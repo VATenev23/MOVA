@@ -15,6 +15,7 @@ import sumolib
 from .accounting import ALL_GROUPS, GroupMetrics, compare_groups, quality_codes
 from .emissions import EMISSIONS_EDGEDATA, co2_per_edge
 from .pipeline import EDGEDATA, ScenarioResult, write_json
+from . import transit as tr
 
 SCHEMA_VERSION = 1
 SCHEMA_FILE = Path(__file__).resolve().parents[4] / "packages" / "contracts" / "comparison.schema.json"
@@ -59,6 +60,10 @@ def comparison_document(
             for key, r in results.items() if key != base
         ],
     }
+    for comparison in document["comparisons"]:
+        old, new = results[comparison["base"]].transit, results[comparison["variant"]].transit
+        if old is not None and new is not None:
+            comparison["transit"] = tr.compare(old, new)
     if streets is not None:
         document["streets"] = streets
     return document
@@ -73,11 +78,13 @@ def scenario_entry(result: ScenarioResult) -> dict:
         "quality": {
             "passed": result.quality_passed,
             "teleports": result.teleports,
-            "reasons": quality_codes(result.metrics[ALL_GROUPS], result.teleports, result.unexpected_ids),
+            "reasons": quality_codes(result.metrics[ALL_GROUPS], result.teleports, result.unexpected_ids)
+            + tr.quality_codes(result.transit),
         },
         "groups": {group: _group_metrics(m) for group, m in result.metrics.items()},
         **({"emissions": result.emissions} if result.emissions else {}),
         **({"time_profile": result.time_profile} if result.time_profile else {}),
+        **({"transit": result.transit} if result.transit is not None else {}),
     }
 
 
