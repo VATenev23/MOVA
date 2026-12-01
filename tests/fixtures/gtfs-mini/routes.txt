@@ -1,0 +1,4 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+R9,TEST,9,Линия 9 (измислена),3
+RB12,TEST,Б12,Линия Б12 (измислена),3
+R99,TEST,99,Линия 99 (измислена),3
