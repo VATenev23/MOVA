@@ -1,0 +1,242 @@
+{
+  "source": {
+    "kind": "timetable",
+    "label": "burgasbus.info: разписания и списъци на спирките за линии 9 и Б12, прочетени на 30.11.2026",
+    "attribution": "Източник: „Бургасбус“ ЕООД / Община Бургас",
+    "read_on": "2026-11-30",
+    "urls": [
+      "https://burgasbus.info/burgasbus/?page_id=6799",
+      "https://burgasbus.info/burgasbus/?page_id=6800"
+    ],
+    "stop_positions": "OpenStreetMap platform nodes (© OpenStreetMap contributors, ODbL), matched to the official stop names and codes by hand"
+  },
+  "clock_at_model_zero": "07:30",
+  "dwell_s": 20,
+  "enter_offset_rule": {
+    "seconds_per_segment": 90,
+    "why": "Assumption: the pages give no times between stops. Offset = segments from the terminal (official stop list) x 90 s. Replace with GTFS stop_times."
+  },
+  "lines": [
+    {
+      "id": "9:centre",
+      "line": "9",
+      "direction": "към центъра",
+      "from_terminal": "Терминал Меден рудник",
+      "enter": {
+        "lat": 42.4598,
+        "lon": 27.4152,
+        "heading_deg": 135
+      },
+      "leave": {
+        "lat": 42.4634,
+        "lon": 27.4188,
+        "heading_deg": 0
+      },
+      "stops": [
+        {
+          "id": "3Б",
+          "name": "Резвая",
+          "osm_node": 10017832204,
+          "lat": 42.458986,
+          "lon": 27.4154645
+        },
+        {
+          "id": "М11А",
+          "name": "М. рудник, бл. 446",
+          "osm_node": 624782778,
+          "lat": 42.4579079,
+          "lon": 27.4188268
+        },
+        {
+          "id": "М12А",
+          "name": "Петко Росен",
+          "osm_node": 624782773,
+          "lat": 42.4618568,
+          "lon": 27.418589
+        }
+      ],
+      "segments_before_enter": 10.5,
+      "segments_note": "stop 1 (terminal) to between stop 11 (Захари Стоянов) and stop 12 (Резвая)",
+      "departures": [
+        "06:10",
+        "06:30",
+        "06:45",
+        "06:55",
+        "07:10",
+        "07:20",
+        "07:30",
+        "07:45",
+        "08:00",
+        "08:10",
+        "08:25",
+        "08:30",
+        "08:45",
+        "09:00",
+        "09:15",
+        "09:30"
+      ],
+      "enter_offset_s": 945
+    },
+    {
+      "id": "Б12:centre",
+      "line": "Б12",
+      "direction": "към центъра",
+      "from_terminal": "Терминал Меден рудник",
+      "enter": {
+        "lat": 42.4548,
+        "lon": 27.4186,
+        "heading_deg": 330
+      },
+      "leave": {
+        "lat": 42.4634,
+        "lon": 27.4188,
+        "heading_deg": 0
+      },
+      "stops": [
+        {
+          "id": "М11А",
+          "name": "М. рудник, бл. 446",
+          "osm_node": 624782778,
+          "lat": 42.4579079,
+          "lon": 27.4188268
+        },
+        {
+          "id": "М12А",
+          "name": "Петко Росен",
+          "osm_node": 624782773,
+          "lat": 42.4618568,
+          "lon": 27.418589
+        }
+      ],
+      "segments_before_enter": 1.5,
+      "segments_note": "stop 1 (terminal) to between stop 2 (бл. 457) and stop 3 (бл. 446)",
+      "departures": [
+        "06:00",
+        "06:15",
+        "06:30",
+        "06:45",
+        "07:00",
+        "07:15",
+        "07:30",
+        "07:45",
+        "08:00",
+        "08:15",
+        "08:30",
+        "08:45",
+        "09:00",
+        "09:18"
+      ],
+      "enter_offset_s": 135
+    },
+    {
+      "id": "9:terminal",
+      "line": "9",
+      "direction": "към Меден рудник",
+      "from_terminal": "Терминал Славейков",
+      "enter": {
+        "lat": 42.4634,
+        "lon": 27.4188,
+        "heading_deg": 180
+      },
+      "leave": {
+        "lat": 42.4598,
+        "lon": 27.4152,
+        "heading_deg": 315
+      },
+      "stops": [
+        {
+          "id": "М12Б",
+          "name": "Петко Росен",
+          "osm_node": 624782761,
+          "lat": 42.4618814,
+          "lon": 27.4183444
+        },
+        {
+          "id": "М11Б",
+          "name": "М. рудник, бл. 446",
+          "osm_node": 624782781,
+          "lat": 42.4585274,
+          "lon": 27.4188362
+        },
+        {
+          "id": "3А",
+          "name": "Резвая",
+          "osm_node": 10017832203,
+          "lat": 42.4588117,
+          "lon": 27.4159711
+        }
+      ],
+      "segments_before_enter": 14.5,
+      "segments_note": "stop 1 (terminal) to between stop 15 (бл. 415) and stop 16 (Петко Росен)",
+      "departures": [
+        "06:20",
+        "06:40",
+        "06:58",
+        "07:10",
+        "07:20",
+        "07:30",
+        "07:40",
+        "07:55",
+        "08:10",
+        "08:20",
+        "08:35",
+        "08:50",
+        "09:05",
+        "09:20",
+        "09:35"
+      ],
+      "enter_offset_s": 1305
+    },
+    {
+      "id": "Б12:terminal",
+      "line": "Б12",
+      "direction": "към Меден рудник",
+      "from_terminal": "Терминал Славейков",
+      "enter": {
+        "lat": 42.4634,
+        "lon": 27.4188,
+        "heading_deg": 180
+      },
+      "leave": {
+        "lat": 42.4548,
+        "lon": 27.4186,
+        "heading_deg": 150
+      },
+      "stops": [
+        {
+          "id": "М12Б",
+          "name": "Петко Росен",
+          "osm_node": 624782761,
+          "lat": 42.4618814,
+          "lon": 27.4183444
+        },
+        {
+          "id": "М11Б",
+          "name": "М. рудник, бл. 446",
+          "osm_node": 624782781,
+          "lat": 42.4585274,
+          "lon": 27.4188362
+        }
+      ],
+      "segments_before_enter": 21.5,
+      "segments_note": "stop 1 (terminal) to between stop 22 (бл. 415) and stop 23 (Петко Росен)",
+      "departures": [
+        "06:06",
+        "06:24",
+        "06:42",
+        "07:00",
+        "07:15",
+        "07:30",
+        "07:45",
+        "08:00",
+        "08:15",
+        "08:30",
+        "08:45",
+        "09:00",
+        "09:15",
+        "09:30"
+      ],
+      "enter_offset_s": 1935
+    }
+  ]
+}
