@@ -1,6 +1,6 @@
 # 0005: Bus lines in the simulation (plan)
 
-**Status:** proposal: build it **after the tournament** (from 7 Dec) · **Date:** 29 Nov 2026 · **Drafted by:** Valeri, idea from Valeri and Iveta
+**Status:** accepted 30 Nov: build it **before the tournament**, behind a switch that is off by default, with a Thu 3 Dec 18:00 cut-off ([implementation plan](../plans/buses.md)). Originally planned for after the tournament · **Date:** 29 Nov 2026 · **Drafted by:** Valeri, idea from Valeri and Iveta
 
 ## Why
 
@@ -31,7 +31,13 @@ A bus can't take another route, and it carries many people. "Closing this street
 - **Toward the centre:** the street list "Петрова нива → Апостол Войвода" maps in our network to **Петрова нива → Константин Петканов → Дъга → Апостол Войвода**. The closed section (way 332219043) is **not** on it. That matches the team's view that no line uses the closed road.
 - **But the start of the detour is shared.** In B, Константин Петканов goes from 0 to **407 cars**: the bus turns right onto Дъга there, and the detouring cars turn left.
 - **Car travel times along the bus path barely change**: 39.8 s in A, 39.2 s in B. So for *this* closure the bus effect is probably small. Real buses also stop and are slower, which only a real bus simulation can show.
-- **C4 doesn't block the buses.** It bans Константин Петканов → Дъга, which isn't the turn the buses make.
+- ~~C4 doesn't block the buses.~~ **Corrected 1 Dec by the bus simulation:** the buses toward the centre do use the Константин Петканов → Дъга turn on our network, so C4 sends them round.
+  - Run: C4 with buses, one seed (#119, #120).
+  - Toward the centre, both lines detour **240 m** compared with A: line 9 is **+60 s** slower than in B, and Б12 is **+47 s**.
+  - Toward Меден рудник, the buses don't use that turn: line 9 is −25 s and Б12 is +2 s.
+  - All 18 buses arrive and no stop is missed.
+  - C4 still fails the quality check, because of car teleports.
+  - These are one run with 4–5 buses per line, so the size of the change is noisy. The detour itself is not: it comes from the network.
 - **Where it would matter:** a closure of Апостол Войвода or Дъга, or a light on that path. Buses become most valuable **together with choosing another street to close**, which is also post-tournament work.
 
 ## Contact log
@@ -39,7 +45,7 @@ A bus can't take another route, and it carries many people. "Closing this street
 | Date | Who | What | Result |
 |---|---|---|---|
 | 29 Nov 2026 | Valeri | Emailed danni@burgasbus.info (the address in their terms, чл. 5, ал. 2). Asked whether static GTFS (Level 1/2) is already published and where, or whether the Заявление and Декларация can be filed on paper (no qualified e-signature). Lines 9, 91, 92, Б12 or the whole network; static data only; non-commercial school project; CC BY 4.0 attribution "Източник: „Бургасбус“ ЕООД / Община Бургас" | waiting |
-| 30 Nov 2026 (plan) | Valeri | If there's no answer by lunch: call 0888 872 325 (open-data contact; customer service 0879 060 056) | — |
+| 30 Nov 2026 | Valeri | Called the open-data contact (on holiday). Explained that we need the data before the tournament on Friday | He promised the data by Wed 2 or Thu 3 Dec. Format (static GTFS, real-time, or both) still to confirm |
 
 Under their terms a formal request is answered **within 14 days** (once extendable by 14). Unless the data is already public, it arrives after the tournament, which fits this plan.
 
@@ -82,4 +88,4 @@ Under their terms a formal request is answered **within 14 days** (once extendab
 | Map layer and panel | Iveta | ~1 day |
 | "Choose another street to close" (makes buses matter) | both | ~2 days, separate plan |
 
-**Before the tournament:** nothing in the code. In the defence, if asked about public transport: *"We checked: OSM's bus routes are wrong for Меден рудник, and БургасБус's official timetables show lines 9, 91, 92 and Б12 on the streets next to the closure. For this closure they share only the start of the detour. Buses are our next step, with real stops and timetables, so we can measure the delay per line."*
+**Before the tournament (original plan, replaced on 30 Nov):** nothing in the code. In the defence, if asked about public transport: *"We checked: OSM's bus routes are wrong for Меден рудник, and БургасБус's official timetables show lines 9, 91, 92 and Б12 on the streets next to the closure. For this closure they share only the start of the detour. Buses are our next step, with real stops and timetables, so we can measure the delay per line."*
