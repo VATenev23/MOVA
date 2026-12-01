@@ -6,26 +6,10 @@ import {
   type ScenarioResult,
 } from './comparison'
 import { groupLabel } from './groups'
+import { seconds, signed, tone } from './format'
 import Panel from './Panel'
 
 // The numbers that answer "what happened" first (brief §10.3), one panel each.
-
-const MINUS = '−'
-
-function seconds(value: number | null): string {
-  return value === null ? '—' : `${Math.round(value)} сек`
-}
-
-function signed(value: number, unit: string): string {
-  const rounded = Math.round(value)
-  return `${rounded > 0 ? '+' : rounded < 0 ? MINUS : ''}${Math.abs(rounded)} ${unit}`
-}
-
-// Longer times and fewer completed trips are worse; colour follows the legend.
-function tone(value: number | null, higherIsWorse: boolean): string {
-  if (value === null || Math.round(value) === 0) return ''
-  return (value > 0) === higherIsWorse ? 'worse' : 'better'
-}
 
 // Ring showing the share of expected trips that arrived.
 export function CompletionPanel({ result, change, baseKey }: {

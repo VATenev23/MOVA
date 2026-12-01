@@ -18,6 +18,7 @@ export default function DataPanel({ data }: Props) {
   const { demand, closure } = REGION
   const span = data.simulation_window
   const created = new Date(data.source.created_at)
+  const transit = data.scenarios[0]?.transit // the same in every scenario, or absent in all
   return (
     <details className="panel data-panel">
       <summary className="panel-head">
@@ -50,6 +51,18 @@ export default function DataPanel({ data }: Props) {
             Това е най-високото пробвано ниво, при което A минава без телепортирания. Ще се замени с преброяване
             на място.
           </dd>
+
+          {transit && (
+            <>
+              <dt>Градски транспорт</dt>
+              <dd>
+                Линии {[...new Set(transit.lines.map((l) => l.line))].join(' и ')} по {transit.source.label}.{' '}
+                {transit.source.attribution}. Допуснато: {transit.source.dwell_s} сек на спирка и{' '}
+                {transit.source.clock_at_model_zero} = начало на модела. Разписанието е план, не наблюдавани автобуси.
+                Автобусите заемат място по улиците, затова пускане с автобуси се сравнява само с пускане с автобуси.
+              </dd>
+            </>
+          )}
 
           <dt>Изчисление</dt>
           <dd>

@@ -11,6 +11,7 @@ import { CompletionPanel, GroupsPanel, QualityPanel, TimePanel } from './ResultP
 import ScenarioSwitch from './ScenarioSwitch'
 import { maxChange } from './streetColors'
 import TimeProfilePanel from './TimeProfilePanel'
+import TransitPanel from './TransitPanel'
 import TripAccounting from './TripAccounting'
 import { MEDEN_RUDNIK } from './region'
 import RunPanel from './RunPanel'
@@ -203,6 +204,7 @@ export default function App({ viewer }: Props) {
                 <p>Завършилите пътувания не са едни и същи в {base.key} и {scenario}. Сравнявай времената внимателно.</p>
               </Panel>
             )}
+            <TransitPanel result={result} base={base} changes={comparison?.transit} />
           </>
         )}
         {data && (
