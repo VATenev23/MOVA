@@ -55,7 +55,7 @@ If GTFS hasn't arrived by Thu 12:00, we deploy with the timetable data, labelled
       "id": "9:centre",                   // line + direction, stable across A/B/C
       "line": "9",
       "direction": "към центъра",
-      "buses": { "expected": 4, "arrived": 4, "running": 0, "not_departed": 0, "unroutable": 0 },
+      "buses": { "expected": 4, "arrived": 4, "running": 0, "not_departed": 0, "unroutable": 0, "missing": 0 },
       "mean_time_s": 212.4,               // through the study area; null if none arrived
       "p90_time_s": 240.1,
       "stops": [
@@ -67,7 +67,7 @@ If GTFS hasn't arrived by Thu 12:00, we deploy with the timetable data, labelled
       "geometry": { "type": "LineString", "coordinates": [[27.42, 42.46], [27.421, 42.461]] }
     }
   ],
-  "stops_geojson": { "type": "FeatureCollection", "features": [] }  // Point per stop: id, name, lines[]
+  "stops_geojson": { "type": "FeatureCollection", "features": [] }  // Point per stop: id, name, lines[] = line ids such as "9:centre"
 }
 ```
 
@@ -84,8 +84,10 @@ If GTFS hasn't arrived by Thu 12:00, we deploy with the timetable data, labelled
 }
 ```
 
+The merged contract (#113, `packages/contracts/README.md` → Buses) is the reference; this section is kept in line with it.
+
 **Rules the schema can't express** (in `rule_problems`, both in `simulation/contract.py` and `apps/api/comparison.py`):
-- `buses.expected = arrived + running + not_departed + unroutable` for every line;
+- `buses.expected = arrived + running + not_departed + unroutable + missing` for every line;
 - A, B and C carry the same lines with the same `expected`;
 - `transit` is in all scenarios of a comparison, or in none.
 
