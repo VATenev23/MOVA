@@ -1215,3 +1215,36 @@ a.account-out { text-decoration: none; }
 .transit-facts dd.transit-missed { color: var(--warn-ink); font-weight: 700; }
 .transit-base { color: var(--ink-soft); }
 .panel-body .transit-source { margin: 8px 0 0; color: var(--ink-faint); font-size: 11px; line-height: 1.4; }
+
+/* Bus symbols in the legend. Colours are set inline (same values as the map). */
+.key-bus {
+  height: 0;
+}
+
+/* Stop circle, centred in the same 20px column as the line keys. */
+.key-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  border: 2px solid;
+  border-radius: 50%;
+}
+
+/* Missed stop: bigger, crossed with a dark "×" like on the map. */
+.key-stop-missed {
+  width: 14px;
+  height: 14px;
+  margin: 0 3px;
+  color: #0a0e16;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Missed bus stops (MissedStopsWarning) */
+.notice .quality-reasons { color: var(--warn-ink); }
