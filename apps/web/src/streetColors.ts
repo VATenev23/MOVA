@@ -14,6 +14,17 @@ export const MAP_COLORS = {
   closure: '#ff4d5e', // red dashes on a white casing, like a road barrier
 }
 
+// Bus lines: one colour each, away from the street colours (orange, cyan, red).
+// Missed stops use the warning orange of the quality check.
+const BUS_LINE_PALETTE = ['#a78bfa', '#a3e635', '#f472b6', '#fde047']
+export const BUS_COLORS = { stop: '#eef4ff', stopEdge: '#0a0e16', missed: '#ffa940' }
+
+// The same line always gets the same colour: lines sorted by name, then the palette in order.
+export function busLineColors(lines: string[]): Record<string, string> {
+  const names = [...new Set(lines)].sort((a, b) => a.localeCompare(b, 'bg', { numeric: true }))
+  return Object.fromEntries(names.map((name, i) => [name, BUS_LINE_PALETTE[i % BUS_LINE_PALETTE.length]]))
+}
+
 // "Night blue" over the OpenFreeMap dark style: its near-black hid the
 // streets and blocks, so land, roads and labels get lighter blues.
 export const BASEMAP_COLORS = {

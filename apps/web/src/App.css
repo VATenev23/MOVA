@@ -643,6 +643,19 @@
   pointer-events: none;
 }
 
+/* Bus line number on the map ("9", "Б12"), in the line's own colour */
+.bus-badge {
+  padding: 1px 7px;
+  border: 1.5px solid;
+  border-radius: 10px;
+  background: var(--panel-strong);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
 /* Street popup on click */
 
 .maplibregl-popup-content {
@@ -681,6 +694,14 @@
 .maplibregl-popup-content .popup-edge td {
   padding-top: 6px;
 }
+
+.maplibregl-popup-content .popup-note,
+.maplibregl-popup-content .popup-warn {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+.maplibregl-popup-content .popup-warn { color: var(--warn-ink); font-weight: 700; }
 
 .maplibregl-popup-close-button {
   color: var(--ink-soft);

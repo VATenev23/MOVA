@@ -113,7 +113,7 @@ export default function App({ viewer }: Props) {
 
   return (
     <div className="app">
-      <MapView streets={streets} scenario={scenario} />
+      <MapView streets={streets} scenario={scenario} transit={result?.transit} />
 
       <header className="topbar">
         <div className="topbar-start">
