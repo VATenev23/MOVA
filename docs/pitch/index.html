@@ -123,7 +123,7 @@
       <p>Затварянето плюс малка мярка.</p>
     </article>
   </div>
-  <p class="foot-note rise" style="--d:.3s">Разликата идва само от промяната, защото търсенето е едно и също.</p>
+  <p class="foot-note rise" style="--d:.3s">Разликата идва само от промяната, защото търсенето е едно и също. По желание и с автобусите: линии 9 и Б12.</p>
 </section>
 
 <!-- 6 · Petrova niva -->
@@ -177,7 +177,43 @@
   <div class="stamp rise" style="--d:.9s">ЧЕСТНО</div>
 </section>
 
-<!-- 9 · Distributed -->
+<!-- 9 · Buses -->
+<section class="slide light" data-steps="2" data-notes="Валери: Автобусите са по разписанието на Бургасбус, линии 9 и Б12. Същите автобуси в A, B и C. Числата са от едно пускане, по разписание.">
+  <div class="case">
+    <div class="case-text">
+      <p class="kicker rise">Градски транспорт</p>
+      <h2 class="rise" style="--d:.1s">И автобусите<br>усещат мярката.</h2>
+      <p class="lead rise" style="--d:.2s">Линии 9 и Б12 по разписанието на „Бургасбус“: 18 автобуса за сутрешния час. Едни и същи в A, B и C.</p>
+      <div class="stats" data-step="1">
+        <div><b><span class="count" data-to="60" data-prefix="+"></span> сек</b><span>линия 9 към центъра, C4 спрямо B</span></div>
+        <div><b><span class="count" data-to="47" data-prefix="+"></span> сек</b><span>линия Б12 към центъра, C4 спрямо B</span></div>
+        <div><b><span class="count" data-to="240"></span> м</b><span>обиколка заради забраната за завой</span></div>
+      </div>
+      <div class="loser" data-step="2">
+        <b>Мярка, която пропуска спирка, не се препоръчва</b>
+        <span>При seed 42–46 автобусите към центъра са по-бавни <b class="amber">в 5 от 5</b> пускания. В 3 от тях C4 има телепортирания и не минава проверката.</span>
+      </div>
+    </div>
+    <figure class="bus-map rise" style="--d:.3s" aria-label="Схема: автобусът заобикаля забранения ляв завой с 240 метра">
+      <svg viewBox="0 0 560 420">
+        <path d="M40 300H520" stroke="#cfd8e6" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <path d="M300 380V60" stroke="#cfd8e6" stroke-width="22" stroke-linecap="round" fill="none"/>
+        <path d="M420 300V380H300" stroke="#e3e9f2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M60 300H300V80" stroke="var(--cyan-deep)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none" opacity=".35"/>
+        <path class="bus-detour" d="M60 300H420V380H300V80" stroke="var(--amber-deep)" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g transform="translate(300 300)"><circle r="26" fill="#fff" stroke="var(--red)" stroke-width="7"/><path d="M10 8V-8H-8M-2 -14L-8 -8L-2 -2" stroke="var(--navy)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-18 18L18 -18" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/></g>
+        <g fill="#fff" stroke="var(--navy)" stroke-width="5"><circle cx="130" cy="300" r="11"/><circle cx="210" cy="300" r="11"/><circle cx="300" cy="140" r="11"/></g>
+        <text x="436" y="350" font-size="26" font-weight="800" fill="var(--amber-deep)">+240 м</text>
+        <text x="60" y="350" font-size="22" font-weight="700" fill="var(--navy)">9 · Б12</text>
+        <text x="320" y="70" font-size="20" fill="var(--soft)">към центъра</text>
+        <text x="40" y="404" font-size="17" fill="var(--soft)">схема, не в мащаб</text>
+      </svg>
+    </figure>
+  </div>
+  <p class="data-level rise" style="--d:.6s">Едно пускане (seed 42), по разписание, не наблюдавани автобуси. Пътниците не са моделирани. Източник: „Бургасбус“ ЕООД / Община Бургас.</p>
+</section>
+
+<!-- 10 · Distributed -->
 <section class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
   <p class="kicker rise">Разпределено приложение</p>
   <h2 class="rise" style="--d:.1s">Много компютри, <span class="cyan">едно сравнение</span>.</h2>
@@ -201,7 +237,7 @@
   </div>
 </section>
 
-<!-- 10 · Speed -->
+<!-- 11 · Speed -->
 <section class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
   <p class="kicker rise">Измерено</p>
   <h2 class="rise" style="--d:.1s">Повече работници, <span class="cyan">по-бързо</span>.</h2>
@@ -229,7 +265,7 @@
   <p class="foot-note dark-ink rise" style="--d:.4s">Лентата е времето: по-късата е по-бърза. Едно и също търсене от 33 задачи, медиана от 3 пускания, 19.11.2026.</p>
 </section>
 
-<!-- 11 · Honesty -->
+<!-- 12 · Honesty -->
 <section class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
   <p class="kicker rise">Честност на данните</p>
   <h2 class="rise" style="--d:.1s">Всяко пътуване се отчита.</h2>
@@ -250,7 +286,7 @@
   </div>
 </section>
 
-<!-- 12 · Tech -->
+<!-- 13 · Tech -->
 <section class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
   <p class="kicker rise">Технологии</p>
   <h2 class="rise" style="--d:.1s">С какво е направено.</h2>
@@ -262,7 +298,7 @@
   </div>
 </section>
 
-<!-- 13 · Live + next -->
+<!-- 14 · Live + next -->
 <section class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
   <div class="live">
     <div>
@@ -282,7 +318,7 @@
   </div>
 </section>
 
-<!-- 14 · Thanks -->
+<!-- 15 · Thanks -->
 <section class="slide dark" data-scene="city" data-notes="Благодарим. Въпроси.">
   <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="streets"></g><g class="cars"></g></svg>
   <div class="title-wrap">
