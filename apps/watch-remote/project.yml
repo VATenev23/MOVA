@@ -1,0 +1,34 @@
+# MOVA slide remote for Apple Watch. Generate the Xcode project with:
+#   brew install xcodegen && xcodegen      (from apps/watch-remote)
+# The topic lives in Remote.xcconfig, which is gitignored (see README.md).
+name: MovaRemote
+options:
+  bundleIdPrefix: app.mova
+  deploymentTarget:
+    watchOS: "10.0"
+configFiles:
+  Debug: Remote.xcconfig
+  Release: Remote.xcconfig
+targets:
+  MovaRemote:
+    type: application
+    platform: watchOS
+    sources: [Sources, Assets.xcassets]
+    info:
+      path: Info.plist
+      properties:
+        MOVARemoteTopic: $(MOVA_REMOTE_TOPIC)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(MOVA_BUNDLE_ID)
+        PRODUCT_NAME: MOVA
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MOVA
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(MOVA_TEAM_ID)

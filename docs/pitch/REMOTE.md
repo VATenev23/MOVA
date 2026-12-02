@@ -3,7 +3,7 @@
 **How it works:**
 - The slides can listen for four words: `next`, `prev`, `home` and `end`.
 - A watch Shortcut sends a word to a private address on [ntfy.sh](https://ntfy.sh), a free, open-source push service. The slides receive it within about a second (0.7 s measured on 2 Dec 2026).
-- No app, Xcode or server change is needed.
+- No server change is needed. The watch side is either our small watch app (3a) or two Shortcuts (3b).
 - The keyboard and clicks keep working the whole time.
 
 ## 1. Make a secret topic (once)
@@ -29,7 +29,13 @@ file:///…/docs/pitch/index.html?remote=mova-xxxxxxxxxxxxxxxxxxxxxxxx#1.1
 
 Without `?remote=…` nothing connects, and the slides work exactly as before. Bookmark the address on the presenting laptop.
 
-## 3. Two Shortcuts on the iPhone, shown on the watch
+## 3a. The MOVA watch app (recommended)
+
+`apps/watch-remote/` is a small watch app with two big buttons. It sends the same words.
+- **Build and install:** see its README.
+- **Feedback:** the watch taps when the message went out, and buzzes and shows „Няма връзка“ when it didn't.
+
+## 3b. Or: two Shortcuts on the iPhone, shown on the watch
 
 In the **Shortcuts** app on the iPhone that's paired with the watch:
 
