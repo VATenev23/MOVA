@@ -12,7 +12,7 @@ The timed run-of-show is in `docs/competition/demo.md`, „Сценарий до
 - **Run-of-show:** 9:40 is planned, plus 20 s of reserve.
   - The pitch slides open and close the talk (1:20 at the start, about 2:20 at the end).
   - The live site fills the middle (5:40).
-  - Slides 5–8 and 12 are skipped. The site shows the same things live, so these slides are the fallback.
+  - Slides 5–9 and 13 are skipped. The site shows the same things live (slide 9 is the bus result), so these slides are the fallback.
 - **Pace:** at most about 1.5 words a second in any segment, which leaves time for the clicks.
 
 **The source of these rules:** the 2023 НЕТИТ regulation (mon.bg) and the brief §22–23, which read the 2026 one. The 2026 PDF is on Valeri's Windows laptop (`26regl-ns_netit_29102026.pdf`), and mon.bg didn't serve it today. **Check the 2026 PDF once** for the minutes, the documentation format and the contents of the folder (task 4).
