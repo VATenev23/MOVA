@@ -2,7 +2,7 @@
 
 **How it works:**
 - The slides can listen for four words: `next`, `prev`, `home` and `end`.
-- A watch Shortcut sends a word to a private address on [ntfy.sh](https://ntfy.sh), a free, open-source push service. The slides receive it within about a second (0.7 s measured on 2 Dec 2026).
+- The watch sends a word to a private address on [ntfy.sh](https://ntfy.sh), a free, open-source push service. The slides receive it within about a second (0.7 s measured on 2 Dec 2026).
 - No server change is needed. The watch side is either our small watch app (3a) or two Shortcuts (3b).
 - The keyboard and clicks keep working the whole time.
 
