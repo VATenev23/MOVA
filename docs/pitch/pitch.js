@@ -460,6 +460,34 @@ addEventListener('hashchange', () => {
   if (m && (+m[1] - 1 !== cur || (+m[2] || 1) - 1 !== step)) fromHash()
 })
 
+// ---------- remote: next / back from a phone or watch ----------
+// Opt-in: index.html?remote=<secret topic>. The slides then listen to
+// https://ntfy.sh/<topic> (server-sent events) and obey the messages
+// "next", "prev", "home" and "end". Anything else is ignored. A watch or
+// phone Shortcut posts the word to that address (docs/pitch/REMOTE.md).
+// The keyboard and clicks keep working; without ?remote nothing connects.
+const REMOTE_ACTIONS = { next, prev, home: () => go(0, 0), end: () => go(slides.length - 1, 0) }
+const REMOTE_MAX_AGE_S = 15 // after a reconnect, never replay old presses
+
+function remote(topic) {
+  const dot = document.createElement('span')
+  dot.className = 'remote-dot'
+  dot.title = 'дистанционно'
+  document.getElementById('counter').after(dot)
+  const es = new EventSource(`https://ntfy.sh/${topic}/sse`)
+  es.onopen = () => dot.classList.add('on')
+  es.onerror = () => dot.classList.remove('on') // EventSource reconnects by itself
+  es.onmessage = (e) => {
+    let m
+    try { m = JSON.parse(e.data) } catch { return }
+    if (m.event !== 'message' || Date.now() / 1000 - m.time > REMOTE_MAX_AGE_S) return
+    const act = REMOTE_ACTIONS[String(m.message).trim().toLowerCase()]
+    if (act) act()
+  }
+}
+const remoteTopic = new URLSearchParams(location.search).get('remote')
+if (remoteTopic && /^[A-Za-z0-9_-]{16,64}$/.test(remoteTopic)) remote(remoteTopic)
+
 // ---------- animation loop: only the shown slide moves ----------
 let last = performance.now()
 function loop(now) {

@@ -363,6 +363,8 @@ h3 { font-size: 22px; font-weight: 800; }
 .hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; pointer-events: none; }
 .progress { height: 4px; background: rgba(255, 255, 255, .08); }
 .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width .5s var(--ease); }
+.remote-dot { position: absolute; right: 8px; bottom: 17px; width: 6px; height: 6px; border-radius: 50%; background: rgba(169, 184, 211, .3); }
+.remote-dot.on { background: #3ecf8e; }
 .counter { position: absolute; right: 18px; bottom: 12px; font-size: 14px; font-weight: 800; color: rgba(169, 184, 211, .7); letter-spacing: .08em; }
 .notes {
   position: fixed; left: 16px; right: 16px; bottom: 26px; z-index: 11; padding: 14px 18px; border-radius: 12px;
