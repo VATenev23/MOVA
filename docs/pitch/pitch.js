@@ -72,6 +72,50 @@ class Traffic {
   }
 }
 
+// ---------- 3D buildings: CSS boxes standing on a map ----------
+// A small seeded random, so the skyline looks the same on every run.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Split one block (x, y, w, d in map units) into 1..max lots along its long side.
+function lots(b, rnd, gap, max = 3) {
+  const long = b.w >= b.d ? 'w' : 'd'
+  const n = Math.max(1, Math.min(max, Math.floor(b[long] / 70)))
+  const out = []
+  const size = (b[long] - gap * (n - 1)) / n
+  for (let i = 0; i < n; i++) {
+    const o = i * (size + gap)
+    // a little jitter so the lots are not all the same box
+    const shrink = rnd() * 0.18
+    out.push(long === 'w'
+      ? { x: b.x + o, y: b.y + b.d * shrink / 2, w: size, d: b.d * (1 - shrink) }
+      : { x: b.x + b.w * shrink / 2, y: b.y + o, w: b.w * (1 - shrink), d: size })
+  }
+  return out
+}
+
+// Put buildings into a .blds layer. k = px per map unit, (ox, oy) = offset in px.
+function addBuildings(layer, list, k, ox, oy) {
+  const frag = document.createDocumentFragment()
+  for (const b of list) {
+    const el = document.createElement('div')
+    el.className = 'bld' + (b.cls ? ` ${b.cls}` : '')
+    el.style.cssText = `left:${(ox + b.x * k).toFixed(1)}px;top:${(oy + b.y * k).toFixed(1)}px;` +
+      `width:${(b.w * k).toFixed(1)}px;height:${(b.d * k).toFixed(1)}px;--h:${(b.h * k).toFixed(1)}px`
+    el.innerHTML = '<i class="n"></i><i class="s"></i><i class="w"></i><i class="e"></i><b></b>'
+    frag.appendChild(el)
+  }
+  layer.appendChild(frag)
+}
+
+const windowClass = (rnd) => { const r = rnd(); return r < 0.2 ? 'cool' : r < 0.45 ? 'dim' : '' }
+
 // ---------- scenes ----------
 const timers = new Set()
 const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn() }, ms); timers.add(id); return id }
@@ -93,6 +137,27 @@ const scenes = {
         if (l.major) p.setAttribute('class', 'major')
         g.appendChild(p)
       }
+      // Buildings in the blocks between the streets. The SVG uses "slice" in a
+      // .dive box of 2240 x 1440 px (inset -20% / -30% of the 1600 x 900 slide).
+      const W = 1600 * 1.4, H = 900 * 1.6, k = Math.max(W / 1600, H / 900)
+      const rnd = seeded(7)
+      const X = [-160, ...xs, 1760], Y = [-80, ...ys, 980]
+      const half = (i, major) => (i === major ? 11 : 7) + 16
+      const list = []
+      for (let r = 0; r < Y.length - 1; r++) {
+        for (let c = 0; c < X.length - 1; c++) {
+          if (rnd() < 0.12) continue // a park or a car park
+          const x0 = X[c] + (c > 0 ? half(c - 1, 2) : 0), x1 = X[c + 1] - (c < xs.length ? half(c, 2) : 0)
+          const y0 = Y[r] + (r > 0 ? half(r - 1, 2) : 0), y1 = Y[r + 1] - (r < ys.length ? half(r, 2) : 0)
+          if (x1 - x0 < 30 || y1 - y0 < 30) continue
+          const centre = Math.hypot((x0 + x1) / 2 - 800, (y0 + y1) / 2 - 450) < 420
+          for (const l of lots({ x: x0, y: y0, w: x1 - x0, d: y1 - y0 }, rnd, 14, 2)) {
+            list.push({ ...l, h: (centre ? 34 : 16) + rnd() * (centre ? 56 : 30), cls: windowClass(rnd) })
+          }
+        }
+      }
+      addBuildings(s.querySelector('.blds'), list, k, (W - 1600 * k) / 2, (H - 900 * k) / 2)
+
       const t = new Traffic(s.querySelector('.city'))
       const cls = () => (Math.random() < 0.3 ? 'car cool' : 'car')
       ys.forEach((y, i) => {
@@ -114,7 +179,18 @@ const scenes = {
   // A street closes; traffic moves to the bypasses.
   problem: {
     init(s) {
-      const t = new Traffic(s.querySelector('.street-map'))
+      // Buildings on the blocks of the street map; the map is tilted in CSS.
+      const map = s.querySelector('.street-map')
+      const rnd = seeded(3)
+      const label = { y0: 330, y1: 372 } // keep „ул. Петрова нива“ readable
+      const list = []
+      for (const r of map.querySelectorAll('.blocks rect')) {
+        let b = { x: +r.getAttribute('x') + 8, y: +r.getAttribute('y') + 8, w: +r.getAttribute('width') - 16, d: +r.getAttribute('height') - 16 }
+        if (b.y < label.y1 && b.y + b.d > label.y0 && b.x < 500 && b.x + b.w > 300) b = { ...b, y: label.y1, d: b.y + b.d - label.y1 }
+        for (const l of lots(b, rnd, 10)) list.push({ ...l, h: 12 + rnd() * 26, cls: windowClass(rnd) })
+      }
+      addBuildings(s.querySelector('.blds'), list, 760 / 800, 0, 0)
+      const t = new Traffic(map)
       t.route('main', 'M20 300 H780', { speed: 170, r: 7 })
       t.route('north', 'M20 300 H220 V140 H580 V300 H780', { speed: 170, r: 7 })
       t.route('south', 'M20 300 H220 V460 H580 V300 H780', { speed: 170, r: 7 })

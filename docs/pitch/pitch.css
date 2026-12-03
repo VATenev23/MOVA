@@ -426,16 +426,25 @@ h2.kinetic .w { display: inline-block; opacity: 0; transform: translateY(70%) ro
 
 /* ---------- title: the camera dives into the map ---------- */
 .dive { position: absolute; inset: -30% -20%; perspective: 1100px; }
-.dive .city { transform-origin: 50% 50%; }
-.intro.active .dive .city { animation: dive 3s cubic-bezier(.6, 0, .2, 1) both .5s, orbit 30s linear 3.5s infinite; }
-.outro.active .dive .city { animation: dive 2.2s cubic-bezier(.6, 0, .2, 1) both, orbit 30s linear 2.2s infinite; }
+.dive .world { position: absolute; inset: 0; transform-origin: 50% 50%; transform-style: preserve-3d; }
+.intro.active .dive .world { animation: dive 3s cubic-bezier(.6, 0, .2, 1) both .5s; }
+.outro.active .dive .world { animation: dive 2.2s cubic-bezier(.6, 0, .2, 1) both; }
+/* No endless orbit: turning 3D buildings every frame drops Chrome to a few fps.
+   Fade and blur live on .dive: opacity or filter on .world would flatten the buildings. */
+.intro.active .dive { animation: dive-fade 3s linear both .5s; }
+.outro.active .dive { animation: dive-fade 2.2s linear both; }
 @keyframes dive {
-  0% { transform: scale(.04) rotateX(0) rotateZ(-30deg); opacity: 0; filter: blur(4px); }
-  25% { opacity: 1; }
-  60% { transform: scale(.7) rotateX(30deg) rotateZ(-8deg); filter: none; }
+  0% { transform: scale(.04) rotateX(0) rotateZ(-30deg); }
+  60% { transform: scale(.7) rotateX(30deg) rotateZ(-8deg); }
   100% { transform: scale(1.25) rotateX(56deg) rotateZ(0); }
 }
-@keyframes orbit { from { transform: scale(1.25) rotateX(56deg) rotateZ(0); } to { transform: scale(1.25) rotateX(56deg) rotateZ(360deg); } }
+/* The buildings appear once the camera has landed. Drawing them during the
+   dive (or letting them grow) drops Chrome to a few fps, so they just switch on. */
+.dive .blds { visibility: hidden; }
+.intro.active .dive .blds { animation: blds-on 0s linear 3.4s both; }
+.outro.active .dive .blds { animation: blds-on 0s linear 2.2s both; }
+@keyframes blds-on { to { visibility: visible; } }
+@keyframes dive-fade { 0% { opacity: 0; filter: blur(4px); } 25% { opacity: 1; } 60%, 100% { opacity: 1; filter: none; } }
 .pin { position: absolute; left: 50%; top: 50%; z-index: 1; }
 .pin i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 30px 8px rgba(56, 189, 248, .8); opacity: 0; }
 .pin i + i { background: none; border: 2px solid var(--cyan); box-shadow: none; }
@@ -537,3 +546,26 @@ h2.kinetic .w { display: inline-block; opacity: 0; transform: translateY(70%) ro
 .st-1 .bus-map .barrier-g rect { transform: none; opacity: 1; }
 .bus-panel { right: -30px; top: -20px; bottom: auto; width: 200px; }
 .count { font-variant-numeric: tabular-nums; }
+
+/* ---------- 3D buildings (slides 1, 3, 15) ----------
+   Each .bld is a footprint on the map; JS adds a roof (b) and four walls (i)
+   that stand up along +Z. The map plane is tilted by its parent, so the
+   boxes turn with the camera. Pure CSS, works offline. */
+.blds { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
+.bld { position: absolute; transform-style: preserve-3d; --wall: #3d5d93; --wall-2: #2c4674; --win: rgba(251, 191, 119, .95); }
+.bld.cool { --win: rgba(56, 189, 248, .9); }
+.bld.dim { --win: rgba(169, 184, 211, .35); }
+.bld > * { position: absolute; display: block; transform-origin: 0 0; }
+.bld b { inset: 0; transform: translateZ(var(--h)); background: linear-gradient(135deg, #16223a, #0e1729); box-shadow: inset 0 0 0 2px rgba(56, 189, 248, .35); }
+.bld i { background: radial-gradient(var(--win) 2.6px, transparent 3.4px) 0 6px / 14px 18px, linear-gradient(var(--wall), #1a2a48); box-shadow: inset 0 0 0 1px rgba(120, 160, 220, .2); }
+.bld .n, .bld .s { left: 0; width: 100%; height: var(--h); transform: rotateX(90deg); }
+.bld .n { top: 0; }
+.bld .s { top: 100%; }
+.bld .w, .bld .e { top: 0; width: var(--h); height: 100%; transform: rotateY(-90deg); --wall: var(--wall-2); background: radial-gradient(var(--win) 2.6px, transparent 3.4px) 6px 0 / 18px 14px, linear-gradient(90deg, #1a2a48, var(--wall)); }
+.bld .w { left: 0; }
+.bld .e { left: 100%; }
+.map3d { width: 760px; height: 570px; perspective: 1500px; }
+.map3d .world { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(40deg) rotateZ(-10deg) scale(1.22); transform-origin: 50% 50%; }
+.map3d .street-map { position: absolute; inset: 0; }
+.map3d .bld i { background-size: 9px 11px, auto; }
+.map3d .bld .w, .map3d .bld .e { background-size: 11px 9px, auto; }
