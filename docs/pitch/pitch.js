@@ -83,10 +83,10 @@ function seeded(seed) {
   }
 }
 
-// Split one block (x, y, w, d in map units) into 1..max lots along its long side.
-function lots(b, rnd, gap, max = 3) {
+// Split one block (x, y, w, d in map units) into 1..max lots of about `unit` along its long side.
+function lots(b, rnd, gap, max = 3, unit = 70) {
   const long = b.w >= b.d ? 'w' : 'd'
-  const n = Math.max(1, Math.min(max, Math.floor(b[long] / 70)))
+  const n = Math.max(1, Math.min(max, Math.floor(b[long] / unit)))
   const out = []
   const size = (b[long] - gap * (n - 1)) / n
   for (let i = 0; i < n; i++) {
@@ -216,9 +216,25 @@ const scenes = {
   // Three small maps: A open, B closed, C closed with a measure.
   abc: {
     init(s) {
+      // The same small town in A, B and C (same seed): only the street changes.
+      const blocks = [
+        { x: 84, y: 32, w: 132, d: 42 }, // inside the loop
+        { x: 8, y: 10, w: 50, d: 64 }, { x: 242, y: 10, w: 50, d: 64 }, // left and right of it
+        { x: 10, y: 108, w: 280, d: 34 }, // below the main road
+      ]
       s._ts = [...s.querySelectorAll('.mini')].map((svg) => {
-        const t = new Traffic(svg)
         const kind = svg.dataset.mini
+        const rnd = seeded(5)
+        const list = []
+        for (const b of blocks) {
+          for (const l of lots(b, rnd, 8, 4, 45)) {
+            const h = 8 + rnd() * 16, cls = windowClass(rnd)
+            const light = kind === 'C' && l.x < 84 && l.x + l.w > 56 && l.y > 100 // C's traffic light stays visible
+            if (!light) list.push({ ...l, h, cls })
+          }
+        }
+        addBuildings(svg.parentElement.querySelector('.blds'), list, (svg.parentElement.clientWidth || 400) / 300, 0, 0)
+        const t = new Traffic(svg)
         if (kind === 'A') t.route('r', 'M10 90 H290', { rate: 1.8, speed: 110, r: 5 })
         if (kind === 'B') t.route('r', 'M10 90 H70 V20 H230 V90 H290', { rate: 1.8, speed: 80, r: 5, cls: 'detour' })
         if (kind === 'C') t.route('r', 'M10 90 H70 V20 H230 V90 H290', { rate: 1.8, speed: 100, r: 5, cls: 'detour' })

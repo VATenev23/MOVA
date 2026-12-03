@@ -187,7 +187,9 @@ h3 { font-size: 22px; font-weight: 800; }
 .abc-card header { display: flex; align-items: center; gap: 16px; font-size: 30px; }
 .key { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--ice); color: var(--night); font-weight: 800; font-size: 32px; }
 .abc-card p { font-size: 22px; color: var(--mist); }
-.mini { width: 100%; height: auto; background: #0e1829; border-radius: 16px; }
+.mini { width: 100%; height: auto; background: #0e1829; border-radius: 16px; display: block; }
+.mini-3d { perspective: 900px; margin: -6px 0 -14px; }
+.mini-3d .world { position: relative; transform-style: preserve-3d; transform: rotateX(38deg) scale(1.04); transform-origin: 50% 60%; }
 .mini .road { stroke-width: 18; }
 .mini .road.thin { stroke-width: 12; }
 .mini .road.hot { stroke: var(--amber); opacity: .8; }
@@ -548,7 +550,7 @@ h2.kinetic .w { display: inline-block; opacity: 0; transform: translateY(70%) ro
 .bus-panel { right: -30px; top: -20px; bottom: auto; width: 200px; }
 .count { font-variant-numeric: tabular-nums; }
 
-/* ---------- 3D buildings (slides 1, 3, 9, 15) ----------
+/* ---------- 3D buildings (slides 1, 3, 5, 9, 15) ----------
    Each .bld is a footprint on the map; JS adds a roof (b) and four walls (i)
    that stand up along +Z. The map plane is tilted by its parent, so the
    boxes turn with the camera. Pure CSS, works offline. */
@@ -569,4 +571,6 @@ h2.kinetic .w { display: inline-block; opacity: 0; transform: translateY(70%) ro
 .map3d .world { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(40deg) rotateZ(-10deg) scale(1.22); transform-origin: 50% 50%; }
 .map3d .street-map { position: absolute; inset: 0; }
 .map3d .bld i { background-size: 9px 11px, auto; }
+.mini-3d .bld i { background-size: 8px 9px, auto; }
+.mini-3d .bld .w, .mini-3d .bld .e { background-size: 9px 8px, auto; }
 .map3d .bld .w, .map3d .bld .e { background-size: 11px 9px, auto; }
