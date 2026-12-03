@@ -369,18 +369,24 @@ function runCounters(s) {
     if (host && !host.classList.contains('on')) return
     if (el.dataset.ran) return
     el.dataset.ran = '1'
-    const to = +el.dataset.to
-    const dec = +(el.dataset.dec || 0)
-    const pre = el.dataset.prefix || ''
-    const t0 = performance.now()
-    const dur = reduced ? 1 : 1400
-    const frame = (now) => {
-      const k = Math.min((now - t0) / dur, 1)
-      const e = 1 - Math.pow(1 - k, 3)
-      el.textContent = pre + fmt(to * e, dec)
-      if (k < 1) requestAnimationFrame(frame)
-    }
-    requestAnimationFrame(frame)
+    const text = (el.dataset.prefix || '') + fmt(+el.dataset.to, +(el.dataset.dec || 0))
+    el.textContent = ''
+    const strips = []
+    ;[...text].forEach((ch, i) => {
+      if (!/[0-9]/.test(ch)) { el.append(ch); return }
+      const d = document.createElement('span')
+      d.className = 'odo-d'
+      const strip = document.createElement('span')
+      strip.className = 'odo-s'
+      strip.style.transitionDelay = `${i * 90}ms`
+      for (let r = 0; r < 30; r++) { const n = document.createElement('span'); n.textContent = r % 10; strip.appendChild(n) }
+      d.appendChild(strip)
+      el.appendChild(d)
+      strips.push([strip, 20 + +ch])
+    })
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      strips.forEach(([strip, k]) => { strip.style.transform = `translateY(${-k * 1.12}em)` })
+    }))
   })
 }
 function resetCounters(s) {
@@ -390,9 +396,134 @@ function resetCounters(s) {
   })
 }
 
+
+// ---------- v2: words, ghosts, mouse, shake, confetti, buses ----------
+// Headlines break in word by word.
+deck.querySelectorAll('.slide h2').forEach((h) => {
+  let i = 0
+  const walk = (node) => {
+    for (const c of [...node.childNodes]) {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment()
+        c.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return
+          if (/^\s+$/.test(part)) { frag.append(part); return }
+          const w = document.createElement('span')
+          w.className = 'w'
+          w.style.setProperty('--i', i++)
+          w.textContent = part
+          frag.append(w)
+        })
+        c.replaceWith(frag)
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c)
+    }
+  }
+  walk(h)
+  h.classList.add('kinetic')
+})
+
+// A giant outlined word behind each slide.
+slides.forEach((s) => {
+  if (!s.dataset.ghost) return
+  const g = document.createElement('div')
+  g.className = 'ghost'
+  g.setAttribute('aria-hidden', 'true')
+  g.textContent = s.dataset.ghost
+  s.prepend(g)
+})
+
+// Tech chips fly in from random places in 3D.
+deck.querySelectorAll('.tech-group span').forEach((c, i) => {
+  c.style.setProperty('--tx', `${rand(-700, 700)}px`)
+  c.style.setProperty('--ty', `${rand(-500, 500)}px`)
+  c.style.setProperty('--rz', `${rand(-180, 180)}deg`)
+  c.style.setProperty('--cd', `${0.3 + i * 0.06}s`)
+})
+
+// The slide leans with the mouse; a soft light follows it.
+addEventListener('mousemove', (e) => {
+  const r = deck.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width
+  const y = (e.clientY - r.top) / r.height
+  deck.style.setProperty('--mx', (x * 2 - 1).toFixed(3))
+  deck.style.setProperty('--my', (y * 2 - 1).toFixed(3))
+  deck.style.setProperty('--gx', `${x * 1600}px`)
+  deck.style.setProperty('--gy', `${y * 900}px`)
+})
+
+function specials(s) {
+  if (s.classList.contains('verdict') && !reduced) {
+    later(() => { deck.classList.remove('shake'); deck.offsetWidth; deck.classList.add('shake') }, 1250)
+    later(() => deck.classList.remove('shake'), 1800)
+  }
+  if (s.classList.contains('outro') && !reduced) later(() => confetti(s.querySelector('.confetti')), 1600)
+}
+
+function confetti(canvas) {
+  const ctx = canvas.getContext('2d')
+  const colors = ['#e23d4f', '#ffffff', '#fbbf77', '#38bdf8', '#f08a24']
+  const parts = []
+  for (const x0 of [200, 800, 1400]) {
+    for (let i = 0; i < 70; i++) {
+      const a = rand(-Math.PI * 0.85, -Math.PI * 0.15)
+      const v = rand(500, 1100)
+      parts.push({ x: x0, y: 920, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: rand(8, 16), h: rand(4, 9), r: rand(0, 6), vr: rand(-10, 10), c: colors[i % colors.length] })
+    }
+  }
+  const t0 = performance.now()
+  let last = t0
+  const frame = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.05)
+    last = now
+    ctx.clearRect(0, 0, 1600, 900)
+    for (const p of parts) {
+      p.vy += 900 * dt
+      p.vx *= 0.99
+      p.x += p.vx * dt
+      p.y += p.vy * dt
+      p.r += p.vr * dt
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.r)
+      ctx.fillStyle = p.c
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)))
+      ctx.restore()
+    }
+    if (now - t0 < 5000 && slides[cur] === canvas.closest('.slide')) requestAnimationFrame(frame)
+    else ctx.clearRect(0, 0, 1600, 900)
+  }
+  requestAnimationFrame(frame)
+}
+
+// Buses on lines 9 and Б12: the usual route, then the detour with C4.
+scenes.buses = {
+  init(s) {
+    const t = new Traffic(s.querySelector('.bus-map'))
+    t.route('9a', 'M780 296 H164 V580', { speed: 120, r: 11, cls: 'bus b9' })
+    t.route('12a', 'M780 474 H604 V304 H156 V580', { speed: 120, r: 11, cls: 'bus b12' })
+    t.route('9b', 'M780 296 H524 V144 H164 V580', { speed: 120, r: 11, cls: 'bus b9' })
+    t.route('12b', 'M780 474 H604 V304 H516 V136 H156 V580', { speed: 120, r: 11, cls: 'bus b12' })
+    s._t = t
+  },
+  enter(s) { s._t.clear(); this.step(s, step); s._t.warm(6) },
+  step(s, k) {
+    const t = s._t
+    const detour = k >= 1
+    if (detour && t.routes['9a'].rate) { t.fade('9a'); t.fade('12a') }
+    if (!detour && t.routes['9b'].rate) { t.fade('9b'); t.fade('12b') }
+    t.set('9a', { rate: detour ? 0 : 0.45 })
+    t.set('12a', { rate: detour ? 0 : 0.35 })
+    t.set('9b', { rate: detour ? 0.45 : 0 })
+    t.set('12b', { rate: detour ? 0.35 : 0 })
+  },
+  tick(s, dt) { s._t.tick(dt) },
+}
+slides.forEach((s) => { if (s.dataset.scene === 'buses') scenes.buses.init(s) })
+
 // ---------- navigation ----------
 const steps = (s) => +(s.dataset.steps || 0)
 const notes = document.getElementById('notes')
+const wipe = deck.querySelector('.wipe')
 
 function go(n, k, replay) {
   n = Math.max(0, Math.min(slides.length - 1, n))
@@ -412,8 +543,16 @@ function go(n, k, replay) {
   s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('on', step >= +e.dataset.step))
   const sc = scenes[s.dataset.scene]
   if (changed) {
+    if (old && old !== s && !reduced) {
+      wipe.className = 'wipe'
+      wipe.offsetWidth
+      wipe.className = `wipe ${n > slides.indexOf(old) ? 'go' : 'back'}`
+    }
+    deck.classList.toggle('on-light', s.classList.contains('light'))
     // restart the CSS entrance animations
-    s.querySelectorAll('.rise, .pop, .mova span').forEach((e) => { e.style.animation = 'none'; e.offsetWidth; e.style.animation = '' })
+    s.querySelectorAll('.rise, .pop, .mova span, .w, .ghost, .sign, .stamp, .blob, .tech-group span, .dive .city, .pin i, .title-wrap, .barrier-strip')
+      .forEach((e) => { e.style.animation = 'none'; e.offsetWidth; e.style.animation = '' })
+    specials(s)
     if (sc && sc.enter) sc.enter(s)
   }
   if (sc && sc.step) sc.step(s, step)
