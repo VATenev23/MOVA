@@ -574,7 +574,20 @@ function confetti(canvas) {
 // Buses on lines 9 and Б12: the usual route, then the detour with C4.
 scenes.buses = {
   init(s) {
-    const t = new Traffic(s.querySelector('.bus-map'))
+    // Buildings on the blocks, but not under the „+240 м“ label.
+    const map = s.querySelector('.bus-map')
+    const rnd = seeded(11)
+    const keepClear = { x0: 262, x1: 418, y0: 84, y1: 136 }
+    const list = []
+    for (const r of map.querySelectorAll('.blocks rect')) {
+      const b = { x: +r.getAttribute('x') + 8, y: +r.getAttribute('y') + 8, w: +r.getAttribute('width') - 16, d: +r.getAttribute('height') - 16 }
+      for (const l of lots(b, rnd, 10)) {
+        const hit = l.x < keepClear.x1 && l.x + l.w > keepClear.x0 && l.y < keepClear.y1 && l.y + l.d > keepClear.y0
+        if (!hit) list.push({ ...l, h: 12 + rnd() * 24, cls: windowClass(rnd) })
+      }
+    }
+    addBuildings(s.querySelector('.blds'), list, (map.parentElement.clientWidth || 700) / 800, 0, 0)
+    const t = new Traffic(map)
     t.route('9a', 'M780 296 H164 V580', { speed: 120, r: 11, cls: 'bus b9' })
     t.route('12a', 'M780 474 H604 V304 H156 V580', { speed: 120, r: 11, cls: 'bus b12' })
     t.route('9b', 'M780 296 H524 V144 H164 V580', { speed: 120, r: 11, cls: 'bus b9' })
