@@ -12,12 +12,15 @@
   MOVA pitch. Open index.html in Chrome or Edge, press F for full screen.
   → / Space / click: next step · ←: back · Home / End · F: full screen · N: notes
   Works offline: fonts and pictures are in assets/.
+  Remote from a watch or phone: index.html?remote=<topic>, see REMOTE.md.
 -->
 <main class="deck" id="deck">
 
 <!-- 1 · Title -->
-<section class="slide dark" data-scene="city" data-notes="Ивета: Здравейте, ние сме отбор MOVA. MOVA идва от move и vision.">
-  <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="streets"></g><g class="cars"></g></svg>
+<section class="slide dark intro" data-scene="city" data-ghost="БУРГАС" data-notes="Ивета: Здравейте, ние сме отбор MOVA. MOVA идва от move и vision.">
+  <div class="dive" aria-hidden="true"><div class="world"><svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g class="streets"></g><g class="cars"></g></svg><div class="blds"></div></div></div>
+  <div class="pin" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sign" aria-hidden="true"><span class="sign-arrow">↱</span><span><b>ул. Петрова нива</b><small>затворена · 07:30</small></span></div>
   <div class="title-wrap">
     <p class="kicker rise" style="--d:.1s">„Джон Атанасов“ 2026 · Разпределени приложения</p>
     <div class="brand">
@@ -30,7 +33,7 @@
 </section>
 
 <!-- 2 · Team -->
-<section class="slide light" data-notes="Представяме се. Ивета прави интерфейса и API-то, Валери симулацията и работниците.">
+<section data-ghost="ОТБОР" class="slide light" data-notes="Представяме се. Ивета прави интерфейса и API-то, Валери симулацията и работниците.">
   <p class="kicker rise">Отборът</p>
   <h2 class="rise" style="--d:.1s">Двама ученици, един квартал,<br>истинска карта.</h2>
   <div class="team">
@@ -42,25 +45,22 @@
       <div class="avatar"><img src="assets/valeri.jpg" alt=""><i></i></div>
       <figcaption><b>Валери Тенев</b><span>Симулация, данни и работници</span></figcaption>
     </figure>
-    <figure class="person mentor rise" style="--d:.75s">
-      <div class="avatar avatar-initials"><span>РБ</span><i></i></div>
-      <figcaption><b>Росица Бъндева</b><span>Ръководител</span></figcaption>
-    </figure>
   </div>
-  <p class="school rise" style="--d:.95s">ПГКПИ – Бургас</p>
+  <p class="school rise" style="--d:.75s">ПГКПИ – Бургас</p>
 </section>
 
 <!-- 3 · Problem -->
-<section class="slide dark" data-scene="problem" data-steps="2" data-notes="Една улица се затваря. Колите не изчезват, а търсят друг път. Натоварването се мести.">
+<section data-ghost="ЗАТВОРЕНО" class="slide dark" data-scene="problem" data-steps="2" data-notes="Една улица се затваря. Колите не изчезват, а търсят друг път. Натоварването се мести.">
   <div class="split">
     <div class="split-text">
       <p class="kicker rise">Задачата</p>
       <h2 class="rise" style="--d:.1s">Една улица се затваря.</h2>
       <p class="lead rise" style="--d:.25s">Ремонт, пешеходна зона, училище. Колите не изчезват, а търсят друг път.</p>
       <p class="lead" data-step="1">Едни губят минути. Друга улица изведнъж поема <b class="amber">стотици коли повече</b>.</p>
-      <p class="big-q" data-step="2">Обикновено това се разбира<br><span class="amber">след</span> затварянето.</p>
+      <p class="big-q" data-step="2">Обикновено това<br>се разбира<br><span class="amber">след</span> затварянето.</p>
     </div>
-    <svg class="street-map" viewBox="0 0 800 600" aria-hidden="true">
+    <div class="map3d" aria-hidden="true"><div class="world">
+    <svg class="street-map" viewBox="0 0 800 600">
       <g class="blocks">
         <rect x="70" y="40" width="130" height="230" rx="10"/><rect x="240" y="40" width="320" height="80" rx="10"/><rect x="600" y="40" width="140" height="230" rx="10"/>
         <rect x="240" y="160" width="320" height="110" rx="10"/><rect x="240" y="330" width="320" height="110" rx="10"/>
@@ -77,13 +77,15 @@
         <rect x="-14" y="-34" width="28" height="68" rx="4" class="barrier-bar"/>
         <rect x="-14" y="-34" width="28" height="12" fill="#fff"/><rect x="-14" y="-10" width="28" height="12" fill="#fff"/><rect x="-14" y="14" width="28" height="12" fill="#fff"/>
       </g>
-      <g class="pin-label" transform="translate(400 112)"><rect x="-80" y="-22" width="160" height="40" rx="20"/><text y="5" text-anchor="middle">+414 коли</text></g>
+      <g class="pin-label" transform="translate(400 132)"><rect x="-80" y="-22" width="160" height="40" rx="20"/><text y="5" text-anchor="middle">+414 коли</text></g>
     </svg>
+    <div class="blds"></div>
+    </div></div>
   </div>
 </section>
 
 <!-- 4 · Idea -->
-<section class="slide light" data-steps="4" data-notes="Идеята: пробвайте затварянето на екрана, преди да е станало на улицата.">
+<section data-ghost="ИДЕЯ" class="slide light" data-steps="4" data-notes="Идеята: пробвайте затварянето на екрана, преди да е станало на улицата.">
   <p class="kicker rise">Идеята</p>
   <h2 class="rise" style="--d:.1s">Пробвайте затварянето <span class="cyan">на екрана</span>,<br>преди да е станало на улицата.</h2>
   <ol class="flow">
@@ -98,31 +100,31 @@
       <b>Работниците смятат</b><span>Едни и същи пътувания преди и след, на няколко компютъра.</span></li>
     <li data-step="4"><span class="flow-ico">
       <svg viewBox="0 0 64 64"><path d="M8 54V10M8 54H58"/><path d="M14 44 26 30 36 38 54 16"/><circle cx="54" cy="16" r="4"/></svg></span>
-      <b>Кой губи и кой печели</b><span>Време, опашки, CO₂ и сутрешният пик на всеки 10 минути.</span></li>
+      <b>Кой губи и кой печели</b><span>Време, опашки, CO₂, сутрешният пик на всеки 10 минути и автобусите.</span></li>
   </ol>
 </section>
 
 <!-- 5 · A B C -->
-<section class="slide dark" data-scene="abc" data-steps="3" data-notes="Три сценария с едно и също търсене. Затова разликата идва само от промяната.">
+<section data-ghost="A·B·C" class="slide dark" data-scene="abc" data-steps="3" data-notes="Три сценария с едно и също търсене. Затова разликата идва само от промяната.">
   <p class="kicker rise">Как сравняваме</p>
   <h2 class="rise" style="--d:.1s">A, B и C. Едни и същи 901 пътувания.</h2>
   <div class="abc">
     <article class="abc-card" data-step="1">
       <header><span class="key">A</span><b>Преди</b></header>
-      <svg viewBox="0 0 300 150" class="mini" data-mini="A"><path class="road" d="M10 90H290"/><path class="road thin" d="M70 90V20H230V90"/><g class="cars"></g></svg>
+      <div class="mini-3d"><div class="world"><svg viewBox="0 0 300 150" class="mini" data-mini="A"><path class="road" d="M10 90H290"/><path class="road thin" d="M70 90V20H230V90"/><g class="cars"></g></svg><div class="blds"></div></div></div>
       <p>Улицата е отворена.</p>
     </article>
     <article class="abc-card" data-step="2">
       <header><span class="key">B</span><b>Затворено</b></header>
-      <svg viewBox="0 0 300 150" class="mini" data-mini="B"><path class="road" d="M10 90H290"/><path class="road thin hot" d="M70 90V20H230V90"/><g class="cars"></g>
-        <g transform="translate(150 90)"><rect x="-8" y="-20" width="16" height="40" rx="3" class="barrier-bar"/><rect x="-8" y="-12" width="16" height="7" fill="#fff"/><rect x="-8" y="4" width="16" height="7" fill="#fff"/></g></svg>
+      <div class="mini-3d"><div class="world"><svg viewBox="0 0 300 150" class="mini" data-mini="B"><path class="road" d="M10 90H290"/><path class="road thin hot" d="M70 90V20H230V90"/><g class="cars"></g>
+        <g transform="translate(150 90)"><rect x="-8" y="-20" width="16" height="40" rx="3" class="barrier-bar"/><rect x="-8" y="-12" width="16" height="7" fill="#fff"/><rect x="-8" y="4" width="16" height="7" fill="#fff"/></g></svg><div class="blds"></div></div></div>
       <p>Само затварянето.</p>
     </article>
     <article class="abc-card" data-step="3">
       <header><span class="key">C</span><b>Вариант</b></header>
-      <svg viewBox="0 0 300 150" class="mini" data-mini="C"><path class="road" d="M10 90H290"/><path class="road thin warm" d="M70 90V20H230V90"/><g class="cars"></g>
+      <div class="mini-3d"><div class="world"><svg viewBox="0 0 300 150" class="mini" data-mini="C"><path class="road" d="M10 90H290"/><path class="road thin warm" d="M70 90V20H230V90"/><g class="cars"></g>
         <g transform="translate(150 90)"><rect x="-8" y="-20" width="16" height="40" rx="3" class="barrier-bar"/><rect x="-8" y="-12" width="16" height="7" fill="#fff"/><rect x="-8" y="4" width="16" height="7" fill="#fff"/></g>
-        <g class="tlight" transform="translate(70 128)"><rect x="-10" y="-26" width="20" height="44" rx="5"/><circle class="tl-r" cy="-14" r="6"/><circle class="tl-g" cy="6" r="6"/></g></svg>
+        <g class="tlight" transform="translate(70 128)"><rect x="-10" y="-26" width="20" height="44" rx="5"/><circle class="tl-r" cy="-14" r="6"/><circle class="tl-g" cy="6" r="6"/></g></svg><div class="blds"></div></div></div>
       <p>Затварянето плюс малка мярка.</p>
     </article>
   </div>
@@ -130,7 +132,7 @@
 </section>
 
 <!-- 6 · Petrova niva -->
-<section class="slide light" data-steps="2" data-notes="Първият казус: Петрова нива в Меден рудник. Сутрешен пик, 901 пътувания.">
+<section data-ghost="+18,6" class="slide light" data-steps="2" data-notes="Първият казус: Петрова нива в Меден рудник. Сутрешен пик, 901 пътувания.">
   <div class="case">
     <div class="case-text">
       <p class="kicker rise">Първи пример</p>
@@ -155,7 +157,7 @@
 </section>
 
 <!-- 7 · Find variants -->
-<section class="slide dark" data-scene="search" data-steps="3" data-notes="Намери варианти пробва всички мерки при три нива на трафика. 33 задачи, разделени между работниците.">
+<section data-ghost="33" class="slide dark" data-scene="search" data-steps="3" data-notes="Намери варианти пробва всички мерки при три нива на трафика. 33 задачи, разделени между работниците.">
   <div class="search">
     <div class="search-text">
       <p class="kicker rise">Намери варианти</p>
@@ -173,15 +175,56 @@
 </section>
 
 <!-- 8 · Verdict -->
-<section class="slide verdict" data-notes="Честният извод. MOVA не измисля победител.">
+<section data-ghost="ЧЕСТНО" class="slide verdict" data-notes="Честният извод. MOVA не измисля победител.">
+  <div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
   <p class="kicker rise">Честен извод</p>
   <h2 class="huge rise" style="--d:.15s">Нито една мярка не помага<br>повече от самото затваряне.</h2>
   <p class="lead rise" style="--d:.5s">MOVA го казва, вместо да измисли победител.</p>
-  <div class="stamp rise" style="--d:.9s">ЧЕСТНО</div>
+  <div class="stamp">ЧЕСТНО</div>
 </section>
 
-<!-- 9 · Distributed -->
-<section class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
+
+<!-- 9 · Buses -->
+<section data-ghost="9 · Б12" class="slide dark" data-scene="buses" data-steps="2" data-notes="Автобусите: линии 9 и Б12 по разписанието на Бургасбус. С C4 автобусите към центъра заобикалят. Честно: в 3 от 5 пускания C4 има телепортирания.">
+  <div class="bus">
+    <div class="bus-text">
+      <p class="kicker rise">Градски транспорт</p>
+      <h2 class="rise" style="--d:.1s">И автобусите.</h2>
+      <p class="lead rise" style="--d:.2s">Линии <b class="l9">9</b> и <b class="l12">Б12</b> по разписанието на „Бургасбус“: <b>18 автобуса</b> за сутрешния час, едни и същи в A, B и C.</p>
+      <div class="bus-stats" data-step="1">
+        <div><span class="badge b9">9</span><b><span class="count" data-to="60" data-prefix="+"></span> сек</b><span>към центъра, спрямо B</span></div>
+        <div><span class="badge b12">Б12</span><b><span class="count" data-to="47" data-prefix="+"></span> сек</b><span>към центъра, спрямо B</span></div>
+        <div><span class="badge bd">↱</span><b><span class="count" data-to="240"></span> м</b><span>заобикаляне спрямо A</span></div>
+      </div>
+      <p class="bus-case" data-step="1">C4 · забрана за ляв завой, 18 от 18 автобуса пристигат, всички спирки са обслужени.</p>
+      <p class="note-dark" data-step="2"><b>Честно:</b> в 3 от 5 пускания (seed 42–46) C4 има 2 телепортирания и не минава проверката. Затова не се препоръчва.</p>
+    </div>
+    <div class="bus-map-wrap">
+      <div class="bus-world">
+      <svg class="bus-map" viewBox="0 0 800 600" aria-hidden="true">
+        <g class="blocks"><rect x="190" y="30" width="300" height="80" rx="10"/><rect x="550" y="30" width="200" height="240" rx="10"/><rect x="190" y="170" width="300" height="100" rx="10"/><rect x="190" y="330" width="380" height="110" rx="10"/><rect x="30" y="30" width="100" height="520" rx="10"/><rect x="190" y="500" width="380" height="60" rx="10"/><rect x="630" y="330" width="140" height="110" rx="10"/></g>
+        <path class="road" d="M40 300 H780"/><path class="road" d="M160 20 V580"/><path class="road" d="M160 140 H520 V300"/><path class="road" d="M600 300 V470 H780"/>
+        <text class="road-label" x="170" y="590">бул. Коджакафалията</text>
+        <text class="road-label" x="640" y="290">ул. Петрова нива</text>
+        <path class="route r9 before" d="M780 296 H164 V580"/>
+        <path class="route r12 before" d="M780 474 H604 V304 H156 V580"/>
+        <path class="route r9 after" d="M780 296 H524 V144 H164 V580"/>
+        <path class="route r12 after" d="M780 474 H604 V304 H516 V136 H156 V580"/>
+        <g class="cars"></g>
+        <g class="stops"><circle cx="700" cy="300" r="9"/><circle cx="160" cy="420" r="9"/><circle cx="160" cy="520" r="9"/><circle cx="700" cy="470" r="9"/></g>
+        <g class="barrier-g" transform="translate(330 300)"><rect x="-14" y="-34" width="28" height="68" rx="4" class="barrier-bar"/><rect x="-14" y="-34" width="28" height="12" fill="#fff"/><rect x="-14" y="-10" width="28" height="12" fill="#fff"/><rect x="-14" y="14" width="28" height="12" fill="#fff"/></g>
+        <g class="pin-label detour-label" transform="translate(340 112)"><rect x="-70" y="-22" width="140" height="40" rx="20"/><text y="5" text-anchor="middle">+240 м</text></g>
+      </svg>
+      <div class="blds"></div>
+      </div>
+      <img class="bus-panel" data-step="2" src="assets/transit-panel.png" alt="Панелът „Градски транспорт“ в MOVA">
+      <p class="bus-src">Схема, не в мащаб. Източник: „Бургасбус“ ЕООД / Община Бургас. Допускания: 20 сек на спирка, 07:30 = началото на модела, пътниците не са моделирани.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Distributed -->
+<section data-ghost="ОПАШКА" class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
   <p class="kicker rise">Разпределено приложение</p>
   <h2 class="rise" style="--d:.1s">Много компютри, <span class="cyan">едно сравнение</span>.</h2>
   <div class="wk" id="wk">
@@ -197,7 +240,7 @@
     <div class="wk-jobs"></div>
   </div>
   <div class="wk-rules">
-    <span>SELECT … FOR UPDATE SKIP LOCKED: никога два пъти</span>
+    <span>заключване в PostgreSQL: една задача никога два пъти</span>
     <span>сигнал на всеки 10 сек</span>
     <span>мълчи 45 сек → задачата се връща</span>
     <span class="wk-once">резултатът се приема <b>точно веднъж</b></span>
@@ -205,7 +248,7 @@
 </section>
 
 <!-- 10 · Speed -->
-<section class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
+<section data-ghost="3,42×" class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
   <p class="kicker rise">Измерено</p>
   <h2 class="rise" style="--d:.1s">Повече работници, <span class="cyan">по-бързо</span>.</h2>
   <div class="race">
@@ -233,7 +276,7 @@
 </section>
 
 <!-- 11 · Honesty -->
-<section class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
+<section data-ghost="901" class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
   <p class="kicker rise">Честност на данните</p>
   <h2 class="rise" style="--d:.1s">Всяко пътуване се отчита.</h2>
   <div class="equation">
@@ -254,7 +297,7 @@
 </section>
 
 <!-- 12 · Tech -->
-<section class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
+<section data-ghost="СТЕК" class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
   <p class="kicker rise">Технологии</p>
   <h2 class="rise" style="--d:.1s">С какво е направено.</h2>
   <div class="tech">
@@ -266,7 +309,7 @@
 </section>
 
 <!-- 13 · Live + next -->
-<section class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
+<section data-ghost="ОНЛАЙН" class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
   <div class="live">
     <div>
       <p class="kicker rise">Опитайте</p>
@@ -286,8 +329,9 @@
 </section>
 
 <!-- 14 · Thanks -->
-<section class="slide dark" data-scene="city" data-notes="Благодарим. Въпроси.">
-  <svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="streets"></g><g class="cars"></g></svg>
+<section class="slide dark outro" data-scene="city" data-ghost="MOVA" data-notes="Благодарим. Въпроси.">
+  <div class="dive" aria-hidden="true"><div class="world"><svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g class="streets"></g><g class="cars"></g></svg><div class="blds"></div></div></div>
+  <canvas class="confetti" width="1600" height="900" aria-hidden="true"></canvas>
   <div class="title-wrap">
     <img src="assets/logo.png" alt="" class="brand-logo pop">
     <h2 class="thanks rise" style="--d:.2s">Благодарим!</h2>
@@ -296,6 +340,7 @@
   </div>
 </section>
 
+<div class="fx" aria-hidden="true"><div class="wipe"><i></i></div><div class="glow"></div></div>
 </main>
 
 <div class="hud">
