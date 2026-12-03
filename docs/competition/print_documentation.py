@@ -1,18 +1,27 @@
-"""Make a print-ready HTML of documentation.md in the regulation's format.
+"""Make a print-ready copy of documentation.md in the regulation's format.
 
-Appendix 1 of the regulation: A4, Times New Roman 12, line spacing 1.5, at most
-5 A4 pages. Open the output in a browser, print to PDF (A4, no headers and
-footers) and check the page count before printing on paper.
+Appendix 1 of the 2026 regulation: A4, Times New Roman 12, line spacing 1.5,
+at most 5 A4 sheets ("до пет листа А4"); we keep it to 5 pages so it fits either
+reading. Margins aren't set by the regulation; we use 2 cm.
 
     pip install markdown
-    python docs/competition/print_documentation.py <out.html>
+    python docs/competition/print_documentation.py ~/Desktop/MOVA-documentation.pdf
 
-Write <out.html> outside the repo (e.g. your Desktop). Fill in the personal data
-(ЕГН, address, phone) on the printed copy or in that local file, never in Git.
+A .pdf output is rendered with a headless Chrome, Edge or Brave (or the browser
+in $CHROME) and the page count is printed. Any other name writes HTML for you to
+print to PDF yourself (A4, no headers and footers).
+
+Write the output outside the repo. The authors' middle names, phones, emails
+and classes, and the supervisor's title and contacts, are blank lines: fill them
+in by hand on the printed copy, never in Git.
 """
 
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import markdown
@@ -45,9 +54,49 @@ def to_html(md: str) -> str:
     return f"<!doctype html><meta charset=utf-8><title>MOVA</title><style>{CSS}</style>{body}"
 
 
+BROWSERS = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+    "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    "google-chrome",
+    "chromium",
+]
+MAX_PAGES = 5
+
+
+def find_browser() -> str:
+    for candidate in [os.environ.get("CHROME", "")] + BROWSERS:
+        if candidate and (Path(candidate).is_file() or shutil.which(candidate)):
+            return candidate
+    raise SystemExit("no Chrome, Edge or Brave found: set CHROME, or write .html and print it yourself")
+
+
+def write_pdf(html: str, out: Path) -> int:
+    """Render with a headless browser and return the page count."""
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "documentation.html"
+        page.write_text(html, encoding="utf-8")
+        subprocess.run(
+            [find_browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+             f"--print-to-pdf={out}", page.as_uri()],
+            check=True, capture_output=True,
+        )
+    # one "/Type /Page" object per page ("/Type /Pages" is the page tree)
+    return len(re.findall(rb"/Type\s*/Page(?!s)", out.read_bytes()))
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
-    out = Path(sys.argv[1])
-    out.write_text(to_html((HERE / "documentation.md").read_text(encoding="utf-8")), encoding="utf-8")
-    print(f"wrote {out}: open it in a browser and print to PDF (A4, no headers and footers)")
+    out = Path(sys.argv[1]).expanduser().resolve()
+    html = to_html((HERE / "documentation.md").read_text(encoding="utf-8"))
+    if out.suffix.lower() == ".pdf":
+        pages = write_pdf(html, out)
+        print(f"wrote {out}: {pages} A4 pages (limit {MAX_PAGES})")
+        if pages > MAX_PAGES:
+            raise SystemExit("too long: cut words, not numbers")
+    else:
+        out.write_text(html, encoding="utf-8")
+        print(f"wrote {out}: open it in a browser and print to PDF (A4, no headers and footers)")
