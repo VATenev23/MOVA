@@ -59,7 +59,6 @@ def test_weekday_gives_the_four_template_lines_with_gtfs_stops_and_times(region,
         assert line["enter_offset_s"] == 0
         assert line["departures_are"].startswith("time at the first stop")
         assert "segments_before_enter" not in line and "segments_note" not in line
-        assert all("osm_node" not in s for s in line["stops"])
     template = {l["id"]: l for l in json.loads((REGION / "transit.json").read_text(encoding="utf-8"))["lines"]}
     for lid, line in lines.items():  # lines, ends and stop positions come from the template/feed unchanged
         assert (line["line"], line["direction"], line["enter"], line["leave"]) == tuple(template[lid][k] for k in ("line", "direction", "enter", "leave"))
@@ -204,3 +203,69 @@ def test_a_malformed_number_gives_an_error_not_a_traceback(region, tmp_path, cap
     code, out = run(region, WEEKDAY, feed=feed)
     assert code == 1 and not out.exists()
     assert "ERROR" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("name,url", [("Burgas Bus", "https://burgasbus.info/"), ("БургасБус", ""), ("Some Operator", "https://burgasbus.info/")])
+def test_burgasbus_feed_gets_the_official_attribution(region, tmp_path, name, url):
+    # The real feed of 4 Dec 2026 names itself "Burgas Bus" (with a space); the declaration
+    # signed with БургасБус requires exactly SOURCE_ATTRIBUTION wherever the data is shown.
+    feed = tmp_path / "feed"
+    shutil.copytree(FEED, feed)
+    (feed / "agency.txt").write_text(
+        "agency_id,agency_name,agency_url,agency_timezone\n" f"1,{name},{url},Europe/Sofia\n", encoding="utf-8")
+    code, out = run(region, WEEKDAY, feed=feed)
+    assert code == 0
+    data, _ = by_id(out)
+    assert data["source"]["attribution"] == "Източник: „Бургасбус“ ЕООД / Община Бургас"
+
+
+def _feed_with_stop(tmp_path, code, lat, lon):
+    feed = tmp_path / "feed"
+    shutil.copytree(FEED, feed)
+    rows = (feed / "stops.txt").read_text(encoding="utf-8").splitlines()
+    head, body = rows[0], rows[1:]
+    cols = head.split(",")
+    out = [head]
+    for row in body:
+        cells = row.split(",")
+        if cells[cols.index("stop_code")] == code:
+            cells[cols.index("stop_lat")], cells[cols.index("stop_lon")] = str(lat), str(lon)
+        out.append(",".join(cells))
+    (feed / "stops.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+    return feed
+
+
+def test_a_feed_stop_near_the_template_platform_keeps_the_osm_platform(region, tmp_path):
+    # The real feed puts М12Б 0.5 m from М12А, on the wrong side of the road for that direction.
+    feed = _feed_with_stop(tmp_path, "М12Б", 42.461937, 27.418503)
+    code, out = run(region, WEEKDAY, feed=feed)
+    assert code == 0
+    data, lines = by_id(out)
+    stop = next(s for s in lines["9:terminal"]["stops"] if s["id"] == "М12Б")
+    template = json.loads((REGION / "transit.json").read_text(encoding="utf-8"))
+    known = next(s for l in template["lines"] for s in l["stops"] if s["id"] == "М12Б")
+    assert (stop["lat"], stop["lon"], stop["osm_node"]) == (known["lat"], known["lon"], known["osm_node"])
+    assert stop["name"] == "Петко Росен"  # the official name is kept
+    assert "М12Б" in data["source"]["stop_positions"] and "OpenStreetMap" in data["source"]["stop_positions"]
+    assert any("М12Б" in note for note in data["source"]["conversion_notes"])
+
+
+def test_a_feed_stop_far_from_the_template_platform_keeps_the_feed_position(region, tmp_path, capsys):
+    feed = _feed_with_stop(tmp_path, "М12Б", 42.4636, 27.4200)  # about 200 m away
+    code, out = run(region, WEEKDAY, feed=feed)
+    data, lines = by_id(out)
+    stop = next(s for s in lines["9:terminal"]["stops"] if s["id"] == "М12Б")
+    assert (stop["lat"], stop["lon"]) == (42.4636, 27.42) and "osm_node" not in stop
+    assert "WARNING line 9:terminal: stop М12Б" in capsys.readouterr().err
+
+
+def test_a_latin_lookalike_code_still_finds_its_platform_and_is_kept_as_given(region, tmp_path):
+    feed = tmp_path / "feed"
+    shutil.copytree(FEED, feed)
+    for name in ("stops.txt", "stop_times.txt"):
+        path = feed / name
+        path.write_text(path.read_text(encoding="utf-8").replace("3А", "3A"), encoding="utf-8")  # Cyrillic -> Latin A
+    code, out = run(region, WEEKDAY, feed=feed)
+    data, lines = by_id(out)
+    stop = next(s for s in lines["9:terminal"]["stops"] if s["id"] == "3A")  # the feed's code, unchanged
+    assert "osm_node" in stop
