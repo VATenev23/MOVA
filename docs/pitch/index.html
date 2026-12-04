@@ -27,7 +27,7 @@
       <img src="assets/logo.png" alt="" class="brand-logo pop">
       <h1 class="mova" aria-label="MOVA"><span>M</span><span>O</span><span>V</span><span>A</span></h1>
     </div>
-    <p class="claim rise" style="--d:1.1s">Затваряте улица?<br><em>Вижте кой губи и кой печели,</em> преди да е станало.</p>
+    <p class="claim rise" style="--d:1.1s">Затваряте улица?<br><em>Вижте кой е ощетен и кой печели,</em> преди да е станало.</p>
   </div>
   <div class="barrier-strip" aria-hidden="true"></div>
 </section>
@@ -100,11 +100,128 @@
       <b>Работниците смятат</b><span>Едни и същи пътувания преди и след, на няколко компютъра.</span></li>
     <li data-step="4"><span class="flow-ico">
       <svg viewBox="0 0 64 64"><path d="M8 54V10M8 54H58"/><path d="M14 44 26 30 36 38 54 16"/><circle cx="54" cy="16" r="4"/></svg></span>
-      <b>Кой губи и кой печели</b><span>Време, опашки, CO₂, сутрешният пик на всеки 10 минути и автобусите.</span></li>
+      <b>Кой е ощетен и кой печели</b><span>Време, опашки, CO₂, сутрешният пик на всеки 10 минути и автобусите.</span></li>
   </ol>
 </section>
 
-<!-- 5 · A B C -->
+<!-- 5 · Distributed -->
+<section data-ghost="ОПАШКА" class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
+  <p class="kicker rise">Разпределено приложение</p>
+  <h2 class="rise" style="--d:.1s">Много компютри, <span class="cyan">едно сравнение</span>.</h2>
+  <div class="wk" id="wk">
+    <div class="wk-box wk-browser"><b>Браузър</b><span>„Пусни“ връща веднага</span><div class="wk-btn">Пусни</div></div>
+    <div class="wk-box wk-api"><b>API + PostgreSQL</b><span>опашка от задачи</span>
+      <div class="wk-queue"></div>
+      <div class="wk-done-label">готови: <b class="wk-count">0</b></div>
+    </div>
+    <div class="wk-workers"></div>
+    <svg class="wk-lines" viewBox="0 0 1360 450" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M260 225 H400"/><path d="M800 235 C875 235 875 65 950 65"/><path d="M800 235 C875 235 875 220 950 220"/><path d="M800 235 C875 235 875 375 950 375"/>
+    </svg>
+    <div class="wk-jobs"></div>
+  </div>
+  <div class="wk-rules">
+    <span>заключване в PostgreSQL: една задача никога два пъти</span>
+    <span>сигнал на всеки 10 сек</span>
+    <span>мълчи 45 сек → задачата се връща</span>
+    <span class="wk-once">резултатът се приема <b>точно веднъж</b></span>
+  </div>
+</section>
+
+<!-- 6 · Speed -->
+<section data-ghost="3,42×" class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
+  <p class="kicker rise">Измерено</p>
+  <h2 class="rise" style="--d:.1s">Повече работници, <span class="cyan">по-бързо</span>.</h2>
+  <div class="race">
+    <div class="lane" data-t="41.3" data-x="">
+      <div class="lane-who"><i></i><b>1 работник</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+    <div class="lane" data-t="21.8" data-x="1,89×">
+      <div class="lane-who"><i></i><i></i><b>2 работника</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+    <div class="lane" data-t="12.1" data-x="3,42×">
+      <div class="lane-who"><i></i><i></i><i></i><i></i><b>4 работника</b></div>
+      <div class="lane-track"><div class="lane-bar"></div></div>
+      <div class="lane-time"><b>0,0</b> сек<em></em></div>
+    </div>
+  </div>
+  <div class="recovery" data-step="1">
+    <b><span class="count" data-to="45.75" data-dec="2"></span> сек</b>
+    <span>Работник е спрян насред задача. Друг я довършва, приема се точно веднъж и резултатът е <b>същият</b>.</span>
+  </div>
+  <p class="foot-note dark-ink rise" style="--d:.4s">Лентата е времето: по-късата е по-бърза. Едно и също търсене от 33 задачи, медиана от 3 пускания, 19.11.2026.</p>
+</section>
+
+<!-- 7 · Honesty -->
+<section data-ghost="901" class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
+  <p class="kicker rise">Честност на данните</p>
+  <h2 class="rise" style="--d:.1s">Всяко пътуване се отчита.</h2>
+  <div class="equation">
+    <div class="eq big rise" style="--d:.3s"><b><span class="count" data-to="901"></span></b><span>очаквани</span></div>
+    <div class="eq-op rise" style="--d:.5s">=</div>
+    <div class="eq rise" style="--d:.6s"><b><span class="count" data-to="901"></span></b><span>пристигнали</span></div>
+    <div class="eq-op rise" style="--d:.7s">+</div>
+    <div class="eq rise" style="--d:.8s"><b>0</b><span>в движение</span></div>
+    <div class="eq-op rise" style="--d:.9s">+</div>
+    <div class="eq rise" style="--d:1s"><b>0</b><span>нетръгнали</span></div>
+    <div class="eq-op rise" style="--d:1.1s">+</div>
+    <div class="eq rise" style="--d:1.2s"><b>0</b><span>без маршрут</span></div>
+  </div>
+  <p class="big-q" data-step="1">Ако сметката не се събира, сайтът показва <span class="red">грешка</span>, а не числа.</p>
+  <div class="levels" data-step="2">
+    <span>синтетични данни</span><span class="on">работен модел</span><span>проверено с измервания</span>
+  </div>
+</section>
+
+<!-- 8 · Tech -->
+<section data-ghost="СТЕК" class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
+  <p class="kicker rise">Технологии</p>
+  <h2 class="rise" style="--d:.1s">С какво е направено.</h2>
+  <div class="tech">
+    <div class="tech-group rise" style="--d:.25s"><h3>Симулация</h3><span>Eclipse SUMO 1.28</span><span>OpenStreetMap</span><span>Python 3.12</span></div>
+    <div class="tech-group rise" style="--d:.4s"><h3>Сървър</h3><span>FastAPI</span><span>PostgreSQL 17</span><span>SQLAlchemy</span><span>Alembic</span></div>
+    <div class="tech-group rise" style="--d:.55s"><h3>Сайт</h3><span>React 19</span><span>TypeScript</span><span>MapLibre GL</span><span>Vite</span></div>
+    <div class="tech-group rise" style="--d:.7s"><h3>Онлайн и проверки</h3><span>Docker</span><span>Caddy + HTTPS</span><span>Oracle Cloud</span><span>pytest</span><span>Playwright</span><span>GitHub Actions</span></div>
+  </div>
+</section>
+
+<!-- 9 · Live + next -->
+<section data-ghost="ОНЛАЙН" class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
+  <div class="live">
+    <div>
+      <p class="kicker rise">Опитайте</p>
+      <h2 class="rise" style="--d:.1s">Работи онлайн.</h2>
+      <p class="url rise" style="--d:.25s">mova-app.tech</p>
+      <div class="next" data-step="1">
+        <h3>Следва</h3>
+        <ul>
+          <li>Избор на <b>всяка улица</b> от картата, не само подготвения казус.</li>
+          <li>Автобусите по живите данни на „Бургасбус“ (GTFS, реално време).</li>
+          <li>Преброяване на място, за да сверим модела.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qr-card rise" style="--d:.4s"><img src="assets/qr.svg" alt="QR код към mova-app.tech"><span>Сканирайте</span></div>
+  </div>
+</section>
+
+<!-- 10 · Thanks -->
+<section class="slide dark outro" data-scene="city" data-ghost="MOVA" data-notes="Благодарим. Въпроси.">
+  <div class="dive" aria-hidden="true"><div class="world"><svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g class="streets"></g><g class="cars"></g></svg><div class="blds"></div></div></div>
+  <canvas class="confetti" width="1600" height="900" aria-hidden="true"></canvas>
+  <div class="title-wrap">
+    <img src="assets/logo.png" alt="" class="brand-logo pop">
+    <h2 class="thanks rise" style="--d:.2s">Благодарим!</h2>
+    <p class="claim rise" style="--d:.5s">Въпроси?</p>
+    <p class="kicker rise" style="--d:.8s">mova-app.tech · github.com/VATenev23/MOVA</p>
+  </div>
+</section>
+
+<!-- 11 · Backup: A B C -->
 <section data-ghost="A·B·C" class="slide dark" data-scene="abc" data-steps="3" data-notes="Три сценария с едно и също търсене. Затова разликата идва само от промяната.">
   <p class="kicker rise">Как сравняваме</p>
   <h2 class="rise" style="--d:.1s">A, B и C. Едни и същи 901 пътувания.</h2>
@@ -131,7 +248,7 @@
   <p class="foot-note rise" style="--d:.3s">Разликата идва само от промяната, защото търсенето е едно и също.</p>
 </section>
 
-<!-- 6 · Petrova niva -->
+<!-- 12 · Backup: Petrova niva -->
 <section data-ghost="+18,6" class="slide light" data-steps="2" data-notes="Първият казус: Петрова нива в Меден рудник. Сутрешен пик, 901 пътувания.">
   <div class="case">
     <div class="case-text">
@@ -156,7 +273,7 @@
   <p class="data-level rise" style="--d:.6s">Работен модел: картата е истинска, трафикът е допуснат, не е измерен.</p>
 </section>
 
-<!-- 7 · Find variants -->
+<!-- 13 · Backup: Find variants -->
 <section data-ghost="33" class="slide dark" data-scene="search" data-steps="3" data-notes="Намери варианти пробва всички мерки при три нива на трафика. 33 задачи, разделени между работниците.">
   <div class="search">
     <div class="search-text">
@@ -174,7 +291,7 @@
   </div>
 </section>
 
-<!-- 8 · Verdict -->
+<!-- 14 · Backup: Verdict -->
 <section data-ghost="ЧЕСТНО" class="slide verdict" data-notes="Честният извод. MOVA не измисля победител.">
   <div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
   <p class="kicker rise">Честен извод</p>
@@ -184,7 +301,7 @@
 </section>
 
 
-<!-- 9 · Buses -->
+<!-- 15 · Backup: Buses -->
 <section data-ghost="9 · Б12" class="slide dark" data-scene="buses" data-steps="2" data-notes="Автобусите: линии 9 и Б12 по разписанието на Бургасбус. С C4 автобусите към центъра заобикалят. Честно: в 3 от 5 пускания C4 има телепортирания.">
   <div class="bus">
     <div class="bus-text">
@@ -220,123 +337,6 @@
       <img class="bus-panel" data-step="2" src="assets/transit-panel.png" alt="Панелът „Градски транспорт“ в MOVA">
       <p class="bus-src">Схема, не в мащаб. Източник: „Бургасбус“ ЕООД / Община Бургас. Допускания: 20 сек на спирка, 07:30 = началото на модела, пътниците не са моделирани.</p>
     </div>
-  </div>
-</section>
-
-<!-- 10 · Distributed -->
-<section data-ghost="ОПАШКА" class="slide dark" data-scene="workers" data-steps="1" data-notes="Разпределеното приложение: сайтът само поръчва. Работниците на различни компютри вземат задачите. После: един работник спира.">
-  <p class="kicker rise">Разпределено приложение</p>
-  <h2 class="rise" style="--d:.1s">Много компютри, <span class="cyan">едно сравнение</span>.</h2>
-  <div class="wk" id="wk">
-    <div class="wk-box wk-browser"><b>Браузър</b><span>„Пусни“ връща веднага</span><div class="wk-btn">Пусни</div></div>
-    <div class="wk-box wk-api"><b>API + PostgreSQL</b><span>опашка от задачи</span>
-      <div class="wk-queue"></div>
-      <div class="wk-done-label">готови: <b class="wk-count">0</b></div>
-    </div>
-    <div class="wk-workers"></div>
-    <svg class="wk-lines" viewBox="0 0 1360 450" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M260 225 H400"/><path d="M800 235 C875 235 875 65 950 65"/><path d="M800 235 C875 235 875 220 950 220"/><path d="M800 235 C875 235 875 375 950 375"/>
-    </svg>
-    <div class="wk-jobs"></div>
-  </div>
-  <div class="wk-rules">
-    <span>заключване в PostgreSQL: една задача никога два пъти</span>
-    <span>сигнал на всеки 10 сек</span>
-    <span>мълчи 45 сек → задачата се връща</span>
-    <span class="wk-once">резултатът се приема <b>точно веднъж</b></span>
-  </div>
-</section>
-
-<!-- 10 · Speed -->
-<section data-ghost="3,42×" class="slide light" data-scene="race" data-steps="1" data-notes="Измерено на едно и също търсене от 33 задачи. Медиана от три пускания.">
-  <p class="kicker rise">Измерено</p>
-  <h2 class="rise" style="--d:.1s">Повече работници, <span class="cyan">по-бързо</span>.</h2>
-  <div class="race">
-    <div class="lane" data-t="41.3" data-x="">
-      <div class="lane-who"><i></i><b>1 работник</b></div>
-      <div class="lane-track"><div class="lane-bar"></div></div>
-      <div class="lane-time"><b>0,0</b> сек<em></em></div>
-    </div>
-    <div class="lane" data-t="21.8" data-x="1,89×">
-      <div class="lane-who"><i></i><i></i><b>2 работника</b></div>
-      <div class="lane-track"><div class="lane-bar"></div></div>
-      <div class="lane-time"><b>0,0</b> сек<em></em></div>
-    </div>
-    <div class="lane" data-t="12.1" data-x="3,42×">
-      <div class="lane-who"><i></i><i></i><i></i><i></i><b>4 работника</b></div>
-      <div class="lane-track"><div class="lane-bar"></div></div>
-      <div class="lane-time"><b>0,0</b> сек<em></em></div>
-    </div>
-  </div>
-  <div class="recovery" data-step="1">
-    <b><span class="count" data-to="45.75" data-dec="2"></span> сек</b>
-    <span>Работник е спрян насред задача. Друг я довършва, приема се точно веднъж и резултатът е <b>същият</b>.</span>
-  </div>
-  <p class="foot-note dark-ink rise" style="--d:.4s">Лентата е времето: по-късата е по-бърза. Едно и също търсене от 33 задачи, медиана от 3 пускания, 19.11.2026.</p>
-</section>
-
-<!-- 11 · Honesty -->
-<section data-ghost="901" class="slide dark" data-steps="2" data-notes="Честност на данните: всяко пътуване се отчита. Ако сметката не се събира, няма числа.">
-  <p class="kicker rise">Честност на данните</p>
-  <h2 class="rise" style="--d:.1s">Всяко пътуване се отчита.</h2>
-  <div class="equation">
-    <div class="eq big rise" style="--d:.3s"><b><span class="count" data-to="901"></span></b><span>очаквани</span></div>
-    <div class="eq-op rise" style="--d:.5s">=</div>
-    <div class="eq rise" style="--d:.6s"><b><span class="count" data-to="901"></span></b><span>пристигнали</span></div>
-    <div class="eq-op rise" style="--d:.7s">+</div>
-    <div class="eq rise" style="--d:.8s"><b>0</b><span>в движение</span></div>
-    <div class="eq-op rise" style="--d:.9s">+</div>
-    <div class="eq rise" style="--d:1s"><b>0</b><span>нетръгнали</span></div>
-    <div class="eq-op rise" style="--d:1.1s">+</div>
-    <div class="eq rise" style="--d:1.2s"><b>0</b><span>без маршрут</span></div>
-  </div>
-  <p class="big-q" data-step="1">Ако сметката не се събира, сайтът показва <span class="red">грешка</span>, а не числа.</p>
-  <div class="levels" data-step="2">
-    <span>синтетични данни</span><span class="on">работен модел</span><span>проверено с измервания</span>
-  </div>
-</section>
-
-<!-- 12 · Tech -->
-<section data-ghost="СТЕК" class="slide light" data-notes="Технологиите. Всичко е с отворен код.">
-  <p class="kicker rise">Технологии</p>
-  <h2 class="rise" style="--d:.1s">С какво е направено.</h2>
-  <div class="tech">
-    <div class="tech-group rise" style="--d:.25s"><h3>Симулация</h3><span>Eclipse SUMO 1.28</span><span>OpenStreetMap</span><span>Python 3.12</span></div>
-    <div class="tech-group rise" style="--d:.4s"><h3>Сървър</h3><span>FastAPI</span><span>PostgreSQL 17</span><span>SQLAlchemy</span><span>Alembic</span></div>
-    <div class="tech-group rise" style="--d:.55s"><h3>Сайт</h3><span>React 19</span><span>TypeScript</span><span>MapLibre GL</span><span>Vite</span></div>
-    <div class="tech-group rise" style="--d:.7s"><h3>Онлайн и проверки</h3><span>Docker</span><span>Caddy + HTTPS</span><span>Oracle Cloud</span><span>pytest</span><span>Playwright</span><span>GitHub Actions</span></div>
-  </div>
-</section>
-
-<!-- 13 · Live + next -->
-<section data-ghost="ОНЛАЙН" class="slide dark" data-steps="1" data-notes="Сайтът работи онлайн. Покажете QR кода. После: какво следва.">
-  <div class="live">
-    <div>
-      <p class="kicker rise">Опитайте</p>
-      <h2 class="rise" style="--d:.1s">Работи онлайн.</h2>
-      <p class="url rise" style="--d:.25s">mova-app.tech</p>
-      <div class="next" data-step="1">
-        <h3>Следва</h3>
-        <ul>
-          <li>Избор на <b>всяка улица</b> от картата, не само подготвения казус.</li>
-          <li>Автобусите по живите данни на „Бургасбус“ (GTFS, реално време).</li>
-          <li>Преброяване на място, за да сверим модела.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="qr-card rise" style="--d:.4s"><img src="assets/qr.svg" alt="QR код към mova-app.tech"><span>Сканирайте</span></div>
-  </div>
-</section>
-
-<!-- 14 · Thanks -->
-<section class="slide dark outro" data-scene="city" data-ghost="MOVA" data-notes="Благодарим. Въпроси.">
-  <div class="dive" aria-hidden="true"><div class="world"><svg class="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g class="streets"></g><g class="cars"></g></svg><div class="blds"></div></div></div>
-  <canvas class="confetti" width="1600" height="900" aria-hidden="true"></canvas>
-  <div class="title-wrap">
-    <img src="assets/logo.png" alt="" class="brand-logo pop">
-    <h2 class="thanks rise" style="--d:.2s">Благодарим!</h2>
-    <p class="claim rise" style="--d:.5s">Въпроси?</p>
-    <p class="kicker rise" style="--d:.8s">mova-app.tech · github.com/VATenev23/MOVA</p>
   </div>
 </section>
 
