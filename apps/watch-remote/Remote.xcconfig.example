@@ -1,0 +1,7 @@
+// Copy to Remote.xcconfig (gitignored) and fill in.
+// The topic must match the one in the slides' address: index.html?remote=<topic>
+MOVA_REMOTE_TOPIC = mova-xxxxxxxxxxxxxxxxxxxxxxxx
+// Any unique id; with a free Apple ID it must not clash with someone else's.
+MOVA_BUNDLE_ID = app.mova.remote.yourname
+// Xcode > Settings > Apple Accounts > your team (10 characters). Leave empty for the simulator.
+MOVA_TEAM_ID =
