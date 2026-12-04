@@ -32,6 +32,7 @@ from . import transit
 
 DEPARTURES_ARE = "time at the first stop in the study area (GTFS stop_times)"
 SOURCE_ATTRIBUTION = "Източник: „Бургасбус“ ЕООД / Община Бургас"
+SAME_PLATFORM_M = 30.0  # a feed stop this close to the template's platform of the same code is that platform
 DAY = 24 * 3600
 _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 _TIME = re.compile(r"^(\d{1,3}):([0-5]\d):([0-5]\d)$")
@@ -231,6 +232,7 @@ def convert(feed: Feed, region_dir: Path, day: date, today: date) -> tuple[dict,
         report.append(f"route {name}: {count} trip(s) with stops in the study area, not in the template, so not added")
 
     lines = []
+    moved = set()  # stops placed on the template's OSM platform node
     for item in template["lines"]:
         used = by_line.get(item["id"])
         if not used:
@@ -258,7 +260,23 @@ def convert(feed: Feed, region_dir: Path, day: date, today: date) -> tuple[dict,
             )
         report.append(f"line {item['id']}: {len(used)} trips, {len(kept)} departures kept, {len(sequence)} stops in the area")
         line = {key: item[key] for key in ("id", "line", "direction", "from_terminal", "enter", "leave") if key in item}
-        line["stops"] = [_stop(stops, s) for s in sequence]
+        line["stops"] = []
+        placed = {_same_letters(stop["id"]): stop for stop in item["stops"]}
+        for stop_id in sequence:
+            stop = _stop(stops, stop_id)
+            known = placed.get(_same_letters(stop["id"]))
+            if known is not None and "osm_node" in known:
+                gap = _metres(stop["lat"], stop["lon"], known["lat"], known["lon"])
+                if gap <= SAME_PLATFORM_M:
+                    # The feed's point is kept nowhere silently: the official code, name and
+                    # times stay, only the platform side comes from the template's OSM node.
+                    # (The 4 Dec 2026 feed puts both directions of Петко Росен 0.5 m apart.)
+                    stop.update(lat=known["lat"], lon=known["lon"], osm_node=known["osm_node"])
+                    moved.add(f"{stop['id']} ({gap:.0f} m)")
+                else:
+                    report.append(f"WARNING line {item['id']}: stop {stop['id']} is {gap:.0f} m from the template's "
+                                  f"platform, so the feed's position is used")
+            line["stops"].append(stop)
         line["departures"] = [_clock(t) for t in kept]
         line["departures_are"] = DEPARTURES_ARE
         line["enter_offset_s"] = 0
@@ -267,8 +285,11 @@ def convert(feed: Feed, region_dir: Path, day: date, today: date) -> tuple[dict,
     info = next(iter(feed.rows("feed_info.txt", required=False)), {})
     version = info.get("feed_version", "")
     # The label names the feed's own agency, so a test or foreign feed is never shown as БургасБус data.
-    agency = next(iter(feed.rows("agency.txt", required=False)), {}).get("agency_name", "") or "неизвестен оператор"
-    is_burgasbus = "бургасбус" in agency.lower() or "burgasbus" in agency.lower()
+    agency_row = next(iter(feed.rows("agency.txt", required=False)), {})
+    agency = agency_row.get("agency_name", "") or "неизвестен оператор"
+    # The real feed (4 Dec 2026) names itself "Burgas Bus", with a space, and points to burgasbus.info.
+    name = "".join(agency.lower().split())
+    is_burgasbus = "бургасбус" in name or "burgasbus" in name or "burgasbus.info" in agency_row.get("agency_url", "").lower()
     source = {
         "kind": "gtfs",
         "label": f"GTFS на „{agency}“, версия {version or 'без версия'}, ден {day.isoformat()}",
@@ -276,6 +297,13 @@ def convert(feed: Feed, region_dir: Path, day: date, today: date) -> tuple[dict,
         "feed_version": version or None,
         "conversion_notes": notes,
     }
+    if moved:
+        source["stop_positions"] = (
+            "official codes, names and times from the GTFS; the platform side of "
+            + ", ".join(sorted(moved))
+            + " from OpenStreetMap platform nodes (© OpenStreetMap contributors, ODbL), matched by code"
+        )
+        notes.append("stop positions taken from the OSM platform nodes of the template: " + ", ".join(sorted(moved)))
     for key in ("feed_start_date", "feed_end_date"):
         if info.get(key):
             source[key] = _gtfs_date(info[key], f"feed_info.txt {key}").isoformat()
@@ -287,6 +315,22 @@ def convert(feed: Feed, region_dir: Path, day: date, today: date) -> tuple[dict,
         "lines": lines,
     }
     return result, report
+
+
+LOOKALIKES = str.maketrans("ABEKMHOPCTXaeopcx", "АВЕКМНОРСТХаеорсх")
+
+
+def _same_letters(code: str) -> str:
+    """Only for matching: the 4 Dec 2026 feed writes Резвая as "3A" (Latin A), the template "3А".
+    The output keeps the feed's code exactly as it is."""
+    return code.translate(LOOKALIKES)
+
+
+def _metres(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Distance on the ground; flat-earth is exact enough inside one district."""
+    dy = (lat2 - lat1) * 111_320.0
+    dx = (lon2 - lon1) * 111_320.0 * math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot(dx, dy)
 
 
 def _stop_id(stops: dict, stop_id: str) -> str:
