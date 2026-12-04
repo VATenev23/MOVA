@@ -127,14 +127,14 @@ export function GroupsPanel({ result, changes, baseKey = 'A' }: {
 
   return (
     <Panel
-      title={changes ? 'Кой губи и кой печели' : 'Средно време по групи'}
-      aside={changes ? `средно време спрямо ${baseKey}` : 'откъде → докъде'}
+      title={changes ? 'Кой е ощетен и кой печели' : 'Средно време по групи'}
+      aside={changes ? `+ сек = пътуват по-дълго, отколкото в ${baseKey}` : 'откъде → докъде'}
       className="groups"
     >
       <ol className="ranking">
         {rows.map((row) => (
           <li key={row.name} className="ranking-row">
-            <span className="ranking-name" title={row.name}>
+            <span className="ranking-name" title={groupLabel(row.name)}>
               {groupLabel(row.name)} <small>{row.trips} пътувания</small>
             </span>
             <span className="bar-track">
